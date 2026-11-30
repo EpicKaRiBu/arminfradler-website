@@ -1,6 +1,6 @@
 {
  "hinweis": "Kurzfassung je Blickwinkel: fünf Dinge, die jetzt zählen. Belege = Textausschnitte aus der Faktenbank, radar = Punkt-IDs. Stand bei jeder Änderung nachziehen.",
- "stand": "2026-11-06",
+ "stand": "2026-11-30",
  "alle": [
   {
    "art": "Pflicht",
@@ -92,14 +92,15 @@
   },
   {
    "art": "Lernen",
-   "titel": "Kurse so bauen, dass gelernt wird",
-   "text": "Mit KI-Hilfe schnitt eine Gruppe im Wissenstest schlechter ab, 50 zu 67 Prozent, vor allem wer ganz abgab. Wer der KI Verständnisfragen stellt, lernt gut. Erster Entwurf ohne KI, Überarbeitung mit KI.",
+   "titel": "Mehr als der Gratis-Grundkurs",
+   "text": "Ab 30. November gibt es in vielen Gemeinden 3.000 kostenlose KI-Workshops zu je drei Stunden. Eigene Kurse setzen dort an, wo diese aufhören, und so, dass gelernt wird: Mit KI-Hilfe schnitt eine Gruppe im Wissenstest schlechter ab, 50 zu 67 Prozent. Erster Entwurf ohne KI, Überarbeitung mit KI.",
    "radar": [
     "erstselbst",
     "pruefroutine"
    ],
    "belege": [
-    "In einem randomisierten Versuch mit 52"
+    "In einem randomisierten Versuch mit 52",
+    "Das Programm „Digital Überall“ startet"
    ]
   },
   {
@@ -143,14 +144,15 @@
   {
    "art": "Lernen",
    "titel": "Hausübung: KI fragt, statt vorzusagen",
-   "text": "94 % der 11- bis 17-Jährigen nutzen KI-Chatbots, 73 % für die Schule. Hausübungen sagen weniger aus, der Minister will die Leistungsbeurteilung anpassen. Übungen so bauen, dass der erste Gedanke im Heft steht.",
+   "text": "94 % der 11- bis 17-Jährigen nutzen KI-Chatbots, 73 % für die Schule. Hausübungen sagen weniger aus. Laut KI-Strategie sollen der Lösungsweg und der eigene KI-Einsatz zählen, Prüfungen ohne Hilfsmittel bleiben. Übungen so bauen, dass der erste Gedanke im Heft steht.",
    "radar": [
     "loesungen",
     "erstselbst"
    ],
    "belege": [
     "94 % der 11- bis 17-Jährigen",
-    "Bildungsminister Wiederkehr sieht wegen KI"
+    "Bildungsminister Wiederkehr sieht wegen KI",
+    "Laut Bericht zur KI-Strategie sollen Leistungsfeststellungen"
    ]
   },
   {
