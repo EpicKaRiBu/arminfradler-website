@@ -820,6 +820,41 @@
 "key": "CERT.at warnte am 19.11.2026",
 "land": "at",
 "art": "vorfall"
+},
+{
+"key": "Laut Bericht zur KI-Strategie sollen Leistungsfeststellungen",
+"land": "at",
+"art": "gesetz"
+},
+{
+"key": "Google erweitert die Lernkarten in Gemini Notebook",
+"land": "us",
+"art": "werkzeug"
+},
+{
+"key": "Google macht MCP-Server und eine Kommandozeile",
+"land": "us",
+"art": "werkzeug"
+},
+{
+"key": "In 66 Interviews bei 58 US-Unternehmenskunden",
+"land": "us",
+"art": "studie"
+},
+{
+"key": "Im Agenten-Test ShellBench",
+"land": "us",
+"art": "studie"
+},
+{
+"key": "ChatGPT führt ein gemeinsames Nutzungskontingent",
+"land": "us",
+"art": "werkzeug"
+},
+{
+"key": "Das britische NCSC meldet",
+"land": "uk",
+"art": "vorfall"
 }
 ]
 }

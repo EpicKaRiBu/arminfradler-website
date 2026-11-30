@@ -1,0 +1,174 @@
+{
+ "von": "2026-11-23",
+ "bis": "2026-11-29",
+ "stand": "2026-11-30",
+ "freigegeben": "ENTWURF (Wochenlauf 30.11.2026)",
+ "meldungen": [
+  {
+   "datum": "2026-11-23",
+   "titel": "Anthropic-Studie: KI bringt mehr Ergebnis, aber weniger Neueinstellungen",
+   "was": "Anthropic hat 66 Personen bei 58 US-Kundenfirmen befragt. Meist bringe KI mehr Ergebnis statt Kostensenkung, Kündigungen wegen KI waren selten. In zwei Dritteln der Firmen wurde aber wegen KI weniger eingestellt.",
+   "einordnung": "Kein repräsentatives Bild, aber ein ehrliches Detail: Der Effekt zeigt sich zuerst bei Stellen, die nicht nachbesetzt werden. Für Leitungen eine Frage für die Personalplanung, nicht für Panik.",
+   "gewicht": "gut",
+   "art": "studie",
+   "fuer": [
+    "betrieb",
+    "bildung"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "Anthropic, 23.11.2026",
+     "u": "https://www.anthropic.com/research/working-with-ai"
+    }
+   ]
+  },
+  {
+   "datum": "2026-11-23",
+   "titel": "Googles KI-Suche darf auf Wunsch in Drive schauen",
+   "was": "Der KI-Modus der Google-Suche kann sich nun mit Google Drive, Wallet und der Gemini-App verbinden, wenn man das einschaltet. Wallet wird nur gelesen. Zeitplan und Regionen nennt der Bericht nicht.",
+   "einordnung": "Eine Frage für die Datenampel: Darf die private Suche an Arbeitsdateien? Wer Google Workspace nutzt, klärt das kurz in den Hausregeln.",
+   "gewicht": "gut",
+   "art": "werkzeug",
+   "fuer": [
+    "bildung",
+    "schule",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "TechCrunch, 23.11.2026",
+     "u": "https://techcrunch.com/2026/11/23/google-searchs-ai-mode-can-now-tap-into-drive-and-wallet-for-more-personalized-responses/"
+    }
+   ],
+   "verfuegbar": "angekuendigt",
+   "radar": "hausregeln"
+  },
+  {
+   "datum": "2026-11-23",
+   "titel": "OpenAI und Cisco: offener Schutz bis zum Patch",
+   "was": "OpenAI und Cisco stellen „Shirudo“ vor, eine quelloffene Software, die Linux-Server schützen soll, während Updates ausgerollt werden. Preise gibt es keine, der Code liegt öffentlich.",
+   "einordnung": "Für die meisten Organisationen nur über den IT-Dienstleister relevant. Ersetzt das Update nicht, überbrückt nur die Zeit bis dahin.",
+   "gewicht": "laut",
+   "art": "sicherheit",
+   "fuer": [
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "OpenAI, 23.11.2026",
+     "u": "https://openai.com/index/introducing-shirudo/"
+    }
+   ],
+   "verfuegbar": "allgemein"
+  },
+  {
+   "datum": "2026-11-24",
+   "titel": "Google stellt KI-Agenten in Workspace auf neue Wege um",
+   "was": "Google macht MCP-Server und eine Kommandozeile für Workspace allgemein verfügbar. Ab 1. Februar 2027 sollen KI-Agenten Gmail, Drive und Kalender technisch über diese Wege nutzen statt über die bisherigen Schnittstellen. Ab 1. April 2027 wird die höhere Nutzungsstufe verrechnet, die Standardstufe bleibt gratis.",
+   "einordnung": "Wer Agenten oder Automatisierungen an Google Workspace angebunden hat, fragt bis Jänner den Dienstleister, ob sie umgestellt werden. Gleichzeitig ein guter Anlass, aufzuschreiben, welche Agenten überhaupt auf Postfach und Dateien zugreifen.",
+   "gewicht": "wichtig",
+   "art": "werkzeug",
+   "fuer": [
+    "bildung",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "Google Workspace Updates, 24.11.2026",
+     "u": "https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html"
+    }
+   ],
+   "verfuegbar": "allgemein",
+   "radar": "hausregeln"
+  },
+  {
+   "datum": "2026-11-24",
+   "titel": "Großbritannien: KI-Angriffe nutzen alte Schwächen",
+   "was": "Das britische Zentrum für Cybersicherheit meldet seit September mehrere Vorfälle mit autonomen Angriffswerkzeugen, die zu Einbrüchen und Ausfällen führten. Ausgenutzt werden laut NCSC bekannte Schwächen: offen erreichbare Systeme, schwache Passwörter, Entwickler-Schnittstellen.",
+   "einordnung": "Die beruhigende Nachricht darin: Grundschutz wirkt weiter. Updates, starke Passwörter mit zweitem Faktor und nichts unnötig offen im Netz. Das passt zu Googles Bericht vom 16. November.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "schule",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "uk",
+   "quellen": [
+    {
+     "t": "TechCrunch, 24.11.2026",
+     "u": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/"
+    }
+   ],
+   "radar": "grundschutz"
+  },
+  {
+   "datum": "2026-11-24",
+   "titel": "Agenten-Test: Ein Drittel der Alltagsaufgaben misslingt",
+   "was": "Im neuen Test ShellBench, gebaut aus über zehn Millionen echten Agenten-Interaktionen, scheiterten auch die besten Modelle an mehr als einem Drittel der Alltagsaufgaben. 15,7 % der Versuche verletzten eine Sicherheitsregel, 40,3 % empfahlen doppelte oder falsche Rechnungszahlungen.",
+   "einordnung": "Agenten können viel, aber nicht unbeaufsichtigt. Bei allem, was Geld, Termine oder vertrauliche Daten berührt, entscheidet am Ende ein Mensch.",
+   "gewicht": "gut",
+   "art": "studie",
+   "fuer": [
+    "betrieb",
+    "gemeinde",
+    "bildung"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "TechCrunch, 24.11.2026",
+     "u": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/"
+    }
+   ],
+   "radar": "pruefroutine"
+  },
+  {
+   "datum": "2026-11-24",
+   "titel": "Gemini Notebook: Lernkarten mit Stoppuhr, ohne eigenen Admin-Schalter",
+   "was": "Google ergänzt die Lernkarten in Gemini Notebook um Bilder aus den Quellen, eine Stoppuhr für Prüfungsbedingungen und Erinnerungen am Handy. Das gilt für Workspace-Kund:innen und private Konten. Einen eigenen Admin-Schalter für diese Funktion gibt es nicht.",
+   "einordnung": "Für Schulen mit Google-Konten: Ob Gemini Notebook überhaupt aktiv ist, entscheidet die Verwaltung. Wer es freigibt, bekommt diese Neuerungen automatisch mit.",
+   "gewicht": "gut",
+   "art": "werkzeug",
+   "fuer": [
+    "schule",
+    "bildung"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "Google Workspace Updates, 24.11.2026",
+     "u": "https://workspaceupdates.googleblog.com/2026/11/new-study-enhancements-for-flashcards-in-Gemini-Notebook.html"
+    }
+   ],
+   "verfuegbar": "allgemein"
+  },
+  {
+   "datum": "2026-11-25",
+   "titel": "ChatGPT: Chat und Agent teilen sich ein Kontingent",
+   "was": "OpenAI legt die Nutzungsgrenzen für Chat und den Agenten „Work“ zusammen, zuerst für wenige Pro-Konten, breiter im Dezember. Schnelle Instant-Chats bleiben unbegrenzt. Wer viel nutzt, ist laut OpenAI früher am Limit.",
+   "einordnung": "Für Kurse und Workshops: Lange Agenten-Aufgaben vorher testen und nicht mit dem Kontingent der Teilnehmenden planen.",
+   "gewicht": "gut",
+   "art": "werkzeug",
+   "fuer": [
+    "bildung",
+    "schule"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "TechCrunch, 25.11.2026",
+     "u": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/"
+    }
+   ],
+   "verfuegbar": "vorschau"
+  }
+ ]
+}
