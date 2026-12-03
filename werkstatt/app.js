@@ -122,7 +122,7 @@ function neueBuehne(el, cv, art) {
   if (art === 'schwelle') {
     B.motiv = el.dataset.motiv;
     const k = el.querySelector('.klebe');
-    k.insertAdjacentHTML('beforeend', `<div class="verb"><span class="nr">Kapitel ${el.dataset.nr}</span><span class="wortgross"><span>${esc(el.dataset.verb)}</span></span><span class="frage">${esc(el.dataset.frage || '')}</span></div><div class="zaehler" aria-hidden="true"><b>0</b><span>Linien</span></div><button type="button" class="wahltaste">Eine andere Linie wählen</button><div class="tipphin" aria-hidden="true">${fein ? 'Klicken' : 'Tippen'} Sie eine an.<br>Dann wählen Sie.</div>`);
+    k.insertAdjacentHTML('beforeend', `<div class="verb"><span class="nr">Kapitel ${el.dataset.nr}</span><span class="wortgross"><span>${esc(el.dataset.verb)}</span></span><span class="frage">${esc(el.dataset.frage || '')}</span><span class="legende"><span><i class="l-grau"></i> Vorschläge der Maschine</span><span><i class="l-rot"></i> die gewählte Linie</span></span></div><div class="zaehler" aria-hidden="true"><b>0</b><span>Linien</span></div><button type="button" class="wahltaste">Eine andere Linie wählen</button><div class="tipphin" aria-hidden="true">${fein ? 'Klicken' : 'Tippen'} Sie eine an.<br>Dann wählen Sie.</div>`);
     B.verb = k.querySelector('.verb'); B.zahl = k.querySelector('.zaehler'); B.tipp = k.querySelector('.tipphin');
   } else if (art === 'auftakt') {
     B.motiv = 'kringel'; B.zahl = $('#heroZahl'); B.tipp = $('#heroTipp');
@@ -194,7 +194,7 @@ function emblem(B, v, mein) {
   e.querySelector('i').textContent = mein ? 'Ihre Wahl' : '';
 }
 function fortschritt(B) {
-  const vor = B.art === 'schwelle' && !still ? innerHeight * .45 : 0;
+  const vor = B.art === 'schwelle' && !still ? innerHeight * .08 : 0;
   const span = B.hoehe - innerHeight + vor; if (span <= 0) return 1;
   return clamp((scrollY - B.top + vor) / span);
 }
@@ -264,7 +264,7 @@ function zeichne(B, p) {
   }
   if (B.tipp) B.tipp.classList.toggle('an', burst > .5 && wahl < .9 && (held ? p < .76 : p < .7));
   B.waehlbar = burst > .35 && (held ? p < .78 : p < .72);
-  if (B.verb) B.verb.classList.toggle('an', p > .1 && p < .985);
+  if (B.verb) B.verb.classList.toggle('an', p > .06);
   if (!B.wahlKlang && wahl > .5) { B.wahlKlang = true; B.glowT = performance.now(); akkord(); }
   if (wahl < .2) B.wahlKlang = false;
   if (held) {
@@ -362,7 +362,7 @@ $$('.zeilen').forEach(h => {
       const o = document.createElement('span'); o.className = 'wort'; const i = document.createElement(istEm ? 'em' : 'span'); i.textContent = w; o.appendChild(i); h.appendChild(o);
     });
   });
-  [...h.querySelectorAll('.wort>*')].forEach((s, i) => s.style.transitionDelay = i * 70 + 'ms');
+  [...h.querySelectorAll('.wort>*')].forEach((s, i) => s.style.transitionDelay = Math.min(i * 45, 400) + 'ms');
 });
 $$('.wort>em').forEach(e => e.style.display = 'inline-block');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('an'); io.unobserve(e.target); } }), { threshold: .2, rootMargin: '0px 0px -8% 0px' });
@@ -418,7 +418,7 @@ function tick(erzwingen) {
   if (vor && vor.f.klasse !== m.f.klasse) { const t = ease(clamp((mitte - m.top) / (vh * .55))); bg = mischFarbe(vor.f.bg, m.f.bg, t); ink = t < .5 ? vor.f.ink : m.f.ink; pen = t < .5 ? vor.f.faden : m.f.faden; }
   $('#hg').style.background = bg;
   $('#kopf').classList.toggle('fest', y > vh * .6);
-  const k = ink + pen;
+  const k = ink + pen + bg;
   if (k !== kopfFarbe) { kopfFarbe = k; const r = document.documentElement.style; r.setProperty('--kink', ink); r.setProperty('--kpen', pen); r.setProperty('--kbg', bg); }
   const titelSek = MESS.slice().reverse().find(x => x.top <= y + vh * .4 && x.s.dataset.titel);
   $('#kopfTitel').textContent = titelSek && y > vh * 3.2 ? titelSek.s.dataset.titel : '';
