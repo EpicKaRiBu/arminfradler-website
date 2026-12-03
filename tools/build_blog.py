@@ -297,6 +297,9 @@ def main():
         for f in sorted(os.listdir(ln)):
             if f.endswith('.html') and f != 'stilbuch.html':
                 sm.append(f'<url><loc>{base}/lernnetz/{"" if f == "index.html" else f}</loc><lastmod>{datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ln, f))).isoformat()}</lastmod></url>')
+    # KI-Werkstatt: Schaufenster mit Unterseiten (eigener Ordner werkstatt/)
+    if os.path.isdir(os.path.join(ROOT, 'werkstatt')):
+        sm.append(f'<url><loc>{base}/werkstatt/</loc><lastmod>{heute}</lastmod></url>')
     sm += [f'<url><loc>{base}/impulse/{p["slug"]}/</loc><lastmod>{str(p.get("updated") or p["date"])[:10]}</lastmod></url>' for p in posts]
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')

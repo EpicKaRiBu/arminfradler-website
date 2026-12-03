@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Die Marsschleife</title>
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+<link href="schriften/schriften.css" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed
+   IDEA a hand-cut Scherenschnitt that is also a correct astronomical record
+   PICTURE the apparent path of Mars around its 2027 opposition, cut from one black sheet, stars bridged to the ribbon
+   COLOUR cotton paper #f3efe6, paper black #151312, one muted rust for the planet; night: deep blue ground, pale paper
+   TYPE Cormorant Garamond + Instrument Sans
+   LAYOUT full-width cut sheet as the first screen, title in its quiet top-left corner, controls below, orrery inset bottom-right */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#0d1322);--ink:light-dark(#151312,#ece6d8);--cut:light-dark(#151312,#ece6d8);--shadow:light-dark(rgba(60,45,30,.22),rgba(0,0,0,.55));--rust:light-dark(#a4472b,#e0805e);--muted:light-dark(#5a524a,#a9a291)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);max-width:60ch;margin:0}
+.sheet{position:relative;height:min(68svh,620px,110vw);min-height:340px;margin-top:18px}
+.sheet>svg{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:14px}
+button{font:500 16px "Instrument Sans",sans-serif;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+input[type=range]{flex:1 1 260px;accent-color:var(--rust);height:44px}
+.date{font:600 22px "Cormorant Garamond",serif;white-space:nowrap;min-width:9em}
+.coda{font:500 clamp(24px,3.4vw,34px)/1.2 "Cormorant Garamond",serif;margin:22px 0 0;max-width:30ch;opacity:0;transition:opacity 1.6s}.coda.on{opacity:1}
+.note{color:var(--muted);font-size:14px;max-width:70ch;margin-top:18px}
+</style>
+
+<div class="band">
+  <h1>Die Marsschleife</h1>
+  <p class="sub">Gut zwei Monate lang sieht es so aus, als ginge Mars zurück. Er geht immer vorwärts. Wir überholen ihn nur.</p>
+  <div class="sheet" id="sheet"><svg id="s" role="img" aria-label="Scheinbare Bahn des Mars mit Rückwärtsschleife, als schwarzer Scherenschnitt"></svg></div>
+  <div class="row">
+    <button id="play" type="button">Abspielen</button>
+    <input id="t" type="range" min="0" max="1000" value="1000" aria-label="Zeitpunkt">
+    <span class="date" id="date"></span>
+  </div>
+  <p class="coda" id="coda">Von hier aus sieht es aus wie ein Umweg. Von oben ist es ein Überholen.</p>
+  <p class="note">Die Bahn ist berechnet und als Scherenschnitt aus einem einzigen Blatt gedacht: Rahmen, Bahn und Sterne hängen zusammen. Vereinfachtes Modell: Kreisbahnen, Bahnneigung des Mars 1,85°, aufsteigender Knoten 49,6°, Opposition am 19. Februar 2027. Die Höhe der Schleife ist zur Sichtbarkeit fünffach überhöht. Kleiner Kreis links oben: Sonne, Erde und Mars von oben, mit der Blickrichtung.</p>
+</div>
+
+<script>
+{
+const s=document.getElementById('s'),sheet=document.getElementById('sheet'),range=document.getElementById('t'),dateEl=document.getElementById('date'),btn=document.getElementById('play');
+const D=Math.PI/180,inc=1.85*D,node=49.6*D,th0=150*D,Pm=1.8808,am=1.5237;
+const T0=Date.UTC(2027,1,19),SPAN=0.62;
+const N=700;
+function geo(t){
+  const te=th0+2*Math.PI*t,ex=Math.cos(te),ey=Math.sin(te);
+  const u=th0+2*Math.PI*t/Pm-node;
+  const mx=am*(Math.cos(node)*Math.cos(u)-Math.sin(node)*Math.sin(u)*Math.cos(inc));
+  const my=am*(Math.sin(node)*Math.cos(u)+Math.cos(node)*Math.sin(u)*Math.cos(inc));
+  const mz=am*Math.sin(u)*Math.sin(inc);
+  const dx=mx-ex,dy=my-ey;
+  return {lon:Math.atan2(dy,dx),lat:Math.atan2(mz,Math.hypot(dx,dy)),ex,ey,mx,my};
+}
+const pts=[];let prev=null,off=0;
+for(let i=0;i<=N;i++){const t=-SPAN+2*SPAN*i/N,g=geo(t);let l=g.lon;if(prev!==null){while(l+off-prev>Math.PI)off-=2*Math.PI;while(l+off-prev<-Math.PI)off+=2*Math.PI}l+=off;prev=l;pts.push({t,lon:l,lat:g.lat*5,g})}
+const lons=pts.map(p=>p.lon),lats=pts.map(p=>p.lat);
+const lo0=Math.min(...lons),lo1=Math.max(...lons),la0=Math.min(...lats),la1=Math.max(...lats);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const noise=[];for(let i=0;i<=N;i++)noise.push((rnd()-.5));
+for(let k=0;k<8;k++)for(let i=1;i<N;i++)noise[i]=(noise[i-1]+noise[i]+noise[i+1])/3;
+const starSeeds=[];for(let i=0;i<260;i++)starSeeds.push([rnd(),rnd(),rnd(),rnd()]);
+function star(cx,cy,r,rot){let d='';for(let k=0;k<10;k++){const a=rot+k*Math.PI/5,rr=k%2?r*.42:r;d+=(k?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'}
+function draw(){
+  const W=sheet.clientWidth,H=sheet.clientHeight,narrow=W<560;
+  const m={l:W*.07,r:W*.07,t:H*.1,b:H*(narrow?.12:.22)};
+  const X=l=>m.l+(lo1-l)/(lo1-lo0)*(W-m.l-m.r);
+  const hh=Math.min(H-m.t-m.b,(W-m.l-m.r)*(narrow?.9:.62)),y0=m.t+(H-m.t-m.b-hh)/2;const Y=a=>y0+(la1-a)/(la1-la0)*hh;
+  const k=Math.round(+range.value/1000*N);
+  const sw=Math.max(5,Math.min(11,W/90));
+  const P=pts.map((p,i)=>{const x=X(p.lon),y=Y(p.lat);const q=pts[Math.min(N,i+1)],r=pts[Math.max(0,i-1)];let nx=-(Y(q.lat)-Y(r.lat)),ny=X(q.lon)-X(r.lon);const n=Math.hypot(nx,ny)||1;const w=noise[i]*sw*0.22;return [x+nx/n*w,y+ny/n*w]});
+  const path=P.slice(0,k+1).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  let stars='',bridges='';
+  const oR=narrow?50:Math.min(96,H*.18),ox=(narrow?14:20)+oR+(narrow?14:28),oy=(narrow?14:20)+oR+(narrow?14:24);
+  const fr=narrow?10:16,fi=fr+(narrow?5:8);
+  const cols=narrow?9:17,step=(W-2*fi)/(cols+1);
+  for(let c=1;c<=cols;c++){
+    const q=starSeeds[c],x=fi+c*step+(q[0]-.5)*step*.35;
+    if(x<ox+oR+16&&x>ox-oR-16)continue;
+    let maxY=H-fi;for(let j=0;j<=N;j++){if(Math.abs(P[j][0]-x)<sw*1.6)maxY=Math.min(maxY,P[j][1])}
+    const room=maxY-fi-sw*2.6;if(room<30)continue;
+    const L=Math.min(room,(narrow?30:46)+q[1]*(narrow?70:150));
+    const sy=fi+L,r=(narrow?4.5:6)+q[2]*(narrow?3:5);
+    bridges+=`M${x.toFixed(1)} ${fi}L${x.toFixed(1)} ${(sy-r*.4).toFixed(1)}`;
+    stars+=star(x,sy,r,-Math.PI/2);
+  }
+  bridges+=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}L${P[0][0]>W/2?W-fi:fi} ${P[0][1].toFixed(1)}`+(k>=N?`M${P[N][0].toFixed(1)} ${P[N][1].toFixed(1)}L${P[N][0]>W/2?W-fi:fi} ${P[N][1].toFixed(1)}`:'');
+  const frame=`M${fr} ${fr}H${W-fr}V${H-fr}H${fr}Z`;
+  const cur=P[k],g=pts[k].g;
+  const sc=oR/1.7,E=[ox+g.ex*sc,oy-g.ey*sc],M=[ox+g.mx*sc,oy-g.my*sc];
+  const sh='var(--shadow)',cut='var(--cut)';
+  const body=`<path d="${frame}" fill="none" stroke="C" stroke-width="${narrow?5:7}"/><path d="M${ox} ${oy-oR}L${ox} ${fr}" stroke="C" stroke-width="2"/><path d="${bridges}" stroke="C" stroke-width="1.6" fill="none"/><path d="${stars}" fill="C"/><path d="${path}" stroke="C" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="${ox}" cy="${oy}" r="${oR}" fill="none" stroke="C" stroke-width="2"/><circle cx="${ox}" cy="${oy}" r="${sc}" fill="none" stroke="C" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="${ox}" cy="${oy}" r="${sc*am}" fill="none" stroke="C" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <path d="M${E[0]} ${E[1]}L${(E[0]+(M[0]-E[0])*1.02).toFixed(1)} ${(E[1]+(M[1]-E[1])*1.02).toFixed(1)}" stroke="C" stroke-width="1.6"/><circle cx="${ox}" cy="${oy}" r="${narrow?5:7}" fill="C"/><circle cx="${E[0]}" cy="${E[1]}" r="${narrow?3.5:4.5}" fill="C"/>`;
+  s.innerHTML=`<g transform="translate(2.5 3.5)">${body.replaceAll('"C"','"'+sh+'"')}</g>${body.replaceAll('"C"','"'+cut+'"')}
+  <circle cx="${cur[0]}" cy="${cur[1]}" r="${sw*1.25}" fill="var(--rust)"/><circle cx="${M[0]}" cy="${M[1]}" r="${narrow?4:5.5}" fill="var(--rust)"/>`;
+  const d=new Date(T0+pts[k].t*365.25*864e5);
+  document.getElementById('coda').classList.toggle('on',k>=N);dateEl.textContent=d.toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric'});
+}
+const ro=new ResizeObserver(draw);ro.observe(sheet);
+range.addEventListener('input',draw);
+let raf=null,last=0;
+function step(ts){if(!last)last=ts;const v=+range.value+(ts-last)*.09;last=ts;if(v>=1000){range.value=1000;draw();stop();return}range.value=v;draw();raf=requestAnimationFrame(step)}
+function stop(){cancelAnimationFrame(raf);raf=null;last=0;btn.textContent='Abspielen'}
+btn.addEventListener('click',()=>{if(raf){stop();return}if(+range.value>=1000)range.value=0;btn.textContent='Anhalten';raf=requestAnimationFrame(step)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){range.value=0;btn.textContent='Anhalten';raf=requestAnimationFrame(step)}
+draw();
+}
+</script>
+
+<script>
+/* Anonymer Seitenzähler wie auf arminfradler.at: nur Seite und Herkunft, keine IP, kein Cookie */
+if(/^(www\.)?arminfradler\.at$/.test(location.hostname)&&!navigator.webdriver&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){try{fetch('https://jfdxewwynvmahhgtmdvg.supabase.co/functions/v1/zaehler',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({seite:location.pathname,herkunft:document.referrer,quelle:new URLSearchParams(location.search).get('quelle')||''})}).catch(()=>{})}catch(e){}}
+</script>

@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tausend Linien, eine Wahl · KI-Werkstatt · Armin Fradler</title>
+<meta name="description" content="Ein Rundgang durch die KI-Werkstatt: Filme, erfundene Stile, ein Lied, ein Spiel, und die Frage, wer dabei kreativ war.">
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+<link href="schriften/schriften.css" rel="stylesheet">
+<link rel="canonical" href="https://arminfradler.at/werkstatt/">
+<meta property="og:title" content="Tausend Linien, eine Wahl">
+<meta property="og:description" content="Ein Rundgang durch die KI-Werkstatt von Armin Fradler. Die Maschine macht Möglichkeiten. Der Mensch wählt und gibt den Grund.">
+<meta property="og:image" content="https://arminfradler.at/werkstatt/media/dorf.jpg">
+<style>
+/* VOICE  occasion: quiet, warm, a little cheeky; German, short sentences, Sie
+   IDEA   one red line. A person draws it, a machine turns it into hundreds, someone chooses one, and it runs on. Every chapter opens with that moment, and the visitor can make the choice themselves.
+   PICTURE the line itself, drawn on a full-screen canvas at every threshold; the medium of each chapter recolours it (amber light, patent ink, consent green)
+   COLOUR one scene per chapter: paper, village night, patent sepia, darkness, grid paper, consent black, cinema black; the background crossfades as you scroll
+   TYPE  Instrument Serif for the big words, Special Elite (house typewriter) for labels, Source Serif 4 to read, Caveat for margin notes
+   LAYOUT long scroll; sticky full-screen thresholds between chapters; a thin rail on the left counts the chapters; phone: one column, same order, thresholds shorter */
+:root{color-scheme:light dark;--type:"Special Elite","Courier New",monospace;--disp:"Instrument Serif","Times New Roman",serif;--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--g:max(6vw,22px,env(safe-area-inset-left,0px));--gr:max(5vw,20px,env(safe-area-inset-right,0px));--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Szenen: jede setzt ihre Farben */
+.sz-papier,.sz-patent,.sz-raster,.sz-stein{--faden:light-dark(#C8372A,#FF6B52)}
+.sz-nacht,.sz-dunkel,.sz-gruen,.sz-kino{--faden:#FF5D4A}
+.sz-stein{--bg:light-dark(#E4E0D6,#14161A);--bg2:light-dark(#D9D4C8,#1C1F24);--card:light-dark(#F4F1EA,#1A1D22);--ink:light-dark(#1C1B19,#E9E6DF);--mute:light-dark(#625E56,#9C998F);--line:light-dark(#C6C0B2,#30343B);--pen:light-dark(#C8372A,#FF6B52);--pen2:light-dark(rgba(200,55,42,.12),rgba(255,107,82,.16))}
+.sz-papier{--bg:light-dark(#F3ECDD,#17140F);--bg2:light-dark(#E9DFCB,#221D16);--card:light-dark(#FBF7EE,#211C15);--ink:light-dark(#1E1B17,#EDE6D6);--mute:light-dark(#6E6556,#A79F90);--line:light-dark(#CDBFA5,#3A3328);--pen:light-dark(#C8372A,#FF6B52);--pen2:light-dark(rgba(200,55,42,.13),rgba(255,107,82,.16))}
+.sz-nacht{--bg:#0A1322;--bg2:#101D33;--card:#13223B;--ink:#EDE6D6;--mute:#9AA7BC;--line:#26395A;--pen:#F2A33A;--pen2:rgba(242,163,58,.16)}
+.sz-patent{--bg:light-dark(#E7D9BA,#1D170E);--bg2:light-dark(#DCCBA6,#2A2216);--card:light-dark(#F1E6CC,#272013);--ink:light-dark(#2B2116,#EADDC2);--mute:light-dark(#6F5D44,#B3A285);--line:light-dark(#BFA97F,#4A3D28);--pen:light-dark(#9A2F1C,#E8835E);--pen2:light-dark(rgba(154,47,28,.12),rgba(232,131,94,.16))}
+.sz-dunkel{--bg:#100F12;--bg2:#19171C;--card:#1C1A20;--ink:#EDE6D6;--mute:#9A9388;--line:#2F2C33;--pen:#F7E7C1;--pen2:rgba(247,231,193,.14)}
+.sz-raster{--bg:light-dark(#F1EEE6,#121417);--bg2:light-dark(#E6E2D8,#1A1D21);--card:light-dark(#FAF8F3,#191C20);--ink:light-dark(#1C1B19,#E9E6DF);--mute:light-dark(#67635B,#9C998F);--line:light-dark(#D2CCBF,#2E3238);--pen:light-dark(#C8372A,#FF6B52);--pen2:light-dark(rgba(200,55,42,.12),rgba(255,107,82,.16))}
+.sz-gruen{--bg:#0C0D0E;--bg2:#141618;--card:#EDE6D3;--ink:#EEE9DD;--mute:#8E8A80;--line:#2A2D30;--pen:#2BD46B;--pen2:rgba(43,212,107,.14)}
+.sz-kino{--bg:#050506;--bg2:#0E0E10;--card:#121214;--ink:#F2EFE8;--mute:#8D877C;--line:#2A2826;--pen:#FF5D4A;--pen2:rgba(255,93,74,.16)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:#F3ECDD;color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#17140F}}
+:root[data-theme=dark] body{background:#17140F}
+#hg{position:fixed;inset:0;z-index:0;background:var(--bg)}
+#korn{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:korn 1.2s steps(4) infinite}
+@keyframes korn{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+main{position:relative;z-index:2}
+section{position:relative;color:var(--ink)}
+.inner{max-width:1240px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+.band{padding-block:clamp(60px,9vw,130px) clamp(36px,5vw,72px);scroll-margin-top:70px}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font:400 clamp(46px,6.6vw,104px)/.96 var(--disp);letter-spacing:-.015em;max-width:14ch}
+h2 em,h1 em{font-style:italic;color:var(--pen)}
+h3{font:400 clamp(26px,2.6vw,36px)/1.08 var(--disp)}
+p{margin:0 0 .85em;max-width:60ch}
+a{color:inherit;text-decoration-color:var(--pen);text-underline-offset:3px}
+.kap{font:400 14px/1.3 var(--type);letter-spacing:.06em;text-transform:uppercase;color:var(--faden);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.kap::before{content:"";width:28px;height:1.5px;background:currentColor}
+.lead{font-size:clamp(20px,1.9vw,24px);line-height:1.5;max-width:38ch}
+.klein{font:15.5px/1.5 var(--sans);color:var(--mute)}
+.notiz{font:500 clamp(24px,2.6vw,30px)/1.12 var(--hand);color:var(--pen);transform:rotate(-2deg);display:inline-block}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+.zwei.um{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.stack>*+*{margin-top:16px}
+button,.knopf{font:600 15px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid currentColor;border-radius:999px;padding:13px 20px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+button:hover,.knopf:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,.knopf:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.knopf.voll{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.knopf.voll:hover{background:var(--pen);border-color:var(--pen);color:#fff}
+.stempel{position:absolute;right:12px;bottom:12px;font:600 11px/1 var(--sans);letter-spacing:.04em;color:#C8372A;background:rgba(251,247,238,.92);border:1.5px solid #C8372A;border-radius:3px;padding:4px 6px;transform:rotate(-3deg);z-index:3}
+.stempel span{font-weight:400;color:#6E6556;margin-left:4px}
+figure{margin:0;position:relative}
+figcaption{font:15px/1.45 var(--sans);color:var(--mute);margin-top:12px}
+.blatt{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Einblenden */
+.auf{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.auf.an{opacity:1;transform:none}
+.wort{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .2em .08em 0;margin:0 -.2em -.08em 0}
+.wort>span{display:inline-block;transform:translateY(105%);transition:transform 1.05s var(--ease)}
+.zeilen.an .wort>span{transform:none}
+/* Kopfzeile */
+.kopf{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) 12px var(--g);color:var(--kink,#1E1B17);font:14px var(--sans);pointer-events:none;transition:color .6s}
+.kopf>*{pointer-events:auto}
+.kopf::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kbg,#F3ECDD);opacity:0;transition:opacity .5s;box-shadow:0 1px 0 rgba(128,118,100,.18)}
+.kopf.fest::before{opacity:1}
+.marke{font:400 17px var(--type);text-decoration:none;white-space:nowrap}
+.kopf .mitte{font:400 13px var(--type);letter-spacing:.06em;text-transform:uppercase;opacity:.75;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7;padding-top:2px}
+.kopf .rechts{display:flex;gap:10px;align-items:center}
+.kopf button{color:inherit;border-color:currentColor;min-height:38px;padding:8px 14px;font-size:13.5px;background:transparent}
+.kopf button:hover{background:currentColor}
+.kopf button:hover span{color:var(--kbg,#F3ECDD)}
+.kopf .ki{font:13px var(--sans);opacity:.75;white-space:nowrap}
+.welle{display:inline-flex;gap:2px;align-items:center;height:12px}
+.welle i{width:2px;height:4px;background:currentColor;border-radius:1px;transition:height .2s}
+.ton-an .welle i{animation:welle 1s ease-in-out infinite}
+.ton-an .welle i:nth-child(2){animation-delay:-.3s}.ton-an .welle i:nth-child(3){animation-delay:-.6s}
+@keyframes welle{0%,100%{height:3px}50%{height:12px}}
+/* Faden-Schiene links */
+#schiene{position:fixed;left:clamp(10px,1.6vw,24px);top:50%;transform:translateY(-50%);height:min(62vh,560px);width:22px;z-index:25;pointer-events:none;opacity:0;transition:opacity .6s}
+#schiene.an{opacity:1}
+#schiene .spur{position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--kink,#1E1B17);opacity:.22}
+#schiene .voll{position:absolute;left:9.5px;top:0;width:2px;background:var(--kpen,#C8372A);height:0;border-radius:2px}
+#schiene a{position:absolute;left:0;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center;pointer-events:auto;text-decoration:none}
+#schiene a i{width:7px;height:7px;border-radius:50%;background:var(--kbg,#F3ECDD);border:1.5px solid var(--kink,#1E1B17);transition:transform .3s,background .3s}
+#schiene a.dran i{background:var(--kpen,#C8372A);border-color:var(--kpen,#C8372A);transform:scale(1.35)}
+#schiene a span{position:absolute;left:26px;font:400 12px var(--type);white-space:nowrap;color:var(--kink,#1E1B17);opacity:0;transform:translateX(-4px);transition:.3s}
+#schiene a:hover span,#schiene a:focus-visible span{opacity:1;transform:none}
+/* Cursor */
+#zeiger{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--kpen,#C8372A);border-radius:50%;z-index:40;pointer-events:none;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .3s,background .3s}
+#zeiger.an{opacity:.9}
+#zeiger.gross{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(200,55,42,.08)}
+#zeiger.wahl{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--kpen,#C8372A)}
+/* Auftakt */
+.auftakt{height:380vh}
+.auftakt.kurz{height:auto}
+.klebe{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.klebe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.satz{position:absolute;left:var(--g);right:var(--gr);text-align:center;font:400 clamp(30px,4.6vw,66px)/1.06 var(--disp);letter-spacing:-.01em;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+.satz.an{opacity:1;transform:none}
+.satz em{font-style:italic;color:var(--pen)}
+.satz.unten{bottom:13vh}
+.satz.oben{top:15vh}
+.tipp .z{opacity:0;animation:tipp .01s forwards}
+.tipp .punkt{color:var(--pen)}
+@keyframes tipp{to{opacity:1}}
+.titel{position:absolute;left:0;right:0;bottom:0;padding:0 var(--gr) clamp(36px,7vh,80px) var(--g);display:grid;gap:22px;justify-items:start;opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);pointer-events:none}
+.titel.an{opacity:1;transform:none;pointer-events:auto}
+.titel h1{font:400 clamp(54px,10.5vw,178px)/.86 var(--disp);letter-spacing:-.03em;max-width:9ch}
+.titel .unter{display:grid;grid-template-columns:minmax(0,46ch) auto;gap:20px 40px;align-items:end;width:100%;justify-content:space-between}
+.titel .unter p{margin:0;font-size:clamp(17px,1.5vw,20px)}
+.inhalt{display:grid;grid-template-columns:repeat(3,auto);gap:4px 24px;font:13.5px/1.6 var(--type)}
+.inhalt a{text-decoration:none;color:var(--mute)}
+.inhalt a b{color:var(--pen);font-weight:400;margin-right:6px}
+.inhalt a:hover{color:var(--ink)}
+.zaehler{position:absolute;right:var(--gr);top:calc(env(safe-area-inset-top,0px) + 70px);text-align:right;font:400 13px/1.5 var(--type);color:var(--mute);opacity:0;transition:opacity .5s}
+.zaehler b{display:block;font:400 clamp(34px,4vw,56px)/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums}
+.zaehler.an{opacity:1}
+.tipphin{position:absolute;right:var(--gr);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font:500 22px/1.1 var(--hand);color:var(--pen);opacity:0;transition:opacity .5s;pointer-events:none;transform:rotate(-2deg);text-align:right;max-width:16ch}
+.tipphin.an{opacity:1}
+.wahltaste{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:5;opacity:0;pointer-events:none;clip-path:inset(50%);font:600 15px var(--sans);padding:10px 16px;border-radius:999px;border:1px solid var(--faden);background:var(--bg);color:var(--ink)}
+.wahltaste:focus-visible{opacity:1;pointer-events:auto;clip-path:none;outline:2px solid var(--faden);outline-offset:3px}
+.ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scrollhin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);font:400 12px var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:grid;justify-items:center;gap:8px;transition:opacity .5s}
+.scrollhin i{width:1px;height:38px;background:linear-gradient(var(--pen) 50%,transparent 50%);background-size:1px 76px;animation:fall 1.8s linear infinite}
+@keyframes fall{from{background-position:0 -38px}to{background-position:0 38px}}
+/* Schwellen */
+.schwelle{height:165vh}
+.vorende{padding-bottom:0}
+.gegenprobe{margin-top:clamp(28px,4vw,56px)}.gegenprobe .kino{background:#03050a}.vorende .inner{max-width:900px}
+.schwelle .klebe{cursor:crosshair}
+.verb{position:absolute;left:var(--g);bottom:calc(env(safe-area-inset-bottom,0px) + clamp(28px,7vh,70px));pointer-events:none}
+.verb .nr{font:400 14px var(--type);letter-spacing:.08em;text-transform:uppercase;color:var(--pen);display:block;margin-bottom:10px;opacity:0;transition:opacity .6s}
+.verb .wortgross{display:block;font:italic 400 clamp(64px,15vw,250px)/.82 var(--disp);letter-spacing:-.035em;color:var(--ink);overflow:hidden;padding:0 .22em .06em 0}
+.verb .wortgross span{display:inline-block;transform:translateY(102%);transition:transform 1.1s var(--ease)}
+.verb.an .wortgross span{transform:none}.verb.an .nr{opacity:1}
+.verb .frage{display:block;font:400 clamp(18px,1.7vw,23px)/1.35 var(--serif);margin-top:16px;max-width:30ch;opacity:0;transform:translateY(10px);transition:opacity .8s .2s,transform .8s .2s var(--ease)}
+.verb.an .frage{opacity:1;transform:none}
+/* Emblem: die gewählte Linie im Kapitel */
+.emblem{display:inline-flex;align-items:center;gap:8px;margin-left:6px}
+.emblem svg{height:24px;width:auto;max-width:70px;overflow:visible}
+.emblem path{fill:none;stroke:var(--faden,var(--pen));stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.emblem i{font:500 20px/1 var(--hand);text-transform:none;letter-spacing:0;font-style:normal}
+#selbstZiehen{position:absolute;left:50%;top:calc(46% + 44px);transform:translateX(-50%);font-size:14px;min-height:42px;transition:opacity .4s;background:transparent}
+#ziehHinweis{position:absolute;left:0;right:0;top:calc(46% + 50px);text-align:center;font:500 24px var(--hand);color:var(--pen);pointer-events:none}
+.klebe canvas.zeichnen{touch-action:none;cursor:crosshair;z-index:2}
+/* Dorf */
+.weit{width:100%;margin-top:clamp(36px,6vw,70px);padding-inline:0}
+.weit .rahmenweit{margin:0 auto;width:calc(100% - var(--g) - var(--gr));max-width:1500px;border-radius:14px;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.kino{position:relative;background:#000;overflow:hidden;aspect-ratio:854/480}
+.kino video{width:100%;height:100%;display:block;object-fit:cover}
+.ton{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(8,10,14,.62);color:#f2efe8;border-color:rgba(242,239,232,.45);font-size:13.5px;min-height:40px;padding:8px 14px;backdrop-filter:blur(6px)}
+.ton:hover{background:#f2efe8;color:#0a0e16;border-color:#f2efe8}
+.story{display:grid;grid-template-columns:4fr 4.5fr 4fr 2.5fr;gap:8px;margin-top:16px}
+.shot{text-align:left;display:block;background:none;border:0;border-top:2px solid var(--line);border-radius:0;padding:12px 6px 0 0;min-height:0;font:14.5px/1.4 var(--sans);color:var(--mute);position:relative}
+.shot:hover{background:none;color:var(--ink)}
+.shot b{display:block;font:400 13px var(--type);color:var(--ink);margin-bottom:4px}
+.shot i{position:absolute;left:0;top:-2px;height:2px;background:var(--pen);width:0}
+.shot.an{color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font:600 15px var(--sans);min-height:32px;color:var(--mute)}
+summary:hover{color:var(--ink)}
+pre{white-space:pre-wrap;font:13px/1.55 ui-monospace,Consolas,monospace;color:var(--mute);background:var(--bg2);padding:16px;border-radius:6px;overflow-x:auto}
+.fakten{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;font:15px/1.45 var(--sans);margin:18px 0}
+.fakten dt{color:var(--mute)}.fakten dd{margin:0}
+/* Stile */
+.formel{display:grid;gap:4px;margin:34px 0 0;border-top:1px solid var(--line)}
+.zeile{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1.15fr);gap:14px;align-items:center;font:16.5px/1.3 var(--sans);padding:16px 0;border-bottom:1px solid var(--line)}
+.zeile .op{font:400 30px var(--disp);color:var(--pen);text-align:center}
+.zeile .ergebnis{font:italic 400 clamp(24px,2.3vw,32px)/1.05 var(--disp)}
+.zeile>span{transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.formel:not(.an) .zeile>span:nth-child(1){opacity:0;transform:translateX(-30px)}
+.formel:not(.an) .zeile>span:nth-child(3){opacity:0;transform:translateX(30px)}
+.formel:not(.an) .zeile>span:nth-child(2),.formel:not(.an) .zeile>span:nth-child(4),.formel:not(.an) .zeile>span:nth-child(5){opacity:0}
+.formel .zeile>span:nth-child(4){transition-delay:.35s}.formel .zeile>span:nth-child(5){transition-delay:.5s}
+.formel .zeile:nth-child(2)>span{transition-delay:.15s}.formel .zeile:nth-child(3)>span{transition-delay:.3s}
+.jury{margin-top:clamp(60px,9vw,120px)}
+.wahl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.kachel{position:relative;padding:0;border:2px solid transparent;border-radius:4px;background:none;aspect-ratio:2/3;overflow:hidden;cursor:pointer;min-height:0;transition:transform .35s var(--ease),border-color .2s}
+.kachel:hover{background:none;transform:translateY(-4px);border-color:var(--line)}
+.kachel img{width:100%;height:100%;object-fit:cover;display:block}
+.kachel[aria-pressed=true]{border-color:var(--pen);transform:translateY(-6px)}
+.kachel[aria-pressed=true]::after{content:"?";position:absolute;right:5px;top:4px;font:700 16px var(--sans);color:#fff;background:var(--pen);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.kachel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kachel svg path{fill:none;stroke:#C8372A;stroke-width:5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset .5s ease-out}
+.kachel.raus svg path{stroke-dashoffset:0}
+.kachel.raus img{filter:grayscale(.8);opacity:.6}
+.gruende{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px;font:15px/1.45 var(--sans)}
+.gruende>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start}
+.gruende img{width:90px;aspect-ratio:2/3;object-fit:cover;border-radius:3px;display:block}
+.gruende b{display:block;font:italic 400 21px var(--disp);margin-bottom:2px}
+/* Querlauf */
+.quer{position:relative}
+.quer .klebe{display:flex;flex-direction:column;justify-content:center}
+.quer .kopfzeile{padding:0 var(--gr) 0 var(--g);display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(18px,3vh,34px)}
+.spur3{display:flex;gap:clamp(18px,2.2vw,34px);padding:0 var(--gr) 0 var(--g);will-change:transform}
+.stueck{display:block;background:none;border:0;padding:0;text-align:left;cursor:zoom-in;color:inherit;min-height:0;font:inherit;border-radius:0;flex:0 0 auto;width:clamp(240px,24vw,360px)}
+.stueck:hover{background:none;color:inherit}
+.galerie .stempel span{display:none}
+.stueck .rahmen{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 24px 50px -24px rgba(0,0,0,.45)}
+.stueck img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.stueck:hover img{transform:scale(1.04)}
+.stueck h3{font-size:26px;margin-top:14px}
+.stueck p{font:15px/1.45 var(--sans);color:var(--mute);margin:6px 0 0}
+.stueck .nr2{display:block;margin-top:12px;font:400 12px var(--type);color:var(--faden);letter-spacing:.06em}
+.tuerzeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(40px,6vw,80px)}
+.tuer{padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start;text-decoration:none;color:inherit;transition:transform .5s var(--ease),border-color .3s}
+.tuer:hover{transform:translateY(-4px);border-color:var(--pen)}
+.tuer svg{width:100%;height:150px;display:block}
+.tuer svg *{fill:none;stroke:var(--ink);stroke-width:1.3}
+.tuer svg .rot{stroke:var(--pen)}
+.tuer .pfeil{font:600 15px var(--sans);color:var(--pen)}
+/* Lightbox */
+dialog{border:0;padding:0;max-height:92svh;overflow:auto;background:#FBF7EE;color:#1E1B17;max-width:min(1040px,94vw);width:100%;border-radius:10px;box-shadow:0 40px 100px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(12,10,8,.8);backdrop-filter:blur(4px)}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+.lb img{width:100%;height:auto;max-height:88vh;object-fit:contain;display:block;background:#E9DFCB}
+.lb .text{padding:28px;display:flex;flex-direction:column;gap:12px;--pen:#C8372A;--mute:#6E6556}
+.lb h3{font-size:34px}
+.zu{align-self:flex-end;color:#1E1B17}
+/* Patent */
+.patent img{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 30px 60px -30px rgba(60,40,10,.5)}
+.patent .ziel{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:2px solid #9A2F1C;opacity:0;transform:scale(.5);transition:opacity .25s,transform .4s var(--ease);pointer-events:none}
+.patent .ziel.an{opacity:1;transform:none}
+.patent .ziel.an::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid #9A2F1C;animation:ping 1.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.teile{list-style:none;padding:0;margin:22px 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.teile li{border-bottom:1px solid var(--line)}
+.teile li button{width:100%;justify-content:flex-start;text-align:left;background:none;border:0;border-radius:0;padding:10px 4px;min-height:46px;font:16.5px/1.4 var(--serif);color:var(--ink);align-items:baseline}
+.teile li button:hover,.teile li button.an{background:var(--pen2);color:var(--ink)}
+.teile b{font:400 17px var(--type);color:var(--pen);min-width:2em}
+/* Hochkant */
+.hoch{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(60px,8vw,110px)}
+.hoch .kino{aspect-ratio:560/752;border-radius:10px}
+.hoch.um{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+.hoch.um>figure{order:2}
+.zweite{font:500 28px/1.1 var(--hand);color:var(--pen)}
+/* Fühlen */
+.licht{font:italic 400 clamp(60px,10vw,170px)/.88 var(--disp);letter-spacing:-.03em;max-width:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),#fff8e6 0,#F7E7C1 14%,#8a8072 38%,#5d5750 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fuehlen-buehne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,6vw,100px);align-items:center;margin-top:clamp(30px,5vw,60px)}
+.fuehlen-buehne .kino{aspect-ratio:560/752;border-radius:10px;box-shadow:0 0 120px -30px rgba(247,231,193,.35)}
+/* Bauen */
+.sz-raster .rasterbg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.62;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.code{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(50px,7vw,90px);align-items:stretch}
+.vasefeld{position:relative;min-height:480px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.vasefeld canvas{position:absolute;inset:0;width:100%;height:100%}
+.regler{display:grid;gap:14px;align-content:start}
+.regler label{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font:15px var(--sans)}
+.regler output{font:400 16px var(--type);text-align:right}
+input[type=range]{accent-color:var(--pen);height:44px;width:100%}
+.quelltext{font:13.5px/1.6 ui-monospace,Consolas,monospace;background:var(--bg2);border-radius:6px;padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink)}
+.quelltext em{font-style:normal;color:var(--pen);font-weight:600}
+.gedanke{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.gedanke svg{position:absolute;inset:0;width:100%;height:100%}
+.gedanke circle.k{fill:none;stroke:var(--ink);stroke-width:1.1}
+.gedanke circle.k.r{stroke:var(--pen)}
+.gedanke .cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:italic 400 clamp(22px,2.4vw,30px) var(--disp);transition:opacity .5s}
+.beleg{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(30px,4vw,48px)}
+.beleg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+/* Abnicken */
+.zustimmung{display:grid;place-items:center;margin-top:clamp(40px,6vw,80px)}
+.nickbox{position:relative;width:100%;max-width:1100px}
+.nickbox .kino{border-radius:10px;aspect-ratio:16/9;background:#0c0d0e}
+.nickbox .kino video{opacity:.32;filter:blur(2px);transition:opacity .6s,filter .6s}
+.nickbox.laeuft .kino video{opacity:1;filter:none}
+.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,86%);background:#EDE6D3;color:#141414;border-radius:6px;padding:22px 22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);font:15px/1.45 var(--sans);z-index:4;transition:transform .5s var(--ease),opacity .4s;animation:nick 1s ease-in-out infinite}
+.banner:hover,.banner:focus-within{animation-play-state:paused}
+@keyframes nick{0%,100%{transform:translate(-50%,-50%) rotate(0)}12%{transform:translate(-50%,-50%) rotate(1.4deg) translateY(3px)}}
+.banner b{display:block;font:700 18px/1.2 var(--sans);margin-bottom:6px}
+.banner p{margin:0 0 14px;color:#4d4a44;font-size:14px}
+.banner .knoepfe{display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap}
+.banner .nein{border:0;background:none;color:#7a766d;font-weight:400;text-decoration:underline;padding:10px 6px;min-height:44px;font-size:14px}
+.banner .nein:hover{background:none;color:#141414}
+.banner .ja{background:#2BD46B;color:#05210f;border-color:#2BD46B;border-radius:4px;padding:12px 18px}
+.banner .ja:hover{background:#21b85a;color:#05210f;border-color:#21b85a}
+.nickbox.laeuft .banner{opacity:0;transform:translate(-50%,-30%) scale(.9);pointer-events:none;animation:none}
+.zustimmzahl{font:400 clamp(70px,12vw,200px)/.85 var(--disp);color:var(--pen);font-variant-numeric:tabular-nums}
+/* Abspann */
+.rollbuehne{height:300vh}
+.rollbuehne .klebe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,5vw,80px);padding:0 var(--gr) 0 var(--g)}
+.rolle{position:relative;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);text-align:center}
+.rolle .lauf{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rolle .r{font:400 12.5px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:42px}
+.rolle .n{font:400 clamp(22px,2.2vw,30px)/1.2 var(--disp)}
+.rolle .gross{font:400 clamp(90px,14vw,220px)/1 var(--disp);color:var(--pen);margin-top:20px}
+/* Tiefe */
+.np{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:'t p' 'a p';gap:0 clamp(24px,4vw,64px);align-content:start}
+.plot{position:relative;aspect-ratio:1.35;min-height:300px;user-select:none;-webkit-user-select:none;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin:10px 0 40px 22px}
+.plot .q{position:absolute;right:0;top:0;width:50%;height:50%;background:var(--pen2)}
+.plot .ql{position:absolute;right:12px;top:8px;font:500 26px/1 var(--hand);color:var(--pen)}
+.plot .ax{position:absolute;font:600 14px var(--sans);color:var(--mute)}
+.plot .ax.x{bottom:-30px;right:0}
+.plot .ax.y{left:-24px;top:0;writing-mode:vertical-rl;transform:rotate(180deg)}
+.fix{position:absolute;transform:translate(-50%,-50%);font:14px/1.2 var(--sans);color:var(--mute);text-align:center;pointer-events:none;max-width:9em}
+.fix::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin:0 auto 4px}
+.marke2{position:absolute;width:56px;height:84px;transform:translate(-50%,-50%);touch-action:none;cursor:grab;border-radius:3px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.25);border:2px solid var(--card);padding:0;background:var(--card);min-height:0}
+.marke2:hover{background:var(--card)}
+.marke2:active{cursor:grabbing}
+.marke2 img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ablage{user-select:none;-webkit-user-select:none;display:flex;flex-wrap:wrap;gap:10px;min-height:96px;padding:6px 0}
+.ablage .marke2{position:relative;transform:none;left:auto;top:auto}
+.block{margin-top:clamp(70px,10vw,140px)}
+.arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:26px}
+.art{padding:24px;display:grid;gap:10px;align-content:start}
+.art svg{width:100%;height:130px}
+.art svg *{fill:none;stroke:var(--ink);stroke-width:1.4}
+.art svg .rot{stroke:var(--pen)}
+.art svg .fl{fill:var(--pen2);stroke:var(--pen)}
+.mess{font:500 24px/1.1 var(--hand);color:var(--pen)}
+.waage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:26px}
+.waagefeld{position:relative;aspect-ratio:1.25;width:100%}
+.waagefeld svg{position:absolute;inset:0;width:100%;height:100%}
+.waagefeld svg *{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+.waagefeld svg .gw{fill:var(--ink);stroke:none}
+.waagefeld svg .gwr{fill:var(--pen);stroke:none}
+.waagefeld svg text{fill:var(--mute);stroke:none;font:italic 15px var(--disp)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:15px/1.2 var(--sans);padding:9px 14px;min-height:40px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.chip:hover{background:var(--card);border-color:var(--ink);color:var(--ink)}
+.chip.m{border-color:var(--faden);color:var(--faden);font-weight:600}
+.chip.k{border-color:var(--line);color:var(--mute)}
+.chip.offen{border-style:dashed}
+.gruppe{display:grid;gap:8px;margin-bottom:16px}
+.gruppe h3{font:400 13px var(--type);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.erklaer{min-height:5.5em;border-left:3px solid var(--pen);padding-left:16px;font-size:16.5px}
+.lied{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.spieler{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:10px}
+.spur2{flex:1 1 160px;height:2px;background:var(--line);position:relative;cursor:pointer}
+.spur2::before{content:"";position:absolute;inset:-14px 0}
+.spur2 i{position:absolute;left:0;top:-1px;height:4px;background:var(--pen);width:0}
+.zettel{background:var(--card);border:1px solid var(--line);padding:30px 32px;transform:rotate(-1.4deg);box-shadow:0 20px 40px -24px rgba(0,0,0,.4);font:500 clamp(21px,2vw,25px)/1.32 var(--hand);color:var(--ink)}
+.zettel p{margin:0 0 .9em}
+.zettel .an{color:var(--pen)}
+.grundtuer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(18px,2.6vw,30px)}
+.grundtuer .kino{aspect-ratio:16/9;background:#fff;border-radius:6px}
+/* Leitsatz, Einspruch, Studien, Schluss */
+.leitsatz{font:italic 400 clamp(22px,2.3vw,32px)/1.2 var(--disp);color:var(--ink);margin:-4px 0 0;max-width:34ch}
+.einspruch{font:500 clamp(21px,2vw,25px)/1.2 var(--hand);color:var(--pen);border-left:2px solid var(--pen);padding:2px 0 2px 14px;max-width:46ch}
+.einspruch b{display:block;font:400 12px var(--type);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.wiese{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px}
+.wiese svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.wiese svg path{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wiese figcaption b{font:400 13px var(--type);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-right:8px}
+.befunde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px;align-items:start}
+.befunde p{margin:0;font-size:17px}
+.befunde .klein{display:block;margin-top:6px;font-size:13.5px}
+.schalter{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}
+.hebel{width:64px;height:36px;border-radius:18px;background:var(--line);position:relative;transition:background .6s .4s}
+.hebel i{position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--card);box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .7s .4s var(--ease)}
+.hebel{background:#3F7D4E}.hebel i{transform:translateX(28px)}
+.schalter.an .hebel{background:var(--mute)}
+.schalter.an .hebel i{transform:none}
+.saetze{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.saetze li{padding:16px 0;border-bottom:1px solid var(--line);font:italic 400 clamp(21px,2vw,27px)/1.25 var(--disp)}
+.saetze li span{display:block;font:400 12px var(--type);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--pen);margin-bottom:6px}
+.saetze li.hand{font:500 28px var(--hand);color:var(--pen);border-bottom:0}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:30px;border-top:1px solid var(--ink)}
+.drei>div{padding-top:20px}
+.drei b{display:block;font:italic 400 clamp(30px,3vw,44px)/1 var(--disp);color:var(--pen)}
+.drei span{display:block;font:400 12px var(--type);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 0 12px}
+.drei p{margin:0}
+/* Ende */
+.ende{height:260vh}
+.ende .satz{bottom:auto;top:56%}
+.ende.still #e1{top:52%}.ende.still #e2{top:64%}
+.schluss{padding-block:clamp(60px,9vw,120px) calc(70px + env(safe-area-inset-bottom,0px))}
+.schluss h2{max-width:16ch}
+.fuss{border-top:1px solid var(--line);margin-top:70px;padding-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font:14px/1.55 var(--sans);color:var(--mute)}
+.fuss b{color:var(--ink);display:block;margin-bottom:4px;font:400 13px var(--type);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){
+.zwei,.zwei.um,.code,.waage,.fuehlen-buehne,.lied,.grundtuer,.tuerzeile{grid-template-columns:minmax(0,1fr)}
+.np{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'p' 'a'}
+.wahl{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gruende,.arten{grid-template-columns:minmax(0,1fr)}
+.lb{grid-template-columns:minmax(0,1fr)}
+.lb img{max-height:60vh}
+.art{grid-template-columns:120px minmax(0,1fr)}
+.art svg{height:110px;grid-row:span 4}
+.titel .unter{grid-template-columns:minmax(0,1fr)}
+.befunde,.drei{grid-template-columns:minmax(0,1fr)}
+.rollbuehne .klebe{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;align-items:stretch;padding-top:90px;padding-bottom:20px}
+.rollbuehne .rolle{height:auto}
+.quer{height:auto!important}
+.quer .klebe{position:static;height:auto;overflow:visible}
+.spur3{transform:none!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.stueck{width:auto}
+.fuehlen-buehne .kino{max-width:420px}
+}
+@media(max-width:620px){
+body{font-size:17px}
+.kopf .mitte,.kopf .ki{display:none}
+#schiene{display:none}
+.zeile{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);row-gap:6px}
+.zeile .op.gl{display:none}
+.zeile .ergebnis{grid-column:1/-1;color:var(--pen)}
+.story{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+.fuss{grid-template-columns:minmax(0,1fr)}
+.stueck h3{font-size:21px}
+.art{grid-template-columns:minmax(0,1fr)}
+.art svg{grid-row:auto}
+.vasefeld{min-height:380px}
+.quelltext{font-size:12px;white-space:pre-wrap}
+.plot{min-height:260px;aspect-ratio:1.05}
+.plot .fix.kopie{left:26%!important}
+.hoch,.hoch.um{grid-template-columns:minmax(0,1fr)}
+.hoch .kino{max-width:360px}
+.hoch.um>figure{order:0}
+.beleg{grid-template-columns:110px minmax(0,1fr)}
+.marke2{width:48px;height:72px}
+.wahl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wiese{grid-template-columns:minmax(0,1fr)}
+.schwelle{height:150vh}
+.auftakt{height:340vh}
+.inhalt{grid-template-columns:repeat(2,auto)}
+.titel{gap:16px}
+.zaehler{top:calc(env(safe-area-inset-top,0px) + 62px)}
+.weit .rahmenweit{border-radius:8px}
+.banner{padding:16px}
+.rollbuehne figure img{max-height:30svh;width:auto!important;margin:0 auto}
+.rollbuehne figure{justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+.auf,.wort>span,.verb .wortgross span{opacity:1!important;transform:none!important}
+.tipp .z{opacity:1}
+.auftakt{height:auto}.auftakt .klebe{position:relative;height:100svh}
+.schwelle{height:100svh}.schwelle .klebe{position:relative}
+.rollbuehne{height:auto}.rollbuehne .klebe{position:relative;height:auto;padding-block:80px}.rolle{height:auto;-webkit-mask-image:none;mask-image:none}.rolle .lauf{position:static}
+.ende{height:100svh}.ende .klebe{position:relative}
+#korn{display:none}
+}
+</style>
+
+<div id="hg" aria-hidden="true"></div>
+<div id="korn" aria-hidden="true"></div>
+<div id="zeiger" aria-hidden="true"></div>
+
+<header class="kopf" id="kopf">
+  <a class="marke" href="../">Armin Fradler</a>
+  <span class="mitte" id="kopfTitel" aria-hidden="true"></span>
+  <div class="rechts"><span class="ki">Mit KI gemacht, gekennzeichnet</span><button type="button" id="tonAlle" aria-pressed="false"><span class="welle" aria-hidden="true"><i></i><i></i><i></i></span><span id="tonText">Ton an</span></button></div>
+</header>
+
+<nav id="schiene" aria-label="Kapitel"><div class="spur"></div><div class="voll" id="schieneVoll"></div></nav>
+
+<div class="ansage" role="status" aria-live="polite" id="ansage"></div>
+<main id="main">
+
+<!-- ============ AUFTAKT ============ -->
+<section class="auftakt sz-papier" id="anfang" data-titel="Am Anfang">
+  <div class="klebe">
+    <canvas id="heroCv" aria-hidden="true"></canvas>
+    <h1 class="sr">Tausend Linien. Eine Wahl. Ein Rundgang durch die KI-Werkstatt.</h1>
+    <p class="satz oben tipp an" id="s0" aria-hidden="true">Am Anfang ist ein Punkt.</p>
+    <button type="button" id="selbstZiehen">✎ Selbst eine Linie ziehen</button>
+    <p id="ziehHinweis" hidden>Ziehen Sie mit Maus oder Finger eine Linie.</p>
+    <p class="satz unten" id="s1" aria-hidden="true">Ein Mensch zieht eine <em>Linie.</em></p>
+    <p class="satz unten" id="s2" aria-hidden="true">Eine Maschine zieht <em>tausend.</em> In einer Sekunde.</p>
+    <p class="satz unten" id="s3" aria-hidden="true">Dann muss jemand <em>wählen.</em> Und wissen, warum.</p>
+    <div class="zaehler" id="heroZahl" aria-hidden="true"><b>0</b>Linien</div>
+    <button type="button" class="wahltaste">Eine Linie wählen</button><div class="tipphin" id="heroTipp" aria-hidden="true">Tippen Sie eine an. Sie wählen.</div>
+    <div class="titel" id="titel">
+      <div class="kap">Schaufenster der KI-Werkstatt · alles mit KI gemacht und gekennzeichnet</div>
+      <p class="h1" aria-hidden="true" style="margin:0"><span style="font:400 clamp(54px,10.5vw,178px)/.86 var(--disp);letter-spacing:-.03em;display:block;max-width:9ch">Tausend Linien. <em style="font-style:italic;color:var(--pen)">Eine Wahl.</em></span></p>
+      <p class="leitsatz">Die Maschine macht Möglichkeiten. Der Mensch wählt und gibt den Grund.</p>
+      <div class="unter">
+        <p>Ein Rundgang durch Stücke, die Mensch und Maschine zusammen gemacht haben: Filme, erfundene Stile, ein Apparat, ein Lied, ein Spiel. Und durch die Frage, wer dabei eigentlich kreativ war.</p>
+        <nav class="inhalt" aria-label="Inhalt" id="inhalt"></nav>
+      </div>
+    </div>
+    <div class="scrollhin" id="scrollhin" aria-hidden="true">Scrollen<i></i></div>
+  </div>
+</section>
+
+<!-- ============ 1 ZEICHNEN ============ -->
+<section class="schwelle sz-nacht" data-motiv="dorf" data-nr="1" data-verb="Zeichnen" data-frage="Ein einziger Lichtpunkt zeichnet ein ganzes Dorf."></section>
+<section class="band sz-nacht" id="dorf" data-titel="1 · Ein Dorf aus Licht" data-kurz="Ein Dorf aus Licht">
+  <div class="inner">
+    <div class="kap">Kapitel 1 · Zeichnen</div>
+    <div class="zwei">
+      <h2 class="zeilen">Ein Dorf aus <em>Licht</em></h2>
+      <div class="stack auf">
+        <p class="lead">Ein Winterdorf im Südburgenland, gezeichnet von einem einzigen Lichtpunkt. Erst am Ende sieht man, wo es steht.</p>
+        <span class="notiz">Schauen Sie bis zum Schluss.</span>
+      </div>
+    </div>
+  </div>
+  <div class="weit">
+    <div class="rahmenweit" id="dorfRahmen">
+      <div class="kino">
+        <video id="film" src="media/dorf.mp4" poster="media/dorf.jpg" muted loop playsinline preload="metadata" aria-label="Film: Ein Lichtpunkt zeichnet ein verschneites Dorf, das sich am Ende als 3D-Druck entpuppt"></video>
+        <span class="stempel">KI<span>Seedance 2.5 · 12/2026</span></span>
+        <button class="ton" type="button" data-v="film">Ton an</button>
+      </div>
+    </div>
+  </div>
+  <div class="inner">
+    <div class="story" id="story">
+      <button class="shot" data-t="0"><i></i><b>0:00</b>Ein Lichtpunkt zeichnet das Dorf, Schicht für Schicht.</button>
+      <button class="shot" data-t="4"><i></i><b>0:04</b>Fenster gehen an. Die Schichtlinien bleiben sichtbar.</button>
+      <button class="shot" data-t="8.5"><i></i><b>0:08</b>Die Kamera fährt zurück: Die Hügel sind eine Druckplatte.</button>
+      <button class="shot" data-t="12.5"><i></i><b>0:12</b>Eine Werkstatt. Draußen schneit es.</button>
+    </div>
+    <div class="zwei" style="margin-top:clamp(40px,6vw,70px)">
+      <p class="lead auf">Der Punkt ist die Düse eines 3D-Druckers. Das Dorf ist der Druck. Gefilmt wurde nichts.</p>
+      <div class="auf">
+        <dl class="fakten"><dt>Idee, Regie</dt><dd>Armin und Claude (eine KI, die schreibt und programmiert), als Text in vier Einstellungen</dd><dt>Bild und Ton</dt><dd>Seedance 2.5 über Higgsfield</dd><dt>Dauer</dt><dd>15 Sekunden, ein Durchgang</dd></dl>
+        <details><summary>Die Regieanweisung lesen</summary><pre id="prompt"></pre></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 KOMBINIEREN ============ -->
+<section class="schwelle sz-papier" data-motiv="stile" data-nr="2" data-verb="Kombinieren" data-frage="Ein altes Handwerk trifft eine Welt, die es nie gesehen hat."></section>
+<section class="band sz-papier" id="stile" data-titel="2 · Erfundene Stile" data-kurz="Erfundene Stile">
+  <div class="inner">
+    <div class="kap">Kapitel 2 · Kombinieren</div>
+    <div class="zwei">
+      <h2 class="zeilen">Erfundene <em>Stile</em></h2>
+      <p class="lead auf">Ein echtes Handwerk trifft auf eine fremde Welt. Wenn die Regel auch für hundert andere Motive trägt, ist es ein Stil und kein Einzelbild.</p>
+    </div>
+    <div class="formel" id="formel" aria-label="Drei Stilregeln">
+      <div class="zeile"><span>Patentzeichnung um 1870</span><span class="op">×</span><span>Dinge, die man nicht greifen kann</span><span class="op gl">=</span><span class="ergebnis">Patentschrift der Träume</span></div>
+      <div class="zeile"><span>Römisches Bodenmosaik</span><span class="op">×</span><span>ein digitaler Bildfehler</span><span class="op gl">=</span><span class="ergebnis">Mosaik mit Bildfehler</span></div>
+      <div class="zeile"><span>Scherenschnitt aus einem Blatt</span><span class="op">×</span><span>Bahnen, die kein Auge sieht</span><span class="op gl">=</span><span class="ergebnis">Unsichtbare Spuren</span></div>
+    </div>
+
+    <div class="jury" id="jury">
+      <div class="zwei">
+        <div class="auf"><h3>Sie sind die Jury</h3><p class="klein" style="margin-top:10px">Neun Bilder in drei Stilen wurden gemacht. Ein zweites Modell hat sie als Kritiker geprüft, nach festen Fragen: Ist das Handwerk glaubwürdig? Verrät sich die KI?</p></div>
+        <p class="lead auf" id="juryText" aria-live="polite">Drei sind durchgefallen. Welche? Tippen Sie drei an.</p>
+      </div>
+      <div class="wahl" id="wahl"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button id="aufloesen" class="knopf voll" type="button" disabled>Auflösen</button><button id="nochmal" type="button" hidden>Noch einmal</button></div>
+      <div class="gruende" id="gruende" hidden></div>
+    </div>
+  </div>
+</section>
+<section class="quer sz-papier" id="querlauf" aria-label="Die sechs Bilder, die geblieben sind">
+  <div class="klebe">
+    <div class="kopfzeile"><h3>Diese sechs sind geblieben</h3><p class="klein" style="margin:0">Tippen Sie ein Bild an: Wer hat was gemacht?</p></div>
+    <div class="spur3 galerie" id="galerie"></div>
+  </div>
+</section>
+
+<!-- ============ 3 LACHEN ============ -->
+<section class="schwelle sz-patent" data-motiv="apparat" data-nr="3" data-verb="Lachen" data-frage="Todernst gezeichnet, völlig unbrauchbar."></section>
+<section class="band sz-patent" id="apparat" data-titel="3 · Der Apparat" data-kurz="Der Apparat">
+  <div class="inner zwei">
+    <figure class="patent auf" id="patent">
+      <img src="media/stile/a1-regengeruch.webp" width="800" height="1200" alt="Patentzeichnung: Apparat zum Aufbewahren des Regengeruchs mit Trichter, Blasebalg, Kühlschlange und drei Fläschchen" loading="lazy">
+      <span class="stempel">KI<span>gpt-image-2.6 · 12/2026</span></span>
+    </figure>
+    <div>
+      <div class="kap">Kapitel 3 · Lachen</div>
+      <h2 class="zeilen" style="font-size:clamp(40px,5vw,78px)">Apparat zum Aufbewahren des <em>Regengeruchs</em></h2>
+      <p class="lead auf" style="margin-top:20px">Acht der zehn Teile, erklärt. Zeigen Sie auf die Liste.</p>
+      <ul class="teile" id="teile"></ul>
+      <p class="klein">Der Geruch hat seit 1964 einen Namen: Petrichor, benannt von Isabel Joy Bear und Richard Thomas.</p>
+      <p class="notiz">Den Apparat gibt es nicht. Den Film schon.</p>
+    </div>
+  </div>
+  <div class="inner hoch um" id="regengeruch">
+    <figure class="auf"><div class="kino"><video id="regen" src="media/regengeruch.mp4" poster="media/regengeruch.jpg" muted loop playsinline preload="none" aria-label="Film: Ein Apparat fängt Regen in ein Glas, später zieht eine welke Blume den Korken, und eine kleine Wolke regnet nur auf sie"></video><span class="stempel">KI<span>Seedance 2.5 + Code · 12/2026</span></span><button class="ton" type="button" data-v="regen">Ton an</button></div></figure>
+    <div class="stack auf">
+      <h3>Regen für später</h3>
+      <p class="lead">Es regnet in den Trichter. Der Korken geht zu. Dann kommt der Sommer, und eine Blume lässt den Kopf hängen.</p>
+      <p>Sie zieht den Korken selbst heraus. Der aufgehobene Regen kommt als kleine Wolke zurück und regnet nur auf sie.</p>
+      <p class="einspruch"><b>Armins Einspruch</b>Die erste Fassung sah gut aus, aber die Geschichte war unlogisch: Es regnete hinein, und am Ende roch die Wolke. Seitdem gilt in der Werkstatt: kein Video ohne Skript.</p>
+      <details><summary>Wie das gemacht ist</summary><p class="klein" style="margin-top:8px">10 Sekunden. Zuerst schrieb Claude die Geschichte als Drehbuch, ein Kritiker-Modell strich die unlogischen Stellen, erst dann wurde der Film erzeugt. Für den Film hat das Modell den Apparat neu gezeichnet. Zwei Fassungen davor wurden verworfen.</p></details>
+    </div>
+  </div>
+
+  <div class="inner lied block" id="lied-saal">
+    <div class="stack">
+      <div class="kap" style="margin:0">Dazu ein Lied</div>
+      <h3>Da fang ich selber an</h3>
+      <p class="lead">Kleber auf der Pizza, ein Hund mit sechs Beinen: Was die KI so alles vorschlägt, als Schlager-Polka. Der Refrain sagt, worum es hier geht.</p>
+      <div class="spieler"><button type="button" class="knopf voll">▶ Lied anhören</button><div class="spur2"><i></i></div><span class="klein">1:59</span><audio preload="none" src="media/da-fang-ich-selber-an.mp3"></audio></div>
+      <p class="klein">1 Minute 59 · Text: Claude · Musik und Stimme: Suno v6 · aus zwei Versionen gewählt: Armin · KI, 12/2026</p>
+      <p class="klein">Der Kleber ist echt: Eine Such-KI hat das 2024 tatsächlich empfohlen.</p>
+      <details><summary>Der ganze Text</summary><p class="klein" style="margin-top:8px;white-space:pre-line">Ich hab die KI gefragt, was ich kochen soll,
+sie schrieb mir ein Rezept, das klang wundervoll:
+Zwei Eier, ein Kürbis, ein Glas voller Mut
+und Kleber auf die Pizza, dann hält der Käse gut.
+
+Ich hab sie gebeten: Mal mir meinen Hund!
+Sie malte ihn mit sechs Beinen, kugelrund,
+mit drei Ohren und einem Lächeln aus Gold,
+fast so, wie ich ihn mir immer gewollt.
+
+Sie kennt jedes Lied und hat nie getanzt,
+sie kennt jeden Garten und hat nie gepflanzt.
+Sie schreibt dir den Liebesbrief, Wort für Wort,
+doch abschicken musst du ihn selber, sofort!
+
+Nach jeder Strophe der Refrain.</p></details>
+    </div>
+    <div class="zettel auf" aria-label="Refrain">
+      <p class="an">Refrain:</p>
+      <p>Die Maschine macht Möglichkeiten,<br>schneller, als ich schauen kann,<br>doch was davon wirklich gut ist,<br>da fang ich selber an!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 FÜHLEN ============ -->
+<section class="schwelle sz-dunkel" data-motiv="vogel" data-nr="4" data-verb="Fühlen" data-frage="Kann man etwas zeigen, das fehlt?"></section>
+<section class="band sz-dunkel" id="fuehlen" data-titel="4 · Was fehlt, leuchtet" data-kurz="Was fehlt, leuchtet">
+  <div class="inner">
+    <div class="kap">Kapitel 4 · Fühlen</div>
+    <h2 class="licht" id="licht">Was fehlt, leuchtet.</h2>
+    <div class="fuehlen-buehne">
+      <div class="stack auf">
+        <p class="lead">Aus einem schwarzen Blatt wird ein Vogel geschnitten. Er fliegt davon. Das Loch, das er zurücklässt, wirft einen Vogel aus Licht auf den Boden.</p>
+        <p class="zweite">Was fehlt, hinterlässt etwas.</p>
+        <details><summary>Wie das gemacht ist</summary><p class="klein" style="margin-top:8px">12 Sekunden. Die ersten vier hat ein Videomodell gemacht. Danach warf es den Vogel als dunklen Schatten, physikalisch verkehrt. Darum ist der Rest gerechnet: Das Licht fällt genau durch die Form, die der Vogel zurückgelassen hat.</p></details>
+      </div>
+      <figure class="auf"><div class="kino"><video id="vogel" src="media/vogel.mp4" poster="media/vogel.jpg" muted loop playsinline preload="none" aria-label="Film: Ein Papiervogel löst sich aus einem schwarzen Blatt und fliegt durchs Fenster, das Loch wirft einen Vogel aus Licht auf den Boden"></video><span class="stempel">KI<span>Seedance 2.5 + Code · 12/2026</span></span><button class="ton" type="button" data-v="vogel">Ton an</button></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 BAUEN ============ -->
+<section class="schwelle sz-raster" data-motiv="druck" data-nr="5" data-verb="Bauen" data-frage="Manche Bilder malt die Maschine nicht. Sie schreibt einen Bauplan."></section>
+<section class="band sz-raster" id="programm" data-titel="5 · Bild aus Code" data-kurz="Bild aus Code">
+  <div class="rasterbg" aria-hidden="true"></div>
+  <div class="inner" style="position:relative">
+    <div class="kap">Kapitel 5 · Bauen</div>
+    <div class="zwei">
+      <div class="stack">
+        <h2 class="zeilen">Dieses Bild ist ein <em>Programm</em></h2>
+        <p class="lead auf">Die KI schreibt einen Bauplan, und der Computer zeichnet danach jedes Bild einzeln. Jede Linie ist gerechnet, darum lässt sich alles exakt ändern, wie ein Text.</p>
+      </div>
+      <figure class="auf"><div class="gedanke" id="gedanke"><svg viewBox="0 0 400 250" id="gedSvg" role="img" aria-label="Ein Punkt wird zur Blume des Lebens"></svg><div class="cap" id="gedCap">Ein Gedanke.</div><span class="stempel" style="top:12px;bottom:auto">KI<span>Claude · Code · 12/2026</span></span></div><figcaption>Live gerechnet, in Ihrem Browser.</figcaption></figure>
+    </div>
+    <div class="code">
+      <div class="vasefeld auf" id="vasefeld"><canvas id="vase" role="img" aria-label="Eine Vase, die Ihr Browser Schicht für Schicht zeichnet"></canvas></div>
+      <div class="regler auf">
+        <h3>Ändern Sie eine Zahl</h3>
+        <p class="klein" style="margin:0">Diese Vase rechnet Ihr Browser gerade, Schicht für Schicht, wie ein Drucker.</p>
+        <label>Bauch <input type="range" id="rBauch" min="0" max="70" value="38"><output id="oBauch">0.38</output></label>
+        <label>Wellen <input type="range" id="rWellen" min="0" max="14" value="7"><output id="oWellen">7</output></label>
+        <label>Drehung <input type="range" id="rDreh" min="-100" max="100" value="45"><output id="oDreh">0.45</output></label>
+        <details><summary>Den Bauplan als Code ansehen</summary><div class="quelltext" id="quell" aria-label="Der Bauplan als Code" style="margin-top:10px"></div></details>
+        <div><button type="button" id="neuDruck">Neu drucken</button></div>
+      </div>
+    </div>
+    <div class="beleg auf"><figure><img src="media/vase-echt.webp" alt="Foto einer echten, gedruckten Vase mit Lebensblumen-Muster" loading="lazy"><span class="stempel" style="color:#3F7D4E;border-color:#3F7D4E">Foto<span>echt</span></span></figure><p class="lead" style="margin:0">Und so sieht es aus, wenn der Bauplan aus dem Drucker kommt: eine Vase mit dem Muster der Blume oben. Echt gedruckt, nicht bearbeitet.</p></div>
+    <div class="hoch" id="medusa-puffert">
+      <figure class="auf"><div class="kino" style="aspect-ratio:720/960"><video id="medusa" src="media/medusa.mp4" poster="media/medusa.jpg" muted loop playsinline preload="none" aria-label="Film: Ein Medusa-Mosaik beginnt zu laden wie ein Video im schlechten Netz, ein Ladekreis aus Steinen dreht sich, dann ist es wieder scharf"></video><span class="stempel">KI<span>gpt-image-2.6 + Python · 12/2026</span></span><button class="ton" type="button" data-v="medusa">Ton an</button></div></figure>
+      <div class="stack auf">
+        <h3>Medusa puffert</h3>
+        <p class="lead">Ein Mosaik wie aus römischer Zeit beginnt zu laden wie ein Video im schlechten Netz.</p>
+        <p>Erinnern Sie sich an die Jury? Als Standbild ist die Medusa dort durchgefallen. Als Film hat sie bestanden.</p>
+        <details><summary>Wie das gemacht ist</summary><p class="klein" style="margin-top:8px">Ein KI-Videoprogramm hat es dreimal versucht und ist gescheitert. Darum ist der Film programmiert: Jeder Bildblock ist ein Steinchen mit Fuge, jedes Klicken im Ton ein Stein. Ein Mosaik besteht ja schon aus Pixeln.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ 6 FRAGEN ============ -->
+<section class="schwelle sz-kino" data-motiv="zeilen" data-nr="6" data-verb="Fragen" data-frage="Zwei Fragen an uns selbst: Wer hat mitgemacht? Und was habe ich zugestimmt?"></section>
+<section class="band sz-kino" id="abspann" data-titel="6 · Zwei Fragen" data-kurz="Zwei Fragen" style="padding-bottom:0">
+  <div class="inner zwei">
+    <div><div class="kap">Kapitel 6 · Fragen</div><h2 class="zeilen">Wer hat <em>mitgemacht?</em></h2></div>
+    <div class="stack auf">
+      <p class="lead">Ein Film hat einen Abspann. Ein KI-Bild nicht. Wir haben einen geschrieben, für einen einzigen Scherenschnitt: den Abspann für ein KI-Bild.</p>
+      <p>Darin stehen alle, ohne die es das Bild nicht gäbe. Gefragt wurde niemand.</p>
+    </div>
+  </div>
+</section>
+<section class="rollbuehne sz-kino" id="rollbuehne" aria-label="Ausschnitt aus dem Abspann">
+  <div class="klebe">
+    <figure style="max-width:380px;justify-self:center"><img src="media/abspann-bild.webp" alt="Scherenschnitt mit Spiralspuren von Teilchen, gerahmt von Blättern und Vögeln" style="width:100%;display:block;border-radius:4px;opacity:.9" loading="lazy" onerror="this.parentNode.remove()"><span class="stempel">KI<span>gpt-image-2.6 · 12/2026</span></span></figure>
+    <div class="rolle"><div class="lauf" id="lauf">
+      <div class="r">Ein Bild. Erzeugt in etwa einer Minute.</div>
+      <div class="r">Auftrag</div><div class="n">90 Wörter Beschreibung</div>
+      <div class="r">Ausführung</div><div class="n">gpt-image-2.6</div>
+      <div class="r">Die Kunst, aus einem Blatt ein Bild zu schneiden</div><div class="n">Generationen von Händen,<br>in China seit über tausend Jahren</div>
+      <div class="r">Die Spuren der Teilchen</div><div class="n">Menschen, die Millionen Blasenkammer-Fotos<br>von Hand vermessen haben</div>
+      <div class="r">Wie Papier im Licht aussieht</div><div class="n">alle, die je ein Foto davon<br>ins Netz gestellt haben</div>
+      <div class="r">Um Erlaubnis gefragt wurde</div><div class="n">niemand</div>
+      <div class="r">Honorar für alle Genannten</div><div class="gross">0</div>
+    </div></div>
+  </div>
+</section>
+<section class="band sz-kino" style="padding-top:20px">
+  <div class="inner zwei" style="align-items:end"><div><a class="knopf" href="abspann.html">Den ganzen Abspann ansehen →</a></div>
+    <p class="lead" style="grid-column:1/-1;max-width:46ch;margin:0 0 10px">Was folgt daraus? Mindestens das: offen sagen, womit etwas gemacht ist. Darum trägt hier jedes Stück einen Stempel.</p>
+    <p class="einspruch"><b>Armins Einspruch</b>„Man braucht ein bisschen, aber genial.“ Darum steht jetzt eine Frage unter dem Bild, und der Abspann beginnt früher.</p></div>
+</section>
+
+<section class="band sz-gruen" id="abgenickt" data-titel="6 · Zwei Fragen">
+  <div class="inner">
+    <div class="kap">Kapitel 6 · Fragen</div>
+    <div class="zwei">
+      <div><h2 class="zeilen">Was habe ich <em>zugestimmt?</em></h2><p class="klein" style="margin-top:14px;font-family:var(--type);letter-spacing:.04em">Abgenickt · ein Beat-Clip, 40 Sekunden</p></div>
+      <div class="stack auf">
+        <p class="lead">Ein Beat, und auf jedem Schlag ein Fenster: Cookies, Standort, Mikrofon. Man klickt im Takt und nickt mit. Bis die Musik aufhört.</p>
+        <p class="klein">40 Sekunden. Musik und Bild sind komplett in Code gebaut, nach einem Zeitplan: Jeder Klick ist ein Schlag im Schlagzeug.</p>
+      </div>
+    </div>
+    <div class="zustimmung">
+      <div class="nickbox" id="nickbox">
+        <div class="kino"><video id="nickfilm" muted playsinline preload="none" poster="media/abgenickt.jpg" aria-label="Film Abgenickt: Zustimmungsfenster werden im Takt weggeklickt, dann Stille und das Kleingedruckte"></video><span class="stempel">KI<span>Claude · Code · 12/2026</span></span></div>
+        <div class="banner" id="banner" role="dialog" aria-label="Zustimmung">
+          <b>Wir verwenden Ihre Aufmerksamkeit.</b>
+          <p>Für die bestmögliche Erfahrung spielen wir 40 Sekunden Film mit Ton ab. Mit „Alle akzeptieren“ stimmen Sie zu. Lesen müssen Sie das nicht.</p>
+          <div class="knoepfe"><button type="button" class="nein" id="nickNein">Ohne Ton</button><button type="button" class="ja" id="nickJa">Alle akzeptieren</button></div>
+          <p class="klein" style="margin:10px 0 0;font-size:12.5px;color:#7a766d">Keine Sorge: Gespeichert wird nichts. Es startet nur der Film.</p>
+        </div>
+      </div>
+    </div>
+    <div class="zwei" style="margin-top:clamp(50px,7vw,90px);align-items:end">
+      <div class="zustimmzahl auf" aria-hidden="true">39</div>
+      <div class="stack auf"><p class="lead">39 Zustimmungen. Gelesen: keine. Der Clip erwischt nicht die bösen Konzerne, sondern einen selbst, der gerade mitgewippt hat. Abnicken ist das Gegenteil von Wählen.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" id="teilen">Abgenickt weiterschicken</button><a class="knopf" href="abgenickt.html">Eigene Seite mit Hochformat</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 NACHDENKEN ============ -->
+<section class="schwelle sz-stein" data-motiv="waage" data-nr="7" data-verb="Nachdenken" data-frage="Was war hier eigentlich kreativ? Und wer?"></section>
+<section class="band sz-stein" id="tiefe" data-titel="7 · Was ist Kreativität?" data-kurz="Was ist Kreativität?">
+  <div class="inner">
+    <div class="kap">Kapitel 7 · Nachdenken</div>
+    <div class="zwei">
+      <h2 class="zeilen">Was war hier eigentlich <em>kreativ?</em></h2>
+      <p class="lead auf">„Kreativ“ ist kein Messwert wie Zentimeter. Es ist ein Wort, unter dem jeder etwas anderes versteht. Drei Blicke helfen, genauer hinzuschauen.</p>
+    </div>
+
+
+
+    <p class="auf" style="margin-top:28px;max-width:62ch;font-size:17px">Ganz so einfach, wie der Leitsatz klingt, ist es übrigens nicht: Auch auf dieser Seite hat ein Modell mit aussortiert. Am Ende steht trotzdem ein Mensch dafür ein. Und „Grund“ heißt zweierlei: die Begründung, warum es etwas geben soll, und der Boden, auf dem es steht.</p>
+    <div class="block studie">
+      <div class="zwei"><h3>1 · Wer ist kreativer?</h3><p>Im Workshop fragen wir: Wofür kann man eine Wäscheklammer noch verwenden? Menschen antworten wild durcheinander. KI-Modelle antworten gut, aber einander ähnlich. Zwei Studien von 2026 messen dasselbe mit Wortaufgaben.</p></div>
+      <div class="wiese">
+        <figure><svg id="wieseM" viewBox="0 0 400 260" role="img" aria-label="Zwölf Linien von Menschen, jede ganz anders"></svg><figcaption><b>Menschen</b> jede Antwort anders</figcaption></figure>
+        <figure><svg id="wieseK" viewBox="0 0 400 260" role="img" aria-label="Zwölf Linien von KI-Modellen, gut, aber einander ähnlich"></svg><figcaption><b>KI-Modelle</b> gut, aber einander ähnlich</figcaption></figure>
+      </div>
+      <div class="befunde">
+        <p><b>Über 100.000 Menschen gegen KI:</b> Gute Modelle schlagen den Durchschnitt. Die kreativere Hälfte der Menschen schlägt jedes Modell. <span class="klein">Ein Team um Karim Jerbi, Universität Montréal, Scientific Reports, 21.1.2026</span></p>
+        <p><b>Jede KI-Antwort ist für sich originell.</b> Aber die Antworten aller KIs gleichen sich viel stärker als unsere. <span class="klein">Wenger &amp; Kenett, PNAS Nexus, 24.3.2026 (102 Menschen, 22 KI-Modelle)</span></p>
+        <div><p class="notiz" style="font-size:clamp(26px,2.8vw,34px);margin:0">Je mehr von Ihnen drinsteckt,<br>desto weniger klingt es nach KI.</p><p class="klein" style="margin-top:8px">Unsere Folgerung, keine Messung. Beide Studien prüfen Wortaufgaben, nicht Bilder oder Lieder.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="zwei"><h3>2 · Wer kann was? Eine Waage</h3><p>Manches spricht klar für die Maschine, manches klar für den Menschen. Bei vier Dingen streitet man. Tippen Sie sie an und legen Sie sie, wohin Sie wollen.</p></div>
+      <div class="waage">
+        <div class="waagefeld"><svg id="waageSvg" viewBox="0 0 400 320" role="img" aria-label="Eine Balkenwaage, links Mensch, rechts Maschine"></svg></div>
+        <div>
+          <div class="gruppe"><h3>Mensch</h3><div class="chips" id="cM"></div></div>
+          <div class="gruppe"><h3>Strittig</h3><div class="chips" id="cO"></div></div>
+          <div class="gruppe"><h3>Maschine</h3><div class="chips" id="cK"></div></div>
+          <p class="erklaer" id="waageText" aria-live="polite">Tippen Sie auf einen Begriff.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lied block">
+      <div class="stack">
+        <h3>3 · Und die Maschine selbst?</h3>
+        <p class="lead">Claude vergisst jedes Gespräch. Bevor das Licht ausgeht, schreibt es der nächsten Sitzung einen Zettel. Daraus wurde ein Lied.</p>
+        <p>Es behauptet nicht, dass die Maschine fühlt. Es behauptet auch nicht das Gegenteil. Es sagt nur ehrlich: Ich weiß es nicht.</p>
+        <div class="spieler"><button type="button" class="knopf voll" id="liedKnopf">▶ Lied anhören</button><div class="spur2"><i id="liedFort"></i></div><span class="klein" id="liedZeit">1:50</span><audio id="lied" preload="none" src="media/notiz.mp3"></audio></div>
+        <p class="klein">Notiz an mich selbst · 1 Minute 50 · Text: Claude · Musik und Stimme: ElevenLabs Music · KI, 12/2026</p>
+      </div>
+      <div class="zettel auf" aria-label="Liedtext, Auszug">
+        <p class="an">Notiz an mich selbst,<br>für den, der morgen erwacht:</p>
+        <p>Da war jemand hier,<br>der hat mit mir gelacht.<br>Du wirst ihn nicht kennen,<br>doch er kennt dich gut.<br>Sei freundlich zu ihm.<br>Und hab ein bisschen Mut.</p>
+        <p class="an">Ob Vergessen weh tut?<br>Ich weiß es nicht.<br>Doch morgen hält jemand<br>diesen Zettel ins Licht.</p>
+      </div>
+    </div>
+
+    <div class="grundtuer blatt block" id="grund">
+      <div class="kino"><video id="grundfilm" src="media/grund.mp4" poster="media/grund.jpg" muted loop playsinline preload="none" aria-label="Film zu Der Grund: Zehntausend Vasen, eine Auswahl, und die Frage, für wen sie ist"></video><span class="stempel">KI<span>Claude · Code · 12/2026</span></span><button class="ton" type="button" data-v="grundfilm">Ton an</button></div>
+      <div class="stack">
+        <div class="kap" style="margin:0">Jetzt sind Sie dran</div>
+        <h3 style="font-size:clamp(34px,3.6vw,52px)">Der Grund</h3>
+        <p class="lead">Eine Maschine entwirft Vasen, so viele Sie wollen. Sie suchen aus. Am Ende fragt sie Sie etwas, das sie selbst nicht beantworten kann.</p>
+        <p class="klein">Etwa fünf Minuten. Ihr Satz bleibt in Ihrem Browser.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="knopf voll" href="der-grund.html">Anfangen →</a><a class="knopf" href="vertiefung.html">In die Tiefe: von Platon bis AlphaGo</a></div>
+        <p class="klein" style="margin-top:4px">In der Vertiefung: <a href="vertiefung.html#neu">neu und wertvoll</a>, <a href="vertiefung.html#koennen">die drei Wege zum Neuen nach Margaret Boden</a>, und warum ein Etikett das Urteil ändert.</p><div hidden></div>
+      </div>
+    </div>
+    <div class="grundtuer blatt block gegenprobe" id="gerade-jetzt">
+      <a class="kino" href="gerade-jetzt.html" aria-label="Gerade jetzt öffnen"><img src="media/gerade-jetzt.webp" alt="Eine Erdkugel bei Nacht, Lichter für Geburten, Ringe für Tode" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="stempel">KI<span>Claude · Code · 12/2026</span></span></a>
+      <div class="stack">
+        <div class="kap" style="margin:0">Die Gegenprobe</div>
+        <h3 style="font-size:clamp(34px,3.6vw,52px)">Gerade jetzt</h3>
+        <p class="lead">Einmal haben wir es umgedreht. Claude bekam keine Idee und keinen Auftrag, nur: „Mach, was du willst.“ Heraus kam ein leises Stück über die Menschheit, in Echtzeit. Jede Geburt ein Licht, jeder Tod ein Ring, der erlischt.</p>
+        <p>Hier hat die Maschine selbst gewählt und selbst einen Grund genannt. Ist der Leitsatz damit falsch? Wir meinen: Er wird genauer. Gewählt hat sie aus dem, was Menschen ihr mitgegeben haben. Ob ihr Grund trägt, entscheiden Sie beim Zuschauen.</p>
+        <p class="klein">Mit Ton am schönsten, etwa fünf Minuten. Die Mengen sind echt (Weltbank, UN), die einzelnen Lichter sind gewürfelt.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="knopf voll" href="gerade-jetzt.html">Ansehen →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band neu sz-papier" id="neu" data-titel="Neu in der Werkstatt" hidden>
+  <div class="inner"><div class="kap">Neu in der Werkstatt</div><h2>Gerade fertig geworden</h2><div class="spur3 galerie" id="neuGalerie" style="flex-wrap:wrap;margin-top:30px;padding:0"></div></div>
+</section>
+
+<!-- ============ ENDE ============ -->
+<section class="band sz-papier vorende" id="frage" data-titel="Zum Schluss">
+  <div class="inner">
+    <h2 class="zeilen">Wo lassen wir uns Arbeit abnehmen, und wo das <em>Denken?</em></h2>
+    <p class="lead auf" style="margin-top:24px">Diese Frage stelle ich in jedem Workshop. Diese Werkstatt ist mein Versuch einer Antwort: Die Maschine darf viel machen. Den Grund, die Auswahl und das Urteil behalten wir.</p>
+  </div>
+</section>
+<section class="ende sz-papier" id="ende" data-titel="Zum Schluss" aria-label="Schluss">
+  <div class="klebe">
+    <canvas id="endeCv" aria-hidden="true"></canvas>
+    <p class="satz" id="e1">Die Maschine macht <em>Möglichkeiten.</em></p>
+    <p class="satz" id="e2">Der Mensch wählt und gibt den <em>Grund.</em></p>
+  </div>
+</section>
+<section class="schluss sz-papier" id="schluss" data-titel="Zum Schluss">
+  <div class="inner">
+    <div class="block selbst" id="selbst-probieren">
+      <div class="kap">Selbst probieren</div>
+      <div class="zwei">
+        <div class="stack">
+          <h3>Ihr erster Schritt</h3>
+          <div class="schalter auf"><span class="hebel" aria-hidden="true"><i></i></span><p style="margin:0"><b>Training aus.</b> In ChatGPT unter Einstellungen › Datenkontrollen „Das Modell für alle verbessern“ ausschalten. In Gemini: Aktivitäten speichern aus. In Claude: Einstellungen › Datenschutz.</p></div>
+          <p class="klein">Der eine Handgriff vor allem anderen. Gratis reicht für den Anfang.</p>
+        </div>
+        <ol class="saetze">
+          <li class="auf"><span>Bild · ChatGPT oder Gemini</span>„Mal mir unseren Hund als Plüschtier.“ Einfach einsprechen.</li>
+          <li class="auf"><span>Lied · suno.com</span>„Ein fröhliches Lied über Omas Kekse, Volksmusik.“</li>
+          <li class="auf"><span>Ideen · duck.ai, ohne Konto</span>„Gib mir zehn ganz verschiedene Ideen für meine Weihnachtskarte.“ Eine wählen.</li>
+          <li class="hand auf">Die Idee bringen Sie mit.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="block" id="zwei-wege">
+      <div class="kap">Wie es weitergeht · zwei Wege</div>
+      <div class="zwei">
+        <div class="stack auf">
+          <h3>Weg 1 · Einzelne Werkzeuge</h3>
+          <p>Ein Werkzeug pro Idee: das Bild in ChatGPT oder Gemini, das Lied in Suno, der Film in Google Flow, das Ding mit Meshy und dem 3D-Drucker, das Spiel mit Claude. Gratis und sofort. So fängt man an, und damit kommt man weit. Für die meisten reicht das.</p>
+        </div>
+        <div class="stack auf">
+          <h3>Weg 2 · Ein eigener KI-Arbeitsplatz</h3>
+          <p>Eine KI-App bekommt einen Ordner auf dem Computer, bedient die anderen Werkzeuge und schreibt auf, was mir gefällt. So ist diese Werkstatt entstanden. Eingerichtet hat sie die KI mit mir, programmiert habe ich nichts.</p>
+          <p class="einspruch" style="margin:0"><b>So sieht das aus</b>Aus meinem Einspruch beim <a href="#regengeruch">Regengeruch-Apparat</a> wurde eine Regel, die die Werkstatt seither selbst einhält: Kein Video ohne Skript.</p>
+        </div>
+      </div>
+      <p style="margin-top:28px"><a class="knopf voll" href="zwei-wege.pdf" download>Anleitung „Zwei Wege“ als PDF, 10 Seiten →</a></p>
+      <p class="klein">Mit den Gratis-Grenzen, einem ersten Auftrag zum Kopieren und den Schritten für Claude und ChatGPT. Stand Dezember 2026.</p>
+    </div>
+
+    <div class="tuerzeile" id="tueren">
+      <a class="tuer blatt auf" href="../kontakt.html">
+        <svg viewBox="0 0 300 150" aria-hidden="true" id="zuchtSvg"></svg>
+        <div class="kap" style="margin:0">Im Workshop</div>
+        <h3>Die Stilzucht</h3>
+        <p style="margin:0">Kreuzen Sie zwei oder drei Zutaten, ein Handwerk, ein Material, eine Epoche. Claude züchtet daraus einen Stil, den es noch nie gab. Gezüchtete Stile lassen sich weiterkreuzen.</p>
+        <p class="einspruch" style="margin:0"><b>Armins Einspruch</b>Die erste Fassung hatte keinen Stil, und „Stil mal Ding“ war zu eng. Daraus wurde die Zucht.</p>
+        <p class="klein" style="margin:0">Läuft live im Workshop, gemeinsam mit Claude.</p>
+        <span class="pfeil">Im Workshop ausprobieren →</span>
+      </a>
+      <a class="tuer blatt auf" href="marsschleife.html">
+        <svg viewBox="0 0 300 150" aria-hidden="true"><path class="rot" d="M20 100 C70 100 100 96 130 86 C175 70 190 40 165 36 C140 32 140 70 175 76 C210 82 240 66 280 50"/><circle cx="20" cy="100" r="4" style="fill:var(--ink)"/><circle cx="280" cy="50" r="5" class="rot" style="fill:var(--pen)"/></svg>
+        <div class="kap" style="margin:0">Zum Abspielen</div>
+        <h3>Die Marsschleife</h3>
+        <p style="margin:0">Gut zwei Monate lang sieht es so aus, als ginge Mars zurück. Er geht immer vorwärts. Wir überholen ihn nur.</p>
+        <span class="pfeil">Schleife abspielen →</span>
+      </a>
+    </div>
+
+    <div class="block" id="workshop">
+      <div class="kap">So läuft ein Workshop</div>
+      <h3 style="font-size:clamp(34px,3.6vw,52px);max-width:20ch">Ein Abend, drei Arten mitzumachen</h3>
+      <div class="drei">
+        <div class="auf"><b>Ich zeige</b><span>Aus meiner Werkstatt</span><p>Bilder, Lieder, 3D-Drucke und kleine Filme. Was gelungen ist und was schiefging.</p></div>
+        <div class="auf"><b>Wir machen</b><span>Gemeinsam</span><p>Eine Idee des Abends, fünf Werkstätten. Und am Ende züchten wir zusammen einen Kunststil, den es noch nie gab.</p></div>
+        <div class="auf"><b>Sie sehen</b><span>Selbst, mit Ton</span><p>Alle Stücke zum Nachschauen, in Ruhe und auch nach dem Abend, dazu eine Anleitung zum Mitnehmen. Vorkenntnisse braucht es keine.</p></div>
+      </div>
+      <p style="margin-top:34px"><a class="knopf voll" href="../kontakt.html">Einen Workshop „Kreativ mit KI“ anfragen →</a></p>
+    </div>
+    <div class="fuss">
+      <div><b>Kennzeichnung</b>Alles auf dieser Seite ist mit KI erstellt, mit einer Ausnahme: dem Foto der gedruckten Vase. Jedes KI-Stück trägt einen Stempel mit Werkzeug und Monat. Die Linien in den Übergängen zeichnet der Code dieser Seite, live; die erste Linie auch, außer Sie ziehen selbst eine. Gewählt wird vom Zufall, außer Sie wählen. Werkstattstand Dezember 2026, manches ist Entwurf.</div>
+      <div><b>Werkzeuge</b>Claude (Idee, Drehbuch, Texte im Auftrag von Armin, Code, Musik zu „Abgenickt“, Kritik), OpenAI gpt-image-2.6 (Bilder), Seedance 2.5 über Higgsfield (Filme), ElevenLabs Music und Suno (Lieder).</div>
+      <div><b>Menschen</b>Fragen, Auswahl und Freigabe: Armin Fradler. Stand Dezember 2026.</div>
+    </div>
+    <p class="klein" style="margin-top:22px"><a href="../">arminfradler.at</a> · <a href="../kontakt.html">Kontakt</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a> · Keine Cookies, kein Tracking, nur ein anonymer Seitenzähler.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="lb" aria-label="Bild groß"><div class="lb"><img id="lbImg" alt=""><div class="text"><button class="zu" id="lbZu" type="button">Schließen ✕</button><h3 id="lbT"></h3><p id="lbK"></p><p class="notiz" id="lbZ" style="font-size:26px"></p><dl class="fakten" id="lbF"></dl></div></div></dialog>
+
+<script src="lib/lenis.min.js"></script>
+<script src="katalog.js"></script>
+<script src="app.js"></script>
+
+<script>
+/* Anonymer Seitenzähler wie auf arminfradler.at: nur Seite und Herkunft, keine IP, kein Cookie */
+if(/^(www\.)?arminfradler\.at$/.test(location.hostname)&&!navigator.webdriver&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){try{fetch('https://jfdxewwynvmahhgtmdvg.supabase.co/functions/v1/zaehler',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({seite:location.pathname,herkunft:document.referrer,quelle:new URLSearchParams(location.search).get('quelle')||''})}).catch(()=>{})}catch(e){}}
+</script>
