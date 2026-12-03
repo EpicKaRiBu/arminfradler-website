@@ -747,6 +747,10 @@ addEventListener('load', neuMessen);
 if (document.fonts) document.fonts.ready.then(neuMessen);
 neuMessen();
 requestAnimationFrame(schleife);
-if (location.hash) { const z = document.querySelector(location.hash); if (z) setTimeout(() => { neuMessen(); scrollTo(0, z.getBoundingClientRect().top + scrollY - 70); }, 400); }
+/* Beim Öffnen immer oben beginnen; nur ein Link mit #Abschnitt springt einmal dorthin, danach wird die Adresse wieder sauber */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+{ let z = null; try { z = location.hash && document.querySelector(location.hash); } catch (e) {}
+  if (z) setTimeout(() => { neuMessen(); scrollTo(0, z.getBoundingClientRect().top + scrollY - 70); history.replaceState(null, '', location.pathname + location.search); }, 400);
+  else scrollTo(0, 0); }
 window.__G = G;
 }
