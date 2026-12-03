@@ -512,11 +512,11 @@ SOUND: Soft wind and falling snow, a faint rhythmic stepper-motor hum that sound
 }
 
 /* ========== Galerie ========== */
-function karte(e, i) {
+function karte(e, i, n) {
   const bild = e.typ === 'video'
     ? `<video src="${esc(e.datei)}" poster="${esc(e.poster || '')}" muted loop playsinline preload="none"></video>`
     : `<img src="${esc(e.datei)}" alt="${esc(e.alt || '')}" loading="lazy" width="800" height="1200">`;
-  return `<button type="button" class="stueck" data-id="${esc(e.id)}"><div class="rahmen">${bild}<span class="stempel">KI<span>${esc((e.ki?.werkzeuge || [])[0] || '')} · ${esc(e.ki?.monat || '')}</span></span></div><div class="nr2">${String(i + 1).padStart(2, '0')} / 06</div><h3>${esc(e.titel)}</h3><p>${esc(e.kurz)}</p></button>`;
+  return `<button type="button" class="stueck${e.format === 'quer' ? ' quer' : ''}" data-id="${esc(e.id)}"><div class="rahmen">${bild}<span class="stempel">KI<span>${esc((e.ki?.werkzeuge || [])[0] || '')} · ${esc(e.ki?.monat || '')}</span></span></div><div class="nr2">${String(i + 1).padStart(2, '0')} / ${String(n.length).padStart(2, '0')}</div><h3>${esc(e.titel)}</h3><p>${esc(e.kurz)}</p></button>`;
 }
 $('#galerie').innerHTML = K.filter(e => e.kapitel === 'stile').map(karte).join('');
 { const neu = K.filter(e => e.kapitel === 'neu'); if (neu.length) { $('#neuGalerie').innerHTML = neu.map(karte).join(''); $('#neu').hidden = false; } }
