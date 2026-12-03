@@ -325,6 +325,8 @@ input[type=range]{accent-color:var(--pen);height:44px;width:100%}
 .ablage{user-select:none;-webkit-user-select:none;display:flex;flex-wrap:wrap;gap:10px;min-height:96px;padding:6px 0}
 .ablage .marke2{position:relative;transform:none;left:auto;top:auto}
 .block{margin-top:clamp(70px,10vw,140px)}
+.faden figure{margin:0}.faden .kino{aspect-ratio:16/9;border-radius:8px;background:#F3ECDD}.faden canvas{display:block;width:100%;height:100%;cursor:pointer}.faden figcaption{margin-top:14px;max-width:60ch;font:400 clamp(16px,1.4vw,19px)/1.5 var(--serif)}.faden figcaption .klein{display:block;margin-top:6px}
+
 .arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:26px}
 .art{padding:24px;display:grid;gap:10px;align-content:start}
 .art svg{width:100%;height:130px}
@@ -844,6 +846,11 @@ Nach jeder Strophe der Refrain.</p></details>
 </section>
 <section class="schluss sz-papier" id="schluss" data-titel="Zum Schluss">
   <div class="inner">
+    <div class="block faden" id="der-faden">
+      <div class="kap">Der Faden</div>
+      <figure class="auf"><div class="kino"><canvas id="fadenCv" role="img" aria-label="Animation: Eine rote Linie wird gezogen, hunderte graue Linien wachsen daraus, es wird Abend, und eine Linie leuchtet weiter bis zu einem Lichtpunkt"></canvas><span class="stempel">KI<span>Claude · Code · 12/2026</span></span></div>
+      <figcaption>Die ganze Seite in zwölf Sekunden. Ein Mensch zieht eine Linie, die Maschine zieht tausend, eine leuchtet weiter. Daraus wird der Lichtpunkt, mit dem das Dorf in Kapitel 1 beginnt. <span class="klein">Live gezeichnet, in Ihrem Browser. Idee und Wahl: Armin Fradler. Code: Claude.</span></figcaption></figure>
+    </div>
     <div class="block selbst" id="selbst-probieren">
       <div class="kap">Selbst probieren</div>
       <div class="zwei">
@@ -922,6 +929,7 @@ Nach jeder Strophe der Refrain.</p></details>
 <script src="lib/lenis.min.js"></script>
 <script src="katalog.js"></script>
 <script src="app.js"></script>
+<script src="faden.js"></script>
 
 <script>
 /* Anonymer Seitenzähler wie auf arminfradler.at: nur Seite und Herkunft, keine IP, kein Cookie */
