@@ -44,7 +44,7 @@
     <div>
       <h2>📖 Das Mitmach-Buch</h2>
       <p>Zwölf Seiten zum Antippen, am besten auf dem Tablet. Die Sterne funkeln, der Mond niest so fest, dass alles wackelt, und am Ende schiebt ihr den kleinen Stern mit dem Finger die Regenbogenrutschbahn hinauf.</p>
-      <p>Auf der ersten Seite dürft ihr dem Stern einen Namen geben. Mit dem 🎙️ könnt ihr jede Seite selbst einsprechen. Name und Aufnahmen bleiben nur auf eurem Gerät, sie werden nirgends hingeschickt.</p>
+      <p>Auf der ersten Seite dürft ihr dem Stern einen Namen geben. Tippt auf 🔊 oder auf den Text, dann wird die Seite vorgelesen. Im Menü ☰ könnt ihr jede Seite auch selbst einsprechen. Name und Aufnahmen bleiben nur auf eurem Gerät, sie werden nirgends hingeschickt.</p>
       <p><a class="sg-knopf" href="buch.html">Buch öffnen</a><a class="sg-knopf leise" href="downloads/Sterngeschichte_Vorlesebuch_A4.pdf" download>Vorlesebuch als PDF (A4, 6 MB)</a></p>
     </div>
     <figure class="sg-bild"><img src="bilder/mond.webp" alt="Der Mond mit Schal und roter Nase niest, darunter heult das weiße Wolfsbaby" width="900" height="598" loading="lazy"><span class="ki" title="Mit KI erstellt (GPT Image 2.6, 12/2026)"><span aria-hidden="true">KI</span><span class="sr">Mit KI erstellt (GPT Image 2.6, 12/2026)</span></span></figure>
@@ -58,7 +58,7 @@
       <p>Die lange Fassung zum Zuhören, gut 21 Minuten in zehn Kapiteln, mit verteilten Stimmen, Geräuschen und einer Spieluhr. Gut zum Einschlafen.</p>
       <div class="sg-player"><button id="spiel" type="button" aria-label="Abspielen">▶</button>
         <div class="info"><div class="titel" id="jetzt">1. Zwei Sterne raufen</div><div class="balken" id="balken"><i></i></div></div></div>
-      <ol class="sg-kapitel" id="kapitel"><li data-i="0"><span>1. Zwei Sterne raufen</span><small>1:59</small></li><li data-i="1"><span>2. Plumps in den Schnee</span><small>1:09</small></li><li data-i="2"><span>3. Das weiße Wolfsbaby</span><small>1:50</small></li><li data-i="3"><span>4. Der Mond hat Schnupfen</span><small>3:07</small></li><li data-i="4"><span>5. Immer der Nase nach</span><small>2:08</small></li><li data-i="5"><span>6. Der Nikolaus</span><small>1:46</small></li><li data-i="6"><span>7. Eine Runde mit dem Schlitten</span><small>2:23</small></li><li data-i="7"><span>8. Die Regenbogenrutschbahn</span><small>3:13</small></li><li data-i="8"><span>9. Der Held vom Nikolaus</span><small>1:31</small></li><li data-i="9"><span>10. Gute Nacht, kleiner Stern</span><small>2:03</small></li></ol>
+      <ol class="sg-kapitel" id="kapitel"><li data-i="0"><span>1. Zwei Sterne raufen</span><small>1:59</small></li><li data-i="1"><span>2. Plumps in den Schnee</span><small>1:09</small></li><li data-i="2"><span>3. Das weiße Wolfsbaby</span><small>1:50</small></li><li data-i="3"><span>4. Der Mond hat Schnupfen</span><small>3:05</small></li><li data-i="4"><span>5. Immer der Nase nach</span><small>2:08</small></li><li data-i="5"><span>6. Der Nikolaus</span><small>1:44</small></li><li data-i="6"><span>7. Eine Runde mit dem Schlitten</span><small>2:23</small></li><li data-i="7"><span>8. Die Regenbogenrutschbahn</span><small>3:16</small></li><li data-i="8"><span>9. Der Held vom Nikolaus</span><small>1:31</small></li><li data-i="9"><span>10. Gute Nacht, kleiner Stern</span><small>2:03</small></li></ol>
       <p class="sg-spruch">Zum Mitsprechen: „Pfote drauf und Nase vor, wir bringen dich zum Himmelstor!“</p>
       <audio id="audio" preload="none"></audio>
     </div>
@@ -155,7 +155,7 @@
 <script>
 (function(){
 var K=[...document.querySelectorAll('#kapitel li')],a=document.getElementById('audio'),b=document.getElementById('spiel'),j=document.getElementById('jetzt'),bal=document.querySelector('#balken i'),ak=0;
-function lade(i){ak=i;a.src='audio/kapitel-'+String(i+1).padStart(2,'0')+'.m4a';j.textContent=K[i].querySelector('span').textContent;K.forEach(function(l,n){l.classList.toggle('an',n===i)});}
+function lade(i){ak=i;a.src='audio/kapitel-'+String(i+1).padStart(2,'0')+'.m4a?v=2';j.textContent=K[i].querySelector('span').textContent;K.forEach(function(l,n){l.classList.toggle('an',n===i)});}
 K.forEach(function(l,i){l.tabIndex=0;l.setAttribute('role','button');l.onclick=function(){lade(i);a.play()};l.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();l.onclick()}}});
 lade(0);
 b.onclick=function(){if(a.paused)a.play();else a.pause()};
