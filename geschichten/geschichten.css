@@ -62,3 +62,11 @@
 .sg-proben .gewaehlt figcaption{color:var(--pencil)}
 .sg-kennz{margin-top:30px}
 .gw-schritte .gw-nr{font-family:var(--hand);font-size:44px;line-height:1;color:var(--pencil);margin:0 0 6px}
+@media(max-width:700px){
+  .sg-hero{display:block;min-height:0}
+  .sg-heroimg{position:relative;display:block;height:auto;aspect-ratio:3/2}
+  .sg-hero::after{display:none}
+  .sg-herotext{padding-top:22px;padding-bottom:36px}
+  .sg-hero h1{font-size:clamp(28px,8vw,38px)}
+  .sg-knopf{font-size:16px;padding:.6em 1.1em}
+}
