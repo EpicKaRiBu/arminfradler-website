@@ -37,6 +37,7 @@ section[id],article[id]{scroll-margin-top:84px}
 
 /* Nachschärfen als Gespräch */
 .ws-split{grid-template-columns:minmax(0,1fr) minmax(280px,440px)}
+@media (max-width:860px){.ws-split{grid-template-columns:1fr}}
 .ws-chat{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:c}
 .ws-chat li{counter-increment:c;position:relative;justify-self:end;max-width:92%;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:12px 16px 12px 46px;font-size:18px;line-height:1.4;box-shadow:0 10px 18px -16px rgba(0,0,0,.5)}
 .ws-chat li::before{content:counter(c);position:absolute;left:14px;top:9px;font-family:var(--hand);font-size:26px;color:var(--pencil);line-height:1}
@@ -198,3 +199,6 @@ section[id],article[id]{scroll-margin-top:84px}
 .ws-mitnehmen-tun{text-align:center}
 .ws-mitnehmen-tun p{margin:10px 0 0}
 @media (max-width:760px){.ws-mitnehmen{grid-template-columns:1fr}.ws-mitnehmen-tun{text-align:left}}
+/* Handy: keine Silbentrennung in Überschriften der Werkstatt (sonst „ma-chen“, „an-ders“) */
+@media (max-width:600px){[data-page=werkstatt] main h2,[data-page=werkstatt] main h3{-webkit-hyphens:manual;hyphens:manual}}
+.ws-mitnehmen-tun .btn{white-space:nowrap}
