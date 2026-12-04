@@ -1,0 +1,95 @@
+/* KI-Werkstatt: Bewegung (bewegung.js). Alles Schmuck. Mit „weniger Bewegung“ steht alles still und vollständig da. */
+
+/* Einstieg */
+.ws-unter{position:relative;display:inline-block}
+.ws-strich{position:absolute;left:0;bottom:-8px;width:100%;height:16px;overflow:visible}
+.ws-strich path{fill:none;stroke:var(--pencil);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#tx-pencil)}
+.ws-heroimg{transform:perspective(900px) rotateX(var(--kx,0deg)) rotateY(var(--ky,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.ws-heroimg .print{position:relative}
+.ws-blitz{position:absolute;inset:8px 8px 8px 8px;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(ellipse 30% 22% at 27% 34%,rgba(200,220,255,.95),transparent 70%),radial-gradient(ellipse 34% 30% at 50% 56%,rgba(255,200,130,.6),transparent 70%)}
+@media (prefers-reduced-motion:no-preference){
+  .ws-bewegt .ws-h1{animation:ws-tinte 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes ws-tinte{from{opacity:0;letter-spacing:.12em;filter:blur(8px)}to{opacity:1;letter-spacing:normal;filter:none}}
+  .ws-strich path{stroke-dasharray:1;stroke-dashoffset:1;animation:ws-zieh 1s cubic-bezier(.6,.1,.3,1) .9s forwards}
+  @keyframes ws-zieh{to{stroke-dashoffset:0}}
+  .ws-blitz{animation:ws-blitz 7s steps(1,end) 2s infinite}
+  @keyframes ws-blitz{0%{opacity:0}61%{opacity:.85}62%{opacity:.1}63%{opacity:.95}64.5%{opacity:0}88%{opacity:.35}89%{opacity:0}100%{opacity:0}}
+  .ws-tuer .arr{display:inline-block;animation:ws-hupf 2.4s ease-in-out 2s infinite}
+  .ws-tuer:nth-child(2) .arr{animation-delay:2.25s}
+  @keyframes ws-hupf{0%,70%,100%{transform:none}80%{transform:translateY(5px)}90%{transform:translateY(-2px)}}
+}
+
+/* Das Bilderband */
+.ws-band{padding:10px 0 26px;overflow:hidden;position:relative}
+.ws-reihe{overflow:hidden;padding:8px 0}
+.ws-zug{display:flex;gap:16px;width:max-content;will-change:transform;padding-left:16px}
+.ws-bk{position:relative;display:block;height:180px;flex:none;border-radius:3px;overflow:hidden;background:var(--paper-d);box-shadow:0 14px 22px -18px rgba(0,0,0,.6);text-decoration:none;transition:transform .4s cubic-bezier(.2,1.2,.3,1),box-shadow .4s}
+.ws-reihe[data-r="1"] .ws-bk{height:150px}
+.ws-bk img{display:block;height:100%;width:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .4s}
+.ws-bk span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family:var(--type);font-size:14px;line-height:1.2;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.ws-bk:hover,.ws-bk:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 24px 30px -18px rgba(0,0,0,.6)}
+.ws-bk:hover img,.ws-bk:focus-visible img{transform:scale(1.06)}
+.ws-bk:hover span,.ws-bk:focus-visible span{opacity:1;transform:none}
+.ws-band::before,.ws-band::after{content:"";position:absolute;top:0;bottom:0;width:min(8vw,90px);z-index:1;pointer-events:none}
+.ws-band::before{left:0;background:linear-gradient(90deg,var(--paper),transparent)}
+.ws-band::after{right:0;background:linear-gradient(-90deg,var(--paper),transparent)}
+.ws-band-zeile{font-size:24px;margin:10px auto 0;text-align:center}
+@media (max-width:700px){.ws-bk{height:130px}.ws-reihe[data-r="1"] .ws-bk{height:110px}.ws-bk span{opacity:1;transform:none;font-size:12px;padding:16px 8px 6px}.ws-band-zeile{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.ws-reihe{overflow-x:auto;scrollbar-width:thin}.ws-band::before,.ws-band::after{display:none}}
+
+/* Teil-Marken: roter Faden */
+.ws-teil{position:relative;overflow:hidden}
+.ws-teilfaden{position:absolute;left:0;bottom:6px;width:100%;height:30px;pointer-events:none}
+.ws-teilfaden path{fill:none;stroke:#ff6b52;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}
+.ws-teilfaden circle{fill:#ff6b52;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .ws-teilfaden path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.3,1)}
+  .ws-teil.da .ws-teilfaden path{stroke-dashoffset:0}
+  .ws-teil.da .ws-teilfaden circle{opacity:1;transition:opacity .3s 1.5s}
+  .ws-teilmarke{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+  .ws-bewegt .ws-teil:not(.da) .ws-teilmarke{transform:translateX(-30px);opacity:0}
+  .ws-teilmarke span{transition:transform .7s cubic-bezier(.2,1.8,.4,1) .4s}
+  .ws-bewegt .ws-teil:not(.da) .ws-teilmarke span{transform:rotate(-20deg) scale(.4)}
+}
+@media (prefers-reduced-motion:reduce){.ws-teilfaden circle{opacity:1}}
+
+/* Überschriften steigen Wort für Wort */
+.ws-steigt .ws-wort{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.ws-steigt .ws-wort>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .ws-steigt.rv{opacity:1;transform:none}
+  .ws-steigt .ws-wort>span{transform:translateY(105%) rotate(4deg);transition:transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i)*70ms)}
+  .ws-steigt.in .ws-wort>span{transform:none}
+}
+
+/* Galerie: Abzüge fallen auf den Tisch */
+@media (prefers-reduced-motion:no-preference){
+  .ws-bewegt .ws-bild{opacity:0;transform:translateY(-40px) rotate(calc(var(--r,0deg)*4)) scale(1.08);transition:opacity .5s ease var(--d,0s),transform .9s cubic-bezier(.2,1.35,.35,1) var(--d,0s),box-shadow .25s}
+  .ws-bewegt .ws-bild.da{opacity:1;transform:rotate(var(--r,0deg))}
+  .ws-bewegt .ws-bild.da:hover{transform:rotate(0deg) translateY(-6px) scale(1.02);transition-delay:0s;box-shadow:0 30px 34px -22px rgba(0,0,0,.6)}
+  .ws-bild .ki-wrap{overflow:hidden}
+  .ws-bild img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .ws-bild:hover img{transform:scale(1.05)}
+}
+
+/* Filme öffnen sich wie eine Leinwand */
+@media (prefers-reduced-motion:no-preference){
+  .ws-bewegt .ws-video{clip-path:inset(0 50% 0 50%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+  .ws-bewegt .da .ws-video{clip-path:inset(0 0 0 0)}
+  .ws-bewegt .ws-video video{transform:scale(1.15);filter:brightness(.4);transition:transform 1.8s cubic-bezier(.2,.8,.2,1) .2s,filter 1.4s .3s}
+  .ws-bewegt .da .ws-video video{transform:none;filter:none}
+}
+
+/* Schlusssatz */
+.ws-schluss .sw{display:inline-block}
+.ws-wahl{position:relative;display:inline-block;white-space:nowrap;margin-right:.12em}
+.ws-kringel{position:absolute;left:-7%;top:-22%;width:114%;height:150%;pointer-events:none;overflow:visible}
+.ws-kringel path{fill:none;stroke:var(--pencil);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#tx-pencil)}
+@media (prefers-reduced-motion:no-preference){
+  .ws-schluss.rv{opacity:1;transform:none}
+  .ws-schluss .sw{opacity:0;transform:translateY(.4em) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*110ms)}
+  .ws-schluss.da .sw{opacity:1;transform:none}
+  .ws-kringel path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.6,.1,.3,1) 1.4s}
+  .ws-schluss.da .ws-kringel path{stroke-dashoffset:0}
+}

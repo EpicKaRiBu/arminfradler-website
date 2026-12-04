@@ -441,7 +441,7 @@ function tick(erzwingen) {
   // Querlauf
   { const q = $('#querlauf'), u = +q.dataset.ueber; if (u > 0) { const r = q.getBoundingClientRect(), t = clamp(-r.top / (q.offsetHeight - vh)); $('#galerie').style.transform = `translate3d(${-t * u}px,0,0)`; } }
   // Abspann rollt
-  { const rb = $('#rollbuehne'), r = rb.getBoundingClientRect(); if (!still && r.bottom > 0 && r.top < vh) { const t = clamp(-r.top / (rb.offsetHeight - vh)), lauf = $('#lauf'), h = lauf.offsetHeight, box = lauf.parentNode.clientHeight; lauf.style.transform = `translateY(${lerp(box * .85, -h + box * .45, t)}px)`; } }
+  { const rb = $('#rollbuehne'), r = rb ? rb.getBoundingClientRect() : { bottom: -1, top: 1 }; if (!still && r.bottom > 0 && r.top < vh) { const t = clamp(-r.top / (rb.offsetHeight - vh)), lauf = $('#lauf'), h = lauf.offsetHeight, box = lauf.parentNode.clientHeight; lauf.style.transform = `translateY(${lerp(box * .85, -h + box * .45, t)}px)`; } }
 }
 function schleife(now) {
   if (lenis) lenis.raf(now);
@@ -472,7 +472,7 @@ if (!fein && !still) { let t0 = 0; const w = now => { t0 = now / 1000; const l =
 const vidIO = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target; if (e.isIntersecting) { if (!v.dataset.eigen) v.muted = !G.ton; if (!still || v.dataset.gestartet) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else v.pause();
 }), { threshold: .35 });
-['#film', '#regen', '#vogel', '#medusa', '#grundfilm'].forEach(s => vidIO.observe($(s)));
+['#film', '#regen', '#vogel', '#medusa', '#grundfilm'].forEach(s => { const v = $(s); if (v) vidIO.observe(v); });
 $$('.ton[data-v]').forEach(b => b.addEventListener('click', () => { const v = $('#' + b.dataset.v); v.muted = !v.muted; v.dataset.eigen = 1; b.textContent = v.muted ? 'Ton an' : 'Ton aus'; if (!v.muted) { v.dataset.gestartet = 1; v.play().catch(() => {}); } }));
 {
   const v = $('#film'), shots = $$('#story .shot'), TT = [...shots.map(s => +s.dataset.t), 15.04];
@@ -572,7 +572,7 @@ $('#zuchtSvg').innerHTML = `<circle cx="60" cy="40" r="22"/><circle cx="150" cy=
 }
 
 /* ========== Patent ========== */
-{
+if (document.getElementById('patent')) {
   const TT = [
     [1, .45, .225, 'Trichter, nach oben offen. Fängt die Luft der ersten Minuten nach einem Sommerregen.'],
     [7, .19, .435, 'Blasebalg, von Hand zu bedienen. Nicht zu schnell: Der Geruch verträgt keine Hast.'],
@@ -684,7 +684,7 @@ for (let schicht = 0; schicht &lt; ${L}; schicht++) {
 }
 
 /* ========== Waage ========== */
-{
+if (document.getElementById('waageSvg')) {
   const W = [
     ['Einen Grund haben', 'm', 'Wofür soll es das geben, und für wen? Ein Modell kann jeden Grund formulieren. Ob es einen haben kann, ist die eigentliche Streitfrage. Darum liegt dieses Gewicht lose.'],
     ['Etwas erlebt haben', 'm', 'Regen gerochen, gefroren, etwas verloren. Das Modell kennt Beschreibungen davon, nicht den Regen.'],
