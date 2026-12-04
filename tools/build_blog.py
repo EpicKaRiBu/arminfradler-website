@@ -300,6 +300,8 @@ def main():
     # KI-Werkstatt: Schaufenster mit Unterseiten (eigener Ordner werkstatt/)
     if os.path.isdir(os.path.join(ROOT, 'werkstatt')):
         sm.append(f'<url><loc>{base}/werkstatt/</loc><lastmod>{heute}</lastmod></url>')
+        if os.path.exists(os.path.join(ROOT, 'werkstatt', 'rundgang.html')):
+            sm.append(f'<url><loc>{base}/werkstatt/rundgang.html</loc><lastmod>{heute}</lastmod></url>')
     sm += [f'<url><loc>{base}/impulse/{p["slug"]}/</loc><lastmod>{str(p.get("updated") or p["date"])[:10]}</lastmod></url>' for p in posts]
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
@@ -316,6 +318,7 @@ def main():
            f'- [KI-Nachrichten]({base}/nachrichten.html): Meldungen mit Datum, Quelle und Einordnung, wöchentlich nachgeschaut',
            f'- [Modelle und Werkzeuge]({base}/modelle.html): Steckbriefe zu Daten, Kosten und Schule',
            f'- [Lernnetz]({base}/lernnetz/): kostenlose Lernpfade zum Spielen für die Sek I (Lehrplan 2023), am Beamer, mit Lehrerheft und Druckmaterial, CC BY 4.0, in Erprobung',
+           f'- [KI-Werkstatt]({base}/werkstatt/): Kreativ mit KI, Anleitung zum Selbermachen (Bild, Lied, Film, Spiel) und Beispiele aus der Werkstatt',
            f'- [Termine]({base}/termine.html): offene Vorträge und Workshops',
            f'- [Kostenlose Arbeitshilfen](https://mitmachen.arminfradler.at/werkzeuge/ki/): Datenampel, Module zu Regeln, Kontext, Menschen und Wissen',
            f'- [Kontakt]({base}/kontakt.html)', '', '## Impulse', '']

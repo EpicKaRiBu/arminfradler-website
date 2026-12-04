@@ -181,3 +181,20 @@ section[id],article[id]{scroll-margin-top:84px}
 /* Feinschliff */
 .ws-regel-gross p.ws-leit{font-size:30px;line-height:1.15}
 @media (min-width:981px){.ws-regeln{grid-template-columns:repeat(6,minmax(0,1fr))}.ws-regeln .ws-regel{grid-column:span 2}.ws-regeln .ws-regel:nth-child(4),.ws-regeln .ws-regel:nth-child(5){grid-column:span 3}}
+/* Tür zum Rundgang */
+.ws-rundgang{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 6px;padding:14px;background:#0A1322;color:#EDE6D6;border-radius:6px;text-decoration:none;box-shadow:0 20px 34px -24px rgba(0,0,0,.6);transition:transform .25s}
+.ws-rundgang:hover{transform:translateY(-3px);color:#EDE6D6}
+.ws-rundgang img{width:100%;height:auto;border-radius:3px}
+.ws-rundgang small{display:block;font-family:var(--type);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#F2A33A}
+.ws-rundgang b{display:block;font-family:var(--type);font-weight:400;font-size:23px;line-height:1.25;margin:4px 0 6px}
+.ws-rundgang em{display:block;font-style:normal;font-size:16px;line-height:1.45;color:#C9CFDA}
+.ws-rundgang i{display:block;font-style:normal;margin-top:10px;color:#FF8A76;font-size:16px}
+@media (max-width:640px){.ws-rundgang{grid-template-columns:1fr}}
+/* Werkstatt zum Mitnehmen */
+.ws-mitnehmen{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border-left:5px solid var(--pencil)}
+.ws-mitnehmen h3{margin-top:0}
+.ws-mini{margin:12px 0 0;padding-left:22px}
+.ws-mini li{margin:3px 0}
+.ws-mitnehmen-tun{text-align:center}
+.ws-mitnehmen-tun p{margin:10px 0 0}
+@media (max-width:760px){.ws-mitnehmen{grid-template-columns:1fr}.ws-mitnehmen-tun{text-align:left}}

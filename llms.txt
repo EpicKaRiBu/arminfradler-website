@@ -11,6 +11,7 @@
 - [KI-Nachrichten](https://arminfradler.at/nachrichten.html): Meldungen mit Datum, Quelle und Einordnung, wöchentlich nachgeschaut
 - [Modelle und Werkzeuge](https://arminfradler.at/modelle.html): Steckbriefe zu Daten, Kosten und Schule
 - [Lernnetz](https://arminfradler.at/lernnetz/): kostenlose Lernpfade zum Spielen für die Sek I (Lehrplan 2023), am Beamer, mit Lehrerheft und Druckmaterial, CC BY 4.0, in Erprobung
+- [KI-Werkstatt](https://arminfradler.at/werkstatt/): Kreativ mit KI, Anleitung zum Selbermachen (Bild, Lied, Film, Spiel) und Beispiele aus der Werkstatt
 - [Termine](https://arminfradler.at/termine.html): offene Vorträge und Workshops
 - [Kostenlose Arbeitshilfen](https://mitmachen.arminfradler.at/werkzeuge/ki/): Datenampel, Module zu Regeln, Kontext, Menschen und Wissen
 - [Kontakt](https://arminfradler.at/kontakt.html)
