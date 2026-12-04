@@ -95,6 +95,7 @@
   #nacht button { font:inherit; font-size:.55em; margin:0 .3em; padding:.4em 1.2em; border:none; border-radius:2em; background:#0b1430cc; color:#ffe9b8; box-shadow:0 0 0 2px #ffd27a; cursor:pointer; }
   #nacht button.an { background:var(--gold); color:#2a1a00; }
   /* Motion: das Licht des Sterns öffnet jede Seite, die Wörter kommen nacheinander */
+  canvas.fx { z-index:3; }
   .seite.aktiv { z-index:2; animation:lichtauf 1.2s cubic-bezier(.3,.7,.2,1) both; }
   @keyframes lichtauf { from { clip-path:circle(0% at var(--ox,50%) var(--oy,50%)); filter:brightness(1.9); } 60% { filter:brightness(1.15); } to { clip-path:circle(150% at var(--ox,50%) var(--oy,50%)); filter:none; } }
   .seite.aktiv .w { display:inline-block; animation:wortauf .55s cubic-bezier(.2,1.2,.4,1) both; animation-delay:calc(var(--i) * 32ms + .55s); }
