@@ -57,13 +57,23 @@ SEITEN = {'kontakt': 'kontakt.html', 'ueber-mich': 'ueber-mich.html', 'angebot':
 def intern(m):
     """Interne Links aus alten Beiträgen (/blog/<slug>, /kontakt …) auf die neue Seite umbiegen.
     Beiträge, die nicht mehr online sind, werden zu reinem Text (oder zum Nachfolger)."""
-    text, pfad = m.group(1), m.group(2).strip('/').split('#')[0]
+    text = m.group(1)
+    pfad, _, anker = m.group(2).partition('#')
+    pfad = pfad.strip('/')
+    anker = '#' + anker if anker else ''
     teile = pfad.split('/')
     if len(teile) == 2 and teile[0] in ('blog', 'impulse'):
         ziel = teile[1] if teile[1] in LIVE else ERSETZT.get(teile[1])
-        return f'<a href="../../impulse/{ziel}/">{text}</a>' if ziel in LIVE else text
-    if teile[0] in SEITEN and len(teile) == 1:
-        return f'<a href="../../{SEITEN[teile[0]]}">{text}</a>'
+        return f'<a href="../../impulse/{ziel}/{anker}">{text}</a>' if ziel in LIVE else text
+    if len(teile) == 1 and teile[0].removesuffix('.html') in SEITEN:
+        return f'<a href="../../{SEITEN[teile[0].removesuffix(".html")]}{anker}">{text}</a>'
+    # andere Seiten der Website (Werkstatt, Geschichten, Wissen …), wenn es sie gibt
+    if pfad and '..' not in teile:
+        ziel = os.path.join(ROOT, *teile)
+        if os.path.isfile(ziel):
+            return f'<a href="../../{pfad}{anker}">{text}</a>'
+        if os.path.isfile(os.path.join(ziel, 'index.html')):
+            return f'<a href="../../{pfad}/{anker}">{text}</a>'
     return text
 
 
