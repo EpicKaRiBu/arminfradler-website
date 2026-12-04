@@ -220,3 +220,9 @@
   .gw-bald .hand::after{content:" ✦";display:inline-block;color:#e2a62a;animation:gw-funk 2.2s ease-in-out infinite}
   @keyframes gw-funk{50%{transform:scale(1.4) rotate(40deg);opacity:.5}}
 }
+
+.sg-video{margin:0}.sg-video video{width:100%;max-width:420px;height:auto;border-radius:14px;display:block;margin:0 auto;background:#0b1026}
+.sg-auf{margin-top:18px}.sg-auf summary{cursor:pointer;font-weight:600;color:#ffd27a;padding:10px 0;list-style-position:inside}
+.sg-auf summary:focus-visible{outline:2px solid #ffd27a;outline-offset:4px;border-radius:6px}
+.sg-auf .sg-ideen{grid-template-columns:1fr;margin-top:10px}
+.sg-bewegt .sg-auf .sg-ideen>div{opacity:1;transform:none}
