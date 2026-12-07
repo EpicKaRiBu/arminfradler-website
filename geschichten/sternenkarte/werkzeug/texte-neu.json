@@ -1,0 +1,1490 @@
+[
+ {
+  "key": "16my7wg",
+  "text": "Schau, der kleine Stern zeigt es dir."
+ },
+ {
+  "key": "1pd7brp",
+  "text": "Traust du dich an eine Sternaufgabe?"
+ },
+ {
+  "key": "zzmpds",
+  "text": "Schau ins Feld und zähl nach!"
+ },
+ {
+  "key": "1e2cxn8",
+  "text": "Tipp: Eine volle Reihe sind fünf."
+ },
+ {
+  "key": "1n7pv5o",
+  "text": "Zähl nochmal genau!"
+ },
+ {
+  "key": "n641jo",
+  "text": "Hör nochmal!"
+ },
+ {
+  "key": "1h1dpkm",
+  "text": "Hör gut zu und merk dir die Reihenfolge!"
+ },
+ {
+  "key": "1l98pzt",
+  "text": "Welcher kommt hinein?"
+ },
+ {
+  "key": "1osfqxu",
+  "text": "Welche Zahl fehlt hier?"
+ },
+ {
+  "key": "1v18rzr",
+  "text": "Auf welcher Stufe landet Flöckchen?"
+ },
+ {
+  "key": "p4w4fy",
+  "text": "Weiter geht es!"
+ },
+ {
+  "key": "egyoq7",
+  "text": "Hmm? Lies nochmal genau."
+ },
+ {
+  "key": "1ais50j",
+  "text": "Bau das Wort mit den Plättchen!"
+ },
+ {
+  "key": "1l99qw0",
+  "text": "Bring die Wörter in die richtige Reihenfolge!"
+ },
+ {
+  "key": "i8h8o0",
+  "text": "Lies das Rezept und mach den Tee!"
+ },
+ {
+  "key": "w3w034",
+  "text": "Blubb, blubb! Zu viel, der Tee schäumt über! Wir fangen nochmal an."
+ },
+ {
+  "key": "l10t75",
+  "text": "Da fehlt noch etwas. Lies nochmal das Rezept!"
+ },
+ {
+  "key": "1m0bpkc",
+  "text": "Null! Los!"
+ },
+ {
+  "key": "1g7n8bg",
+  "text": "Ein Sternbild! Es sieht aus wie ein Wolf. Wie Flöckchen!"
+ },
+ {
+  "key": "1f0y4lt",
+  "text": "Welche Zahl gehört in die Lücke?"
+ },
+ {
+  "key": "1ti25eu",
+  "text": "Welche Farbe fehlt in der Lücke?"
+ },
+ {
+  "key": "1ket5ss",
+  "text": "Ein Wichtel hat sich vertan! Welcher Lampion passt nicht?"
+ },
+ {
+  "key": "kgmugw",
+  "text": "Wie fühlt sich Flöckchen?"
+ },
+ {
+  "key": "cwk8nu",
+  "text": "Ja! Flöckchen hat ein bisschen Angst. Das ist ganz normal. Atme mit Flöckchen, ganz tief."
+ },
+ {
+  "key": "j2xmhs",
+  "text": "Hüpf die Stufen hinauf! Wo ein Fragezeichen ist, fehlt eine Zahl."
+ },
+ {
+  "key": "1og0f1j",
+  "text": "Finde sie alle!"
+ },
+ {
+  "key": "8aibxi",
+  "text": "Wie viele sind es?"
+ },
+ {
+  "key": "epw9f3",
+  "text": "0"
+ },
+ {
+  "key": "4p2w0a",
+  "text": "0!"
+ },
+ {
+  "key": "ygpsg2",
+  "text": "11!"
+ },
+ {
+  "key": "rt2hap",
+  "text": "12!"
+ },
+ {
+  "key": "11srbro",
+  "text": "13!"
+ },
+ {
+  "key": "zk684b",
+  "text": "14!"
+ },
+ {
+  "key": "1rb5mzi",
+  "text": "15!"
+ },
+ {
+  "key": "3dou99",
+  "text": "16!"
+ },
+ {
+  "key": "1un76b4",
+  "text": "17!"
+ },
+ {
+  "key": "1sem2nr",
+  "text": "18!"
+ },
+ {
+  "key": "3d6v5m",
+  "text": "19!"
+ },
+ {
+  "key": "1minth6",
+  "text": "20!"
+ },
+ {
+  "key": "t7co06",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht zwei Stufen hinunter!"
+ },
+ {
+  "key": "1bznnrt",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht drei Stufen hinunter!"
+ },
+ {
+  "key": "1wqv4cb",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht vier Stufen hinunter!"
+ },
+ {
+  "key": "1te5isn",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht fünf Stufen hinunter!"
+ },
+ {
+  "key": "f2jent",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht sechs Stufen hinunter!"
+ },
+ {
+  "key": "fue2j1",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht sieben Stufen hinunter!"
+ },
+ {
+  "key": "1rc4esh",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht acht Stufen hinunter!"
+ },
+ {
+  "key": "1fwl2r",
+  "text": "Hatschi! Der Mond niest, und Flöckchen rutscht neun Stufen hinunter!"
+ },
+ {
+  "key": "8jzzj3",
+  "text": "1 … und dann?"
+ },
+ {
+  "key": "ktr1l0",
+  "text": "1 Stufen! Geschafft!"
+ },
+ {
+  "key": "17ec999",
+  "text": "Von 1 1 zurück."
+ },
+ {
+  "key": "1bdkszk",
+  "text": "Von 1 2 zurück."
+ },
+ {
+  "key": "vrxupz",
+  "text": "Von 1 3 zurück."
+ },
+ {
+  "key": "3flgyy",
+  "text": "Von 1 4 zurück."
+ },
+ {
+  "key": "13ro8yi",
+  "text": "2 … und dann?"
+ },
+ {
+  "key": "1eugs87",
+  "text": "2 Stufen! Geschafft!"
+ },
+ {
+  "key": "1k21k6w",
+  "text": "Von 2 1 zurück."
+ },
+ {
+  "key": "1dkpj5h",
+  "text": "Von 2 2 zurück."
+ },
+ {
+  "key": "1rl3q2e",
+  "text": "Von 2 3 zurück."
+ },
+ {
+  "key": "1m7w69n",
+  "text": "Von 2 4 zurück."
+ },
+ {
+  "key": "b9anh5",
+  "text": "3 … und dann?"
+ },
+ {
+  "key": "17v53r2",
+  "text": "3 Stufen! Geschafft!"
+ },
+ {
+  "key": "g0ddlj",
+  "text": "Von 3 1 zurück."
+ },
+ {
+  "key": "1oqnz3i",
+  "text": "Von 3 2 zurück."
+ },
+ {
+  "key": "kysqlp",
+  "text": "Von 3 3 zurück."
+ },
+ {
+  "key": "9thgdo",
+  "text": "Von 3 4 zurück."
+ },
+ {
+  "key": "n89k5w",
+  "text": "4 … und dann?"
+ },
+ {
+  "key": "1ctmpt",
+  "text": "4 Stufen! Geschafft!"
+ },
+ {
+  "key": "1e9m5ci",
+  "text": "Von 4 1 zurück."
+ },
+ {
+  "key": "rfzwqz",
+  "text": "Von 4 2 zurück."
+ },
+ {
+  "key": "1w93u3o",
+  "text": "Von 4 3 zurück."
+ },
+ {
+  "key": "1serptx",
+  "text": "Von 4 4 zurück."
+ },
+ {
+  "key": "o60oxf",
+  "text": "5 … und dann?"
+ },
+ {
+  "key": "1ok10u8",
+  "text": "5 Stufen! Geschafft!"
+ },
+ {
+  "key": "13tqrt5",
+  "text": "Von 5 1 zurück."
+ },
+ {
+  "key": "8boybg",
+  "text": "Von 5 2 zurück."
+ },
+ {
+  "key": "1vrnmqr",
+  "text": "Von 5 3 zurück."
+ },
+ {
+  "key": "1r6va7y",
+  "text": "Von 5 4 zurück."
+ },
+ {
+  "key": "1iffium",
+  "text": "6 … und dann?"
+ },
+ {
+  "key": "i4zo1f",
+  "text": "6 Stufen! Geschafft!"
+ },
+ {
+  "key": "1s3d2gk",
+  "text": "Von 6 1 zurück."
+ },
+ {
+  "key": "1m9qstd",
+  "text": "Von 6 2 zurück."
+ },
+ {
+  "key": "1aptya",
+  "text": "Von 6 3 zurück."
+ },
+ {
+  "key": "ab9ee7",
+  "text": "Von 6 4 zurück."
+ },
+ {
+  "key": "v2food",
+  "text": "7 … und dann?"
+ },
+ {
+  "key": "2xxp6b",
+  "text": "Von 7 1 zurück."
+ },
+ {
+  "key": "1nowo7u",
+  "text": "Von 7 2 zurück."
+ },
+ {
+  "key": "2bl3yx",
+  "text": "Von 7 3 zurück."
+ },
+ {
+  "key": "171tkj4",
+  "text": "Von 7 4 zurück."
+ },
+ {
+  "key": "12xdnzs",
+  "text": "8 … und dann?"
+ },
+ {
+  "key": "1uoikhp",
+  "text": "8 Stufen! Geschafft!"
+ },
+ {
+  "key": "zwmtwu",
+  "text": "Von 8 1 zurück."
+ },
+ {
+  "key": "1q7gadz",
+  "text": "Von 8 2 zurück."
+ },
+ {
+  "key": "btcp5c",
+  "text": "Von 8 3 zurück."
+ },
+ {
+  "key": "1hy34e1",
+  "text": "Von 8 4 zurück."
+ },
+ {
+  "key": "syyf7b",
+  "text": "9 … und dann?"
+ },
+ {
+  "key": "14xedsc",
+  "text": "9 Stufen! Geschafft!"
+ },
+ {
+  "key": "dnhg3p",
+  "text": "Von 9 1 zurück."
+ },
+ {
+  "key": "3igbgo",
+  "text": "Von 9 2 zurück."
+ },
+ {
+  "key": "1ugyxfz",
+  "text": "Von 9 3 zurück."
+ },
+ {
+  "key": "f1cyqa",
+  "text": "Von 9 4 zurück."
+ },
+ {
+  "key": "68rk7",
+  "text": "10 … und dann?"
+ },
+ {
+  "key": "1jh59uk",
+  "text": "10 Stufen! Geschafft!"
+ },
+ {
+  "key": "15qj55r",
+  "text": "Von 10 1 zurück."
+ },
+ {
+  "key": "eo0s9i",
+  "text": "Von 10 2 zurück."
+ },
+ {
+  "key": "1wnx89h",
+  "text": "Von 10 3 zurück."
+ },
+ {
+  "key": "2m2p9w",
+  "text": "Von 10 4 zurück."
+ },
+ {
+  "key": "1oj9s8",
+  "text": "11 … und dann?"
+ },
+ {
+  "key": "3i9pe5",
+  "text": "11 Stufen! Geschafft!"
+ },
+ {
+  "key": "8in8kg",
+  "text": "Von 11 1 zurück."
+ },
+ {
+  "key": "3o5c8t",
+  "text": "Von 11 2 zurück."
+ },
+ {
+  "key": "81ebum",
+  "text": "Von 11 3 zurück."
+ },
+ {
+  "key": "cm6odf",
+  "text": "Von 11 4 zurück."
+ },
+ {
+  "key": "1tavhgh",
+  "text": "12 … und dann?"
+ },
+ {
+  "key": "1ulkgk6",
+  "text": "12 Stufen! Geschafft!"
+ },
+ {
+  "key": "99argl",
+  "text": "Von 12 1 zurück."
+ },
+ {
+  "key": "1yl3glk",
+  "text": "Von 12 2 zurück."
+ },
+ {
+  "key": "1xj7m33",
+  "text": "Von 12 3 zurück."
+ },
+ {
+  "key": "1u598ya",
+  "text": "Von 12 4 zurück."
+ },
+ {
+  "key": "gqvahu",
+  "text": "13 … und dann?"
+ },
+ {
+  "key": "p1dbtr",
+  "text": "13 Stufen! Geschafft!"
+ },
+ {
+  "key": "1pj2pbi",
+  "text": "Von 13 1 zurück."
+ },
+ {
+  "key": "hnky8n",
+  "text": "Von 13 2 zurück."
+ },
+ {
+  "key": "vclxxs",
+  "text": "Von 13 3 zurück."
+ },
+ {
+  "key": "1or1yx",
+  "text": "Von 13 4 zurück."
+ },
+ {
+  "key": "1yngwm3",
+  "text": "14 … und dann?"
+ },
+ {
+  "key": "1bheeyg",
+  "text": "14 Stufen! Geschafft!"
+ },
+ {
+  "key": "crakhn",
+  "text": "Von 14 1 zurück."
+ },
+ {
+  "key": "1nv503m",
+  "text": "Von 14 2 zurück."
+ },
+ {
+  "key": "k6lhd",
+  "text": "Von 14 3 zurück."
+ },
+ {
+  "key": "alfyew",
+  "text": "Von 14 4 zurück."
+ },
+ {
+  "key": "16fest8",
+  "text": "15 … und dann?"
+ },
+ {
+  "key": "mq6cmx",
+  "text": "15 Stufen! Geschafft!"
+ },
+ {
+  "key": "1ut41p8",
+  "text": "Von 15 1 zurück."
+ },
+ {
+  "key": "1dqceg9",
+  "text": "Von 15 2 zurück."
+ },
+ {
+  "key": "18jqkbu",
+  "text": "Von 15 3 zurück."
+ },
+ {
+  "key": "vv4xzb",
+  "text": "Von 15 4 zurück."
+ },
+ {
+  "key": "42pvit",
+  "text": "16 … und dann?"
+ },
+ {
+  "key": "1c9kjjm",
+  "text": "16 Stufen! Geschafft!"
+ },
+ {
+  "key": "1mqvj75",
+  "text": "Von 16 1 zurück."
+ },
+ {
+  "key": "1i0dbwk",
+  "text": "Von 16 2 zurück."
+ },
+ {
+  "key": "42wycr",
+  "text": "Von 16 3 zurück."
+ },
+ {
+  "key": "18mg1ba",
+  "text": "Von 16 4 zurück."
+ },
+ {
+  "key": "hce8om",
+  "text": "17 … und dann?"
+ },
+ {
+  "key": "5lppn",
+  "text": "17 Stufen! Geschafft!"
+ },
+ {
+  "key": "1ibendm",
+  "text": "Von 17 1 zurück."
+ },
+ {
+  "key": "1822sj7",
+  "text": "Von 17 2 zurück."
+ },
+ {
+  "key": "164rw0c",
+  "text": "Von 17 3 zurück."
+ },
+ {
+  "key": "6a751p",
+  "text": "Von 17 4 zurück."
+ },
+ {
+  "key": "t609wv",
+  "text": "18 … und dann?"
+ },
+ {
+  "key": "1a586ms",
+  "text": "18 Stufen! Geschafft!"
+ },
+ {
+  "key": "16hm3fb",
+  "text": "Von 18 1 zurück."
+ },
+ {
+  "key": "fbzsj2",
+  "text": "Von 18 2 zurück."
+ },
+ {
+  "key": "1yfyezx",
+  "text": "Von 18 3 zurück."
+ },
+ {
+  "key": "6jrobw",
+  "text": "Von 18 4 zurück."
+ },
+ {
+  "key": "10smyeo",
+  "text": "19 … und dann?"
+ },
+ {
+  "key": "agbv51",
+  "text": "19 Stufen! Geschafft!"
+ },
+ {
+  "key": "t3nos8",
+  "text": "Von 19 1 zurück."
+ },
+ {
+  "key": "tn1985",
+  "text": "Von 19 2 zurück."
+ },
+ {
+  "key": "1vck1o6",
+  "text": "Von 19 3 zurück."
+ },
+ {
+  "key": "5yk3uj",
+  "text": "Von 19 4 zurück."
+ },
+ {
+  "key": "13sur8w",
+  "text": "20 … und dann?"
+ },
+ {
+  "key": "e8ltid",
+  "text": "20 Stufen! Geschafft!"
+ },
+ {
+  "key": "q1rj1g",
+  "text": "Von 20 1 zurück."
+ },
+ {
+  "key": "1qiyhe9",
+  "text": "Von 20 2 zurück."
+ },
+ {
+  "key": "829uaa",
+  "text": "Von 20 3 zurück."
+ },
+ {
+  "key": "bg87f3",
+  "text": "Von 20 4 zurück."
+ },
+ {
+  "key": "2wu5pa",
+  "text": "Countdown! Tipp von 3 rückwärts bis 1!"
+ },
+ {
+  "key": "1fsn06c",
+  "text": "Countdown! Tipp von 5 rückwärts bis 1!"
+ },
+ {
+  "key": "1rhrvw4",
+  "text": "Countdown! Tipp von 10 rückwärts bis 1!"
+ },
+ {
+  "key": "w96mex",
+  "text": "Nnn"
+ },
+ {
+  "key": "16f6ruz",
+  "text": "Lll"
+ },
+ {
+  "key": "174cxp1",
+  "text": "Rrr"
+ },
+ {
+  "key": "ahiea8",
+  "text": "Sss"
+ },
+ {
+  "key": "5zlgj5",
+  "text": "Fff"
+ },
+ {
+  "key": "wiu2bw",
+  "text": "Www"
+ },
+ {
+  "key": "z1cm85",
+  "text": "Schsch"
+ },
+ {
+  "key": "dzyh1p",
+  "text": "Chch"
+ },
+ {
+  "key": "l1h6xj",
+  "text": "Aa"
+ },
+ {
+  "key": "fhcj27",
+  "text": "Ee"
+ },
+ {
+  "key": "iubszb",
+  "text": "Ii"
+ },
+ {
+  "key": "r5tksj",
+  "text": "Oo"
+ },
+ {
+  "key": "jyp1cv",
+  "text": "Uu"
+ },
+ {
+  "key": "1ox6c0l",
+  "text": "Ää"
+ },
+ {
+  "key": "1oewatp",
+  "text": "Öö"
+ },
+ {
+  "key": "1mrm0v9",
+  "text": "Üü"
+ },
+ {
+  "key": "glaxu3",
+  "text": "Ei"
+ },
+ {
+  "key": "odcf97",
+  "text": "Au"
+ },
+ {
+  "key": "jx665r",
+  "text": "Eu"
+ },
+ {
+  "key": "1hnhy1h",
+  "text": "Die Farbe fließt zurück, wenn ihr Name stimmt. Bau das Wort Rot!"
+ },
+ {
+  "key": "dvhr12",
+  "text": "Bau das Wort Rot! Dann fließt die Farbe zurück."
+ },
+ {
+  "key": "ruwmcd",
+  "text": "Rot!"
+ },
+ {
+  "key": "1w33bai",
+  "text": "Die Farbe fließt zurück, wenn ihr Name stimmt. Bau das Wort Gelb!"
+ },
+ {
+  "key": "wioby5",
+  "text": "Bau das Wort Gelb! Dann fließt die Farbe zurück."
+ },
+ {
+  "key": "byf8jm",
+  "text": "Gelb!"
+ },
+ {
+  "key": "bq6h61",
+  "text": "Die Farbe fließt zurück, wenn ihr Name stimmt. Bau das Wort Grün!"
+ },
+ {
+  "key": "r83tfu",
+  "text": "Bau das Wort Grün! Dann fließt die Farbe zurück."
+ },
+ {
+  "key": "1ff29ox",
+  "text": "Grün!"
+ },
+ {
+  "key": "jhjprs",
+  "text": "Die Farbe fließt zurück, wenn ihr Name stimmt. Bau das Wort Blau!"
+ },
+ {
+  "key": "1o6fda7",
+  "text": "Bau das Wort Blau! Dann fließt die Farbe zurück."
+ },
+ {
+  "key": "xj22y8",
+  "text": "Blau!"
+ },
+ {
+  "key": "1a2l5m4",
+  "text": "Die Farbe fließt zurück, wenn ihr Name stimmt. Bau das Wort Lila!"
+ },
+ {
+  "key": "sljjz",
+  "text": "Bau das Wort Lila! Dann fließt die Farbe zurück."
+ },
+ {
+  "key": "983dc4",
+  "text": "Lila!"
+ },
+ {
+  "key": "1j88139",
+  "text": "B"
+ },
+ {
+  "key": "1iy8fea",
+  "text": "C"
+ },
+ {
+  "key": "1hkaexf",
+  "text": "D"
+ },
+ {
+  "key": "1hua0me",
+  "text": "G"
+ },
+ {
+  "key": "1kw5n93",
+  "text": "H"
+ },
+ {
+  "key": "1lg4un1",
+  "text": "J"
+ },
+ {
+  "key": "1l658y2",
+  "text": "K"
+ },
+ {
+  "key": "1n42gsv",
+  "text": "P"
+ },
+ {
+  "key": "1m0420z",
+  "text": "T"
+ },
+ {
+  "key": "1mk39ex",
+  "text": "V"
+ },
+ {
+  "key": "1pbzacn",
+  "text": "X"
+ },
+ {
+  "key": "1p1zono",
+  "text": "Y"
+ },
+ {
+  "key": "1pvyhql",
+  "text": "Z"
+ },
+ {
+  "key": "ax9qtp",
+  "text": "Ich klettere hoch."
+ },
+ {
+  "key": "7pdhlh",
+  "text": "Ich rufe laut."
+ },
+ {
+  "key": "1hsnsvz",
+  "text": "Ich klopfe an."
+ },
+ {
+  "key": "zfddhm",
+  "text": "Ich summe mit."
+ },
+ {
+  "key": "88kyfw",
+  "text": "Ich habe Honig."
+ },
+ {
+  "key": "57e5zw",
+  "text": "Ich erzähle einen Witz."
+ },
+ {
+  "key": "xhn7dr",
+  "text": "Ich mache Licht."
+ },
+ {
+  "key": "59vvcb",
+  "text": "Ich rutsche los."
+ },
+ {
+  "key": "okxpim",
+  "text": "Ich bin ganz leise."
+ },
+ {
+  "key": "sd578b",
+  "text": "Ich rufe ganz laut."
+ },
+ {
+  "key": "1v4kp6h",
+  "text": "Ich gebe dir eine Nuss."
+ },
+ {
+  "key": "kagd39",
+  "text": "Ich singe ein Lied."
+ },
+ {
+  "key": "l8d0yb",
+  "text": "Ich gehe hinein."
+ },
+ {
+  "key": "gspq45",
+  "text": "Ich klettere weiter."
+ },
+ {
+  "key": "vtl9b3",
+  "text": "Welche Farben sind weggeflogen? Tipp alle an!"
+ },
+ {
+  "key": "i1fujs",
+  "text": "Aus Haus wird Maus. Welcher Buchstabe muss weg?"
+ },
+ {
+  "key": "czn3ji",
+  "text": "Maus!"
+ },
+ {
+  "key": "3qa2ed",
+  "text": "Aus Rose wird Hose. Welcher Buchstabe muss weg?"
+ },
+ {
+  "key": "1ybj2mv",
+  "text": "Hose!"
+ },
+ {
+  "key": "1vhozcs",
+  "text": "Wie viele sind im Nest mehr als im Schnee?"
+ },
+ {
+  "key": "osimdn",
+  "text": "Im Nest sind fünf, im Schnee sind drei."
+ },
+ {
+  "key": "1a9rpuy",
+  "text": "Auf dem Topf steht ein Wort. Was ist drin? Tipp auf das Bild!"
+ },
+ {
+  "key": "akkcdl",
+  "text": "Honig!"
+ },
+ {
+  "key": "1gdt1uz",
+  "text": "Bau das Wort Honig!"
+ },
+ {
+  "key": "1ga0t9w",
+  "text": "Hör genau: Honig. Ho – Nig."
+ },
+ {
+  "key": "uoe41u",
+  "text": "Honig. Ho – Nig"
+ },
+ {
+  "key": "14n8i5o",
+  "text": "Auf dem Zettel steht etwas. Für wen ist der Honig?"
+ },
+ {
+  "key": "7na3p2",
+  "text": "Der Honig ist für den Mond."
+ },
+ {
+  "key": "f32wwg",
+  "text": "Der"
+ },
+ {
+  "key": "1rz6xcj",
+  "text": "Ist"
+ },
+ {
+  "key": "bt89ef",
+  "text": "Für"
+ },
+ {
+  "key": "dz4i4k",
+  "text": "Den"
+ },
+ {
+  "key": "17vbuhf",
+  "text": "Wo summt das S in Sonne?"
+ },
+ {
+  "key": "1tsvkut",
+  "text": "Sonne … Sonne"
+ },
+ {
+  "key": "14ewac1",
+  "text": "Wo summt das S in Nase?"
+ },
+ {
+  "key": "12poh9n",
+  "text": "Nase … Nase"
+ },
+ {
+  "key": "12v4ghj",
+  "text": "Wo summt das S in Haus?"
+ },
+ {
+  "key": "wlhdqj",
+  "text": "Haus … Haus"
+ },
+ {
+  "key": "wbotpk",
+  "text": "Blubb, blubb! Der Fisch pustet Blasen."
+ },
+ {
+  "key": "1e70b25",
+  "text": "Wie viele sind noch da?"
+ },
+ {
+  "key": "nz4s66",
+  "text": "Plopp, plopp, plopp! Drei Blasen platzen."
+ },
+ {
+  "key": "1hl3jkh",
+  "text": "Was hat der Bär?"
+ },
+ {
+  "key": "1y702wd",
+  "text": "Hunger!"
+ },
+ {
+  "key": "p21lwz",
+  "text": "Bau das Wort Hunger!"
+ },
+ {
+  "key": "1pxy6ev",
+  "text": "Hör genau: Hunger. Hunger."
+ },
+ {
+  "key": "jtrjkj",
+  "text": "Hunger. Hunger"
+ },
+ {
+  "key": "1ouu5e9",
+  "text": "Bau das Wort Laterne aus Silben!"
+ },
+ {
+  "key": "8f7e2b",
+  "text": "Laterne!"
+ },
+ {
+  "key": "eflfbl",
+  "text": "Bau das Wort Laterne!"
+ },
+ {
+  "key": "lxfbj7",
+  "text": "Hör genau: Laterne. La – Ter – Ne."
+ },
+ {
+  "key": "6kxthr",
+  "text": "Laterne. La – Ter – Ne"
+ },
+ {
+  "key": "gmwyj6",
+  "text": "Te"
+ },
+ {
+  "key": "na2akw",
+  "text": "Na"
+ },
+ {
+  "key": "jy0r9a",
+  "text": "La"
+ },
+ {
+  "key": "zfylc",
+  "text": "Ter"
+ },
+ {
+  "key": "oe0pcs",
+  "text": "Ne"
+ },
+ {
+  "key": "1eszqai",
+  "text": "Verbinde die Sterne der Reihe nach!"
+ },
+ {
+  "key": "18xxcmv",
+  "text": "Welche Farben sind weggeflogen? Tipp sie der Reihe nach!"
+ },
+ {
+  "key": "1m4ir0s",
+  "text": "Wie viele sind es zusammen?"
+ },
+ {
+  "key": "ubiky0",
+  "text": "Im Nest liegen fünf Nüsse."
+ },
+ {
+  "key": "12acovo",
+  "text": "Und im Schnee noch drei."
+ },
+ {
+  "key": "1kocvgr",
+  "text": "Wie viele bleiben übrig?"
+ },
+ {
+  "key": "1rbam9h",
+  "text": "Eine für Flöckchen und eine für den Stern."
+ },
+ {
+  "key": "1nw5f35",
+  "text": "2 Löffel Honig. 3 Blätter."
+ },
+ {
+  "key": "1wfs1aj",
+  "text": "Wie viele Blasen sind es zusammen?"
+ },
+ {
+  "key": "kuvg2l",
+  "text": "Blubb! Erst pustet der Fisch vier Blasen."
+ },
+ {
+  "key": "fhgul8",
+  "text": "Dann noch drei."
+ },
+ {
+  "key": "141fgfy",
+  "text": "Im Nest liegen sieben Nüsse."
+ },
+ {
+  "key": "647lq6",
+  "text": "Und im Schnee noch fünf."
+ },
+ {
+  "key": "hondnt",
+  "text": "Eine für Flöckchen, eine für den Stern und eine für die Eule."
+ },
+ {
+  "key": "1602t1z",
+  "text": "Im Nest sind sieben, im Schnee sind fünf."
+ },
+ {
+  "key": "1oxy3qq",
+  "text": "Wie viele Stufen sind es noch bis zehn?"
+ },
+ {
+  "key": "c30ajk",
+  "text": "Der Mond ist so groß, er braucht zwei Tassen! Auf dem Rezept steht, was in eine Tasse kommt."
+ },
+ {
+  "key": "1fqxbxw",
+  "text": "Mach doppelt so viel wie auf dem Rezept!"
+ },
+ {
+  "key": "uqdvsq",
+  "text": "4 Löffel Honig. 6 Blätter."
+ },
+ {
+  "key": "138nruc",
+  "text": "Blubb! Sechs Blasen."
+ },
+ {
+  "key": "1omhl82",
+  "text": "Und nochmal sechs."
+ },
+ {
+  "key": "c32er1",
+  "text": "Plopp, plopp, plopp, plopp! Vier Blasen platzen."
+ },
+ {
+  "key": "d34r7q",
+  "text": "Verbinde die Sterne, immer zwei weiter: 2, 4, 6 …"
+ },
+ {
+  "key": "14mwhfu",
+  "text": "Wohin soll Flöckchen kommen?"
+ },
+ {
+  "key": "1oc0e75",
+  "text": "Himmel"
+ },
+ {
+  "key": "1l3m3hp",
+  "text": "Komm zu mir in den Himmel!"
+ },
+ {
+  "key": "ofye5k",
+  "text": "Zu"
+ },
+ {
+  "key": "e1808z",
+  "text": "Mir"
+ },
+ {
+  "key": "i0czwe",
+  "text": "In"
+ },
+ {
+  "key": "8baolk",
+  "text": "Unten auf dem Brief steht noch etwas!"
+ },
+ {
+  "key": "171g0qz",
+  "text": "Tipp auf den Stern."
+ },
+ {
+  "key": "1u9r166",
+  "text": "Tipp"
+ },
+ {
+  "key": "18xhqhz",
+  "text": "Auf"
+ },
+ {
+  "key": "3idboo",
+  "text": "Maus … aus …"
+ },
+ {
+  "key": "j484zk",
+  "text": "Hand"
+ },
+ {
+  "key": "1ydb9nl",
+  "text": "Hase … ase …"
+ },
+ {
+  "key": "t7o3yx",
+  "text": "Hund … und …"
+ },
+ {
+  "key": "10jeupf",
+  "text": "In der Vorratskammer stehen Töpfe. Nur die Schilder verraten, was drin ist. Welcher ist der Honigtopf?"
+ },
+ {
+  "key": "x1qx39",
+  "text": "Bau ein Schild für dein Honigglas!"
+ },
+ {
+  "key": "y6fk65",
+  "text": "Nig"
+ },
+ {
+  "key": "1luw9z9",
+  "text": "Die Bienen suchen alles, was mit B anfängt. Finde alle drei!"
+ },
+ {
+  "key": "1vhf8ml",
+  "text": "Hör auf den Anfang: B … B …"
+ },
+ {
+  "key": "1r4bms8",
+  "text": "Warum hat Flöckchen Angst?"
+ },
+ {
+  "key": "wep9f2",
+  "text": "Klein"
+ },
+ {
+  "key": "6s3ug7",
+  "text": "Gross"
+ },
+ {
+  "key": "nxdybw",
+  "text": "Der Bär ist so gross."
+ },
+ {
+  "key": "ibcjsn",
+  "text": "So"
+ },
+ {
+  "key": "16wn9id",
+  "text": "Der Bär ist so müde, seine Wörter purzeln durcheinander! Bring sie in die richtige Reihenfolge!"
+ },
+ {
+  "key": "178eylk",
+  "text": "Ich habe Hunger."
+ },
+ {
+  "key": "1qtpndj",
+  "text": "Ich"
+ },
+ {
+  "key": "jd1hhb",
+  "text": "Habe"
+ },
+ {
+  "key": "10wo4cl",
+  "text": "Der Bär träumt von einem Wort. Bau es aus Silben: Honig!"
+ },
+ {
+  "key": "rq24hn",
+  "text": "Hals"
+ },
+ {
+  "key": "1l1lmp9",
+  "text": "Aus Hase wird Nase. Welcher Buchstabe muss weg?"
+ },
+ {
+  "key": "1ddrzv3",
+  "text": "Nase!"
+ },
+ {
+  "key": "7ho2rg",
+  "text": "Aus Tanne wird Kanne. Welcher Buchstabe muss weg?"
+ },
+ {
+  "key": "191bytr",
+  "text": "Kanne!"
+ },
+ {
+  "key": "17s8z3y",
+  "text": "Aus Bein wird Stein. Welcher Buchstabe muss weg?"
+ },
+ {
+  "key": "16xoqr1",
+  "text": "Stein!"
+ },
+ {
+  "key": "tqpsw6",
+  "text": "König"
+ },
+ {
+  "key": "1ji7ms8",
+  "text": "M"
+ },
+ {
+  "key": "1lq4gc0",
+  "text": "U"
+ },
+ {
+  "key": "1qn6zum",
+  "text": "Die Königin hat einen Zettel an das Glas geklebt. Für wen ist der Honig?"
+ },
+ {
+  "key": "z2ujdx",
+  "text": "Bau den Satz für die Königin!"
+ },
+ {
+  "key": "1foubdl",
+  "text": "Der Mond ist krank."
+ },
+ {
+  "key": "dj9bmk",
+  "text": "Krank"
+ },
+ {
+  "key": "1l0rqyz",
+  "text": "Die Bienen suchen alles, was mit B anfängt. Finde alle vier!"
+ },
+ {
+  "key": "ehi0pn",
+  "text": "Wo summt das S in Rose?"
+ },
+ {
+  "key": "5hk3tn",
+  "text": "Rose … Rose"
+ },
+ {
+  "key": "1h0mw7f",
+  "text": "Bau das Wort Biene!"
+ },
+ {
+  "key": "9yjpxh",
+  "text": "Biene!"
+ },
+ {
+  "key": "1djeav4",
+  "text": "Hör genau: Biene. Bie – Ne."
+ },
+ {
+  "key": "mcbaxq",
+  "text": "Biene. Bie – Ne"
+ },
+ {
+  "key": "14k38f2",
+  "text": "Und was hilft gegen Angst?"
+ },
+ {
+  "key": "1ml53j4",
+  "text": "Atmen"
+ },
+ {
+  "key": "sonmvn",
+  "text": "Atmen!"
+ },
+ {
+  "key": "9rtoz9",
+  "text": "Bau das Wort Atmen!"
+ },
+ {
+  "key": "6ppsql",
+  "text": "Hör genau: Atmen. Atmen."
+ },
+ {
+  "key": "8fpjjl",
+  "text": "Atmen. Atmen"
+ },
+ {
+  "key": "1x57wa7",
+  "text": "Rennen"
+ },
+ {
+  "key": "1b0qu95",
+  "text": "Weinen"
+ },
+ {
+  "key": "uzigat",
+  "text": "Und noch ein Satz! Ein Wort gehört nicht dazu."
+ },
+ {
+  "key": "mtnjms",
+  "text": "Ich bin so müde."
+ },
+ {
+  "key": "1h80m72",
+  "text": "Bin"
+ },
+ {
+  "key": "1pao7uv",
+  "text": "Müde"
+ },
+ {
+  "key": "1nfthac",
+  "text": "Und jetzt ein ganz langes: Regenbogen!"
+ },
+ {
+  "key": "1ss2enw",
+  "text": "Regenbogen!"
+ },
+ {
+  "key": "155p42a",
+  "text": "Bau das Wort Regenbogen!"
+ },
+ {
+  "key": "edmt2z",
+  "text": "Hör genau: Regenbogen. Regenbogen."
+ },
+ {
+  "key": "1a96c07",
+  "text": "Regenbogen. Regenbogen"
+ },
+ {
+  "key": "fi0t5s",
+  "text": "Be"
+ },
+ {
+  "key": "of6yk0",
+  "text": "Re"
+ },
+ {
+  "key": "1hfqks5",
+  "text": "Gen"
+ },
+ {
+  "key": "i9wu3i",
+  "text": "Bo"
+ },
+ {
+  "key": "1b3r8vc",
+  "text": "„Danke, danke! Jetzt weiß ich es wieder!“, ruft das Eichhörnchen. „Hier ist die grüne Farbe. Und eine Nuss für unterwegs!“"
+ },
+ {
+  "key": "oe3uur",
+  "text": "IE"
+ },
+ {
+  "key": "12zfnfo",
+  "text": "Zum Mond hinauf führt eine lange Treppe aus Stein. Manche Stufen sind verschneit, und der Mond hat Schnupfen. Vorsicht, wenn er niest!"
+ },
+ {
+  "key": "qjlv5",
+  "text": "Richtig! Der Fisch pustet die blaue Farbe durch ein kleines Loch im Eis. Blubb! „Danke, Fisch!“"
+ },
+ {
+  "key": "r1hfbl",
+  "text": "Pfote drauf und Nase vor, wir fahren hoch zum Himmelstor! Aber zuerst der Countdown!"
+ },
+ {
+  "key": "1kquvzq",
+  "text": "Das Himmelstor geht auf. „Willkommen bei mir zu Hause, Flöckchen!“, ruft der kleine Stern. Die zwei purzeln über die Milchstraße. „Schau, hier oben kann man Sterne verbinden!“"
+ }
+]
