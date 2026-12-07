@@ -1,0 +1,24 @@
+{
+  "modell": "gpt-image-2.6-sunburst",
+  "qualitaet": "high",
+  "groesse": "1536x1024",
+  "prompt": "A sprite sheet of 24 small separate characters and objects for a children's picture book game, in exactly the same art style as the reference image: soft layered paper-cut look, warm golden rim light, gentle painted paper textures, cute rounded shapes, friendly faces with big eyes. Arrange them in a strict grid of 6 columns and 4 rows, each item centered in its own cell with generous empty space around it, nothing touching or overlapping, no text, no labels, no numbers, no grid lines, no ground shadows, no snow ground. Background: one perfectly flat, uniform pure magenta color (#FF00FF) everywhere, no gradient, no texture, no vignette. Items from left to right, top to bottom: 1 a small grey mouse peeking out; 2 a red knitted Christmas stocking with a white cuff; 3 a white snow hare sitting; 4 a small brown owl; 5 a red fly agaric mushroom with snow on its cap; 6 a single hazelnut; 7 a young roe deer standing; 8 a hedgehog curled up sleepily; 9 a red ladybug; 10 a round blue fish; 11 a small green frog asleep; 12 a glowing violet ice crystal cluster; 13 a little penguin; 14 a small bat hanging upside down; 15 an old golden key; 16 a snail with a spiral shell; 17 a golden eagle perched; 18 a small red picture book; 19 a red fox curled up asleep; 20 a little wind-up tin robot toy; 21 a brown teddy bear; 22 a small golden bell; 23 a star-shaped gingerbread cookie; 24 a red knitted mitten.",
+  "vorlagen": [
+    "P:\\Kreativ-Werkstatt\\projekte\\privat-sternenkarte\\website\\geschichten\\sternenkarte\\spiel\\bilder\\eule.webp"
+  ],
+  "datum": "2026-12-07 21:52",
+  "usage": {
+    "input_tokens": 1319,
+    "input_tokens_details": {
+      "image_tokens": 950,
+      "text_tokens": 369
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2691
+  },
+  "kennzeichnung": "Bild: mit KI erstellt (gpt-image-2.6-sunburst, 12/2026)"
+}
