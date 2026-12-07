@@ -120,14 +120,14 @@ function sag(text, woerter, opt = {}) {
   if (!text || (!S.stimme && !opt.immer)) { return warte(opt.immer ? 0 : 200); }
   const datei = AUFNAHMEN[schluessel(text)];
   const markiere = (anteil) => { if (!woerter) return; const k = Math.floor(anteil * woerter.length);
-    woerter.forEach((w, i) => { w.classList.toggle('jetzt', i === k); w.classList.toggle('war', i < k); }); };
+    woerter.forEach((w, i) => { w.classList.toggle('jetzt', i === k); w.classList.toggle('war', i < k); }); satzFolgen(woerter[k]); };
   const fertig = () => { if (woerter) woerter.forEach(w => { w.classList.remove('jetzt'); w.classList.add('war'); }); };
   if (datei) return new Promise(res => {
     const a = new Audio('audio/' + datei); audioJetzt = a;
     // Wortgewichte nach Länge
     const gew = woerter ? woerter.map(w => w.textContent.length + 2) : []; const sum = gew.reduce((x, y) => x + y, 0);
     a.ontimeupdate = () => { if (nr !== sprechNr || !woerter || !a.duration) return; const t = a.currentTime / a.duration * sum; let acc = 0, k = 0;
-      for (; k < gew.length; k++) { acc += gew[k]; if (acc > t) break; } woerter.forEach((w, i) => { w.classList.toggle('jetzt', i === k); w.classList.toggle('war', i < k); }); };
+      for (; k < gew.length; k++) { acc += gew[k]; if (acc > t) break; } woerter.forEach((w, i) => { w.classList.toggle('jetzt', i === k); w.classList.toggle('war', i < k); }); satzFolgen(woerter[k]); };
     let fertigT; const ende = () => { clearTimeout(fertigT); if (sagAbbruch === ende) sagAbbruch = null; res(); }; sagAbbruch = ende;
     a.onloadedmetadata = () => { fertigT = setTimeout(ende, (a.duration + 3) * 1000); };
     a.onended = () => { if (nr === sprechNr) fertig(); ende(); };
@@ -150,13 +150,25 @@ const sprechbar = w => w.charAt(0) + w.slice(1).toLowerCase();
 
 // ================= Text-Tafel =================
 function mitName(t) { return t; }
+// Text-Leiste: beim Vorlesen immer nur der aktuelle Satz (ein, zwei Zeilen), danach klappt sie zu einem kleinen Knopf ein.
+// So bleibt das Bild frei. Antippen während des Vorlesens springt weiter, antippen danach zeigt den ganzen Text.
 function textSetzen(t) {
-  const box = $('#text'); box.innerHTML = '';
-  const spans = [];
-  t.split(/(\s+)/).forEach(teil => { if (/^\s+$/.test(teil)) box.append(teil); else if (teil) { const s = el('span', 'w', teil); box.append(s); spans.push(s); } });
+  const box = $('#text'); box.innerHTML = ''; box.classList.remove('zu', 'offen');
+  box.classList.toggle('satzweise', !!S.stimme);
+  const spans = []; let satz = el('span', 'satz aktiv'); box.append(satz);
+  t.split(/(\s+)/).forEach(teil => {
+    if (/^\s+$/.test(teil)) { satz.append(teil); return; } if (!teil) return;
+    const s = el('span', 'w', teil); satz.append(s); spans.push(s);
+    if (/[.!?…]["“”»]?$/.test(teil) && !/^(z\.B\.|usw\.)$/.test(teil)) { satz = el('span', 'satz'); box.append(' ', satz); }
+  });
+  [...box.querySelectorAll('.satz')].forEach(x => { if (!x.textContent.trim()) x.remove(); });
   return spans;
 }
-async function erzaehle(t) { if (!t) return; const sp = textSetzen(t); await sag(t, sp); }
+function satzFolgen(w) { const s = w?.closest?.('.satz'); if (!s || s.classList.contains('aktiv')) return; s.parentElement.querySelectorAll('.satz.aktiv').forEach(x => x.classList.remove('aktiv')); s.classList.add('aktiv'); }
+let erzaehltGerade = false;
+async function erzaehle(t) { if (!t) return; const sp = textSetzen(t); erzaehltGerade = true; await sag(t, sp); erzaehltGerade = false; textZu(); }
+function textZu() { const box = $('#text'); if (!S.stimme || !box.textContent.trim()) return; box.classList.add('zu'); box.classList.remove('offen'); }
+
 
 // Lesewort mit Silbenbögen
 function lesewort(w, opt = {}) {
@@ -169,7 +181,7 @@ function lesewort(w, opt = {}) {
 
 // ================= Ablauf =================
 let laeuft = 0; // Szenen-Token, damit alte Abläufe abbrechen
-const aufraeumen = () => { $('#buehne').classList.remove('spielt'); $('#tafel').style.visibility = ''; $('#ebene').innerHTML = ''; $('#wahl').innerHTML = ''; $('#sterne').innerHTML = ''; };
+const aufraeumen = () => { $('#ebene').classList.remove('dimm'); $('#buehne').classList.remove('spielt'); $('#tafel').style.visibility = ''; $('#ebene').innerHTML = ''; $('#wahl').innerHTML = ''; $('#sterne').innerHTML = ''; };
 
 async function geheZu(id) {
   if (id === '#neu') { const st = S.stufe, sti = S.stimme, en = S.enden, pr = S.profi; S = frisch(); S.stufe = st; S.stimme = sti; S.enden = en; S.profi = pr; sichern(); return geheZu('brief'); }
@@ -190,7 +202,7 @@ async function geheZu(id) {
   await erzaehle(txt); if (tok !== laeuft) return;
   // Spiel
   let spiel = typeof sz.spiel === 'function' ? sz.spiel({ ...S, gesehen: new Set([...S.gesehen].filter(x => x !== id || !ersterBesuch)) }) : sz.spiel;
-  if (id === 'werkstatt' && !FARB_REIHE.some(f => S.farben.has(f) && !S.gemalt.has(f))) spiel = null;
+  if (id === 'werkstatt' && spiel?.typ === 'malen' && !FARB_REIHE.some(f => S.farben.has(f) && !S.gemalt.has(f))) spiel = null;
   if (spiel) {
     const mitTafel = ['brief', 'tippen', 'wischen'].includes(spiel.typ);
     if (!mitTafel) $('#tafel').style.visibility = 'hidden';
@@ -739,6 +751,9 @@ $('#vollbild').onclick = () => { const d = document.documentElement; (document.f
 $('#zumtitel').onclick = () => { $('#menuefeld').hidden = true; laeuft++; titel(); };
 $('#loeschen').onclick = () => { if ($('#loeschen').dataset.sicher) { localStorage.removeItem(SPEICHER); S = frisch(); $('#menuefeld').hidden = true; laeuft++; titel(); } else { $('#loeschen').dataset.sicher = 1; $('#loeschen').textContent = 'Wirklich alles löschen?'; } };
 // Text antippen: nochmal vorlesen
-$('#text').onclick = () => { const t = $('#text').textContent; if (t) { const sp = [...$('#text').querySelectorAll('.w')]; sp.forEach(s => s.classList.remove('war', 'jetzt')); sag(t, sp, { immer: true }); } };
+$('#text').onclick = async () => { const box = $('#text'); const t = box.textContent.trim(); if (!t) return;
+  if (erzaehltGerade) { verstummen(); return; } // Tippen springt weiter
+  if (box.classList.contains('offen')) { verstummen(); box.classList.add('zu'); box.classList.remove('offen'); return; }
+  box.classList.remove('zu'); box.classList.add('offen'); const sp = [...box.querySelectorAll('.w')]; sp.forEach(s => s.classList.remove('war', 'jetzt')); await sag(t, sp, { immer: true }); };
 
 // titel() startet am Ende von lernen.js

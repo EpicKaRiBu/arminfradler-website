@@ -68,7 +68,7 @@ Object.assign(SPIELE, {
       fortschritt(i, sp.n || 3);
       const pool = nv === 1 ? [...SILBENW[1], ...SILBENW[2]] : nv === 2 ? [...SILBENW[2], ...SILBENW[3]] : nv === 3 ? [...SILBENW[3], ...SILBENW[4], ...SILBENW[2]] : [...SILBENW[3], ...SILBENW[4], ...SILBENW[1]];
       const w = zufall(pool); const soll = (SILBENT[w] || w).split('-').length;
-      const bild = el('div', 'schild'); bild.innerHTML = `<span style="font-size:1.3em">${BW[w]}</span>`; bild.style.top = '28%';
+      const bild = el('div', 'schild'); bild.innerHTML = `<span style="font-size:1.3em">${BW[w]}</span>`; bild.style.top = '33%';
       const bogen = el('div', 'klatschbogen'); const trommel = el('button', 'trommel', '🥁');
       $('#ebene').append(bild, bogen, trommel); frageZeigen('Wie viele Silben? Tipp die Trommel!');
       bild.onclick = () => sag(sprechW(w), null, { immer: true });

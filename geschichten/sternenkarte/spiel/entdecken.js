@@ -2,6 +2,11 @@
 // Erkunden: mit der Laterne leuchten, Waldbewohner finden, Überraschungen
 
 // ---------- Laterne / Lichtkegel ----------
+// Papier-Figuren aus dem Sprite-Blatt (bilder/funde/<datei>.webp); fehlt eine, bleibt das Emoji
+const FUND_DATEI = { MAUS:'maus', SOCKE:'socke', HASE:'hase', EULE:'eule', PILZ:'pilz', NUSS:'nuss', REH:'reh', IGEL:'igel', KÄFER:'kaefer', FISCH:'fisch', FROSCH:'frosch', KRISTALL:'kristall',
+  PINGUIN:'pinguin', FLEDERMAUS:'fledermaus', SCHLÜSSEL:'schluessel', SCHNECKE:'schnecke', ADLER:'adler', BUCH:'buch', FUCHS:'fuchs', ROBOTER:'roboter', TEDDY:'teddy' };
+window.FUNDBILDER = true;
+const fundBild = (w, ic) => window.FUNDBILDER && FUND_DATEI[w] ? `<img class="fundimg" src="bilder/funde/${FUND_DATEI[w]}.webp" alt="${ic}" draggable="false" onerror="this.replaceWith('${ic}')">` : ic;
 let licht = null;
 function leuchtKnopf(bild, sz) {
   if (!DUNKEL.includes(bild) || !FUNDE[bild]) return;
@@ -18,7 +23,7 @@ function lichtAn(bild) {
   const gross = S.dinge.has('laterne') ? .2 : .14; let px = .5, py = .45, zeigt = false;
   const funde = (FUNDE[bild] || []).map(([w, ic, x, y]) => ({ w, ic, x, y, id: bild + ':' + w, da: (S.funde || []).includes(bild + ':' + w) }));
   const schicht = el('div', 'fundschicht'); $('#buehne').append(schicht);
-  funde.forEach(f => { const d = el('div', 'fund' + (f.da ? ' gefunden' : ''), f.ic); d.style.left = f.x + '%'; d.style.top = f.y + '%'; f.el = d; schicht.append(d); });
+  funde.forEach(f => { const d = el('div', 'fund' + (f.da ? ' gefunden' : ''), fundBild(f.w, f.ic)); d.style.left = f.x + '%'; d.style.top = f.y + '%'; f.el = d; schicht.append(d); });
   const zu = el('button', 'knopf lichtzu', '✕'); zu.onclick = e => { e.stopPropagation(); lichtAus(); }; $('#buehne').append(zu);
   licht = { c, schicht, zu, lauf: true };
   sag('Leuchte mit dem Finger herum! Was versteckt sich hier?', null, { immer: true });
@@ -187,7 +192,7 @@ sternenbuch = function () {
   _sternenbuch(); const b = $('#buch'); if (!b) return;
   const funde = S.funde || []; const alle = Object.entries(FUNDE).flatMap(([bild, l]) => l.map(f => [bild + ':' + f[0], f[1]]));
   const teil = el('div', 'buchteil');
-  teil.innerHTML = `<h3>Entdeckt mit der Laterne <small>${funde.length} von ${ALLE_FUNDE}</small></h3><div class="stickerraster">${alle.map(([id, ic]) => `<span class="${funde.includes(id) ? 'hat' : ''}">${funde.includes(id) ? ic : '?'}</span>`).join('')}</div>
+  teil.innerHTML = `<h3>Entdeckt mit der Laterne <small>${funde.length} von ${ALLE_FUNDE}</small></h3><div class="stickerraster">${alle.map(([id, ic]) => `<span class="${funde.includes(id) ? 'hat' : ''}">${funde.includes(id) ? fundBild(id.split(':')[1], ic) : '?'}</span>`).join('')}</div>
     <h3 style="margin-top:.6em">Geheimorte <small>${(S.geheim || []).length + (S.enden.has('geheim') ? 1 : 0)} von 3</small></h3>
     <div class="stickerraster"><span class="${(S.geheim || []).includes('grotte') ? 'hat' : ''}">${(S.geheim || []).includes('grotte') ? '💎' : '?'}</span><span class="${(S.geheim || []).includes('wunschwolke') ? 'hat' : ''}">${(S.geheim || []).includes('wunschwolke') ? '☁️' : '?'}</span><span class="${S.enden.has('geheim') ? 'hat' : ''}">${S.enden.has('geheim') ? '🔑' : '?'}</span></div>
     ${(S.wunschbilder || []).length ? `<h3 style="margin-top:.6em">Wunschbilder</h3><div class="wunschbilder">${S.wunschbilder.map(u => `<img src="${u}" alt="Wunschbild">`).join('')}</div>` : ''}

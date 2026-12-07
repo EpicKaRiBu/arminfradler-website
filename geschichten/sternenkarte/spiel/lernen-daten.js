@@ -22,14 +22,14 @@ const SAETZE = [['DER MOND NIEST.','🌙🤧'],['DER FISCH IST BLAU.','🐟🔵'
   ['DIE BIENE SUMMT.','🐝🎵'],['DER BÄR HAT HUNGER.','🐻🍯'],['EIN STERN FÄLLT.','⭐💫'],['DIE MAUS IST IM HAUS.','🐭🏠'],['DER WOLF HEULT.','🐺🌙'],
   ['DAS AUTO IST ROT.','🚗🔴'],['DER IGEL SCHLÄFT.','🦔💤'],['DIE KATZE TRINKT.','🐱🥛']];
 // Versteckte Funde (mit der Laterne entdecken). Pro Szene 2–3, Socken = Nikolaus' verlorene Socken (Running Gag)
-const FUNDE = {
-  brief:[['MAUS','🐭',14,78],['SOCKE','🧦',82,70]], wald:[['HASE','🐇',10,74],['EULE','🦉',72,20],['PILZ','🍄',40,82]],
-  eule:[['NUSS','🌰',20,60],['SOCKE','🧦',88,72]], rufen:[['REH','🦌',84,60],['IGEL','🦔',16,80]],
-  eichhoernchen:[['KÄFER','🐞',30,40],['STERN','⭐',86,22]], bienenhaus:[['IGEL','🦔',78,80],['SOCKE','🧦',12,62]],
-  eissee:[['FISCH','🐟',30,76],['KRISTALL','💎',80,66],['ROBBE','🦭',62,84]], rutschen:[['PINGUIN','🐧',88,70]],
-  hoehle:[['FLEDERMAUS','🦇',20,18],['SCHLÜSSEL','🗝️',84,78],['SOCKE','🧦',40,86]], 'baer-wach':[['SCHNECKE','🐌',12,82]],
-  mondberg:[['ADLER','🦅',20,20],['SOCKE','🧦',70,86]], schlafen:[['MAUS','🐭',86,78],['BUCH','📖',14,70]],
-  gutenacht:[['FUCHS','🦊',84,80]], 'werkstatt-grau':[['ROBOTER','🤖',86,62],['TEDDY','🧸',12,56]],
+const FUNDE = { // [Wort, Bild, x%, y%] – Stellen passend zum Bild: Höhlen, Äste, Büsche, unter dem Eis (nie im leeren Himmel)
+  brief:[['MAUS','🐭',12,50],['SOCKE','🧦',91,63]], wald:[['HASE','🐇',88,66],['EULE','🦉',47,44],['PILZ','🍄',70,73]],
+  eule:[['NUSS','🌰',8,62],['SOCKE','🧦',36,61]], rufen:[['REH','🦌',13,50],['IGEL','🦔',90,70]],
+  eichhoernchen:[['KÄFER','🐞',71,62],['HASE','🐇',13,70]], bienenhaus:[['IGEL','🦔',93,66],['SOCKE','🧦',8,60]],
+  eissee:[['FISCH','🐟',55,50],['FROSCH','🐸',74,62],['KRISTALL','💎',88,62]], rutschen:[['PINGUIN','🐧',88,66]],
+  hoehle:[['FLEDERMAUS','🦇',62,13],['SCHLÜSSEL','🗝️',89,58],['SOCKE','🧦',33,60]], 'baer-wach':[['SCHNECKE','🐌',8,62]],
+  mondberg:[['ADLER','🦅',6,37],['SOCKE','🧦',27,63]], schlafen:[['MAUS','🐭',90,64],['BUCH','📖',6,66]],
+  gutenacht:[['FUCHS','🦊',86,72]], 'werkstatt-grau':[['ROBOTER','🤖',93,63],['TEDDY','🧸',45,55]],
 };
 const DUNKEL = ['brief','wald','eule','rufen','eichhoernchen','bienenhaus','eissee','rutschen','hoehle','baer-wach','mondberg','schlafen','gutenacht','werkstatt-grau'];
 const LOB = ['Super!','Toll gemacht!','Ja, genau!','Wunderbar!','Richtig!','Du bist ja ein Rätselprofi!'];

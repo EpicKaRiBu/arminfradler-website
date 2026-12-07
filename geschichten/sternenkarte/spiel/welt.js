@@ -122,20 +122,21 @@ function wuerfelBild(n) { return `<span class="wuerfel">${(WUERFEL[n] || []).map
 SPIELE.klettern = async function (sp, tok) {
   const e = $('#ebene'); const nv = niveau('klettern'); const bild = geoBild();
   // Zahlenfolge je nach Niveau
-  const folge = nv === 1 ? [1, 2, 3, 4] : nv === 2 ? [1, 2, 3, 4, 5] : nv === 3 ? [1, 2, 3, 4, 5, 6] : [2, 4, 6, 8];
+  const kf = window.kletterFolge?.(); const folge = kf ? kf.folge : nv === 1 ? [1, 2, 3, 4] : nv === 2 ? [1, 2, 3, 4, 5] : nv === 3 ? [1, 2, 3, 4, 5, 6] : [2, 4, 6, 8];
   const roh = POS[bild]?.aeste || [[40, 78], [58, 68], [42, 58], [60, 48], [43, 38], [58, 29], [47, 20], [55, 13]];
   const aeste = folge.map((_, i) => roh[Math.round(i * (roh.length - 1) / Math.max(1, folge.length - 1))]);
   const flo = floeckchenFigur(...(POS[bild]?.fuss || [50, 90])); flo.classList.add('kletterer'); e.append(flo);
   // Schilder in gemischter Zuordnung? Nein: die Äste gehen von unten nach oben, die Zahlen stehen der Reihe nach daran.
   // Spannung: zusätzlich Ablenker-Äste mit falschen Zahlen.
-  const ablenk = nv >= 2 ? (POS[bild]?.ablenker || [[30, 64], [70, 56], [32, 34], [68, 24]]).slice(0, nv) : [];
-  const falsch = n => { const m = folge.length; let z; do { z = 1 + Math.floor(Math.random() * (nv === 4 ? 9 : m + 2)); } while (folge.includes(z)); return z; };
+  const ablenk = (kf ? kf.falsch.length : nv >= 2 ? nv : 0) ? (POS[bild]?.ablenker || [[30, 64], [70, 56], [32, 34], [68, 24]]).slice(0, kf ? kf.falsch.length : nv) : [];
+  const kfFalsch = kf ? [...kf.falsch] : null;
+  const falsch = n => { if (kfFalsch?.length) return kfFalsch.shift(); const m = folge.length; let z; do { z = 1 + Math.floor(Math.random() * (nv === 4 ? 9 : m + 2)); } while (folge.includes(z)); return z; };
   const knoepfe = [];
   const schild = ([x, y], n, echt, i) => { const k = el('button', 'astschild' + (echt ? '' : ' ablenker'));
-    k.innerHTML = nv === 3 && echt && i % 2 ? wuerfelBild(n) : `<b>${n}</b>`; k.style.left = x + '%'; k.style.top = y + '%'; k.dataset.n = n; k.style.animationDelay = (i * .12) + 's';
+    k.innerHTML = (kf ? Math.max(...folge) <= 6 : nv === 3) && echt && i % 2 ? wuerfelBild(n) : `<b>${n}</b>`; k.style.left = x + '%'; k.style.top = y + '%'; k.dataset.n = n; k.style.animationDelay = (i * .12) + 's';
     e.append(k); knoepfe.push(k); return k; };
   aeste.forEach((p, i) => schild(p, folge[i], true, i)); ablenk.forEach((p, i) => schild(p, falsch(), false, i + aeste.length));
-  const h = hinweis(nv === 4 ? 'Immer zwei weiter: 2, 4, …' : 'Tipp die Äste der Reihe nach!'); setTimeout(() => h.classList.add('weg'), 4000);
+  const h = hinweis(folge[1] - folge[0] === 2 ? `Immer zwei weiter: ${folge[0]}, ${folge[1]}, …` : folge[0] > 1 ? `Fang bei ${folge[0]} an!` : 'Tipp die Äste der Reihe nach!'); setTimeout(() => h.classList.add('weg'), 4000);
   let schritt = 0, fehler = 0, hilfe;
   const hilfeStart = () => { clearTimeout(hilfe); hilfe = setTimeout(() => knoepfe.find(k => +k.dataset.n === folge[schritt] && !k.classList.contains('ablenker'))?.classList.add('hilfe'), 9000); };
   hilfeStart();
@@ -154,7 +155,7 @@ SPIELE.klettern = async function (sp, tok) {
     } else {
       fehler++; klang.nein(); k.animate([{ rotate: '0deg' }, { rotate: '-10deg' }, { rotate: '8deg' }, { rotate: '0deg' }], 400);
       const r = k.getBoundingClientRect(), b = B(); schneeFaellt((r.left + r.width / 2 - b.left) / b.width * 100, (r.top - b.top) / b.height * 100);
-      sag(schritt ? `Hmm, welche Zahl kommt nach ${folge[schritt - 1]}?` : (nv === 4 ? 'Wir fangen mit zwei an.' : 'Wir fangen mit eins an.'), null, { immer: true });
+      sag(schritt ? `Hmm, welche Zahl kommt nach ${folge[schritt - 1]}?` : `Wir fangen mit ${folge[0]} an.`, null, { immer: true });
     }
   }));
   h.remove(); if (tok !== laeuft) return false;
