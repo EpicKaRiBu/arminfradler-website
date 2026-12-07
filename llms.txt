@@ -12,7 +12,7 @@
 - [Modelle und Werkzeuge](https://arminfradler.at/modelle.html): Steckbriefe zu Daten, Kosten und Schule
 - [Lernnetz](https://arminfradler.at/lernnetz/): kostenlose Lernpfade zum Spielen für die Sek I (Lehrplan 2023), am Beamer, mit Lehrerheft und Druckmaterial, CC BY 4.0, in Erprobung
 - [KI-Werkstatt](https://arminfradler.at/werkstatt/): Kreativ mit KI, Anleitung zum Selbermachen (Bild, Lied, Film, Spiel) und Beispiele aus der Werkstatt
-- [Geschichten-Werkstatt](https://arminfradler.at/geschichten/): Kinder erfinden eine Geschichte, KI baut daraus Buch zum Antippen, Hörbuch, Lied und Ausmalbilder, mit Making-of
+- [Geschichten-Werkstatt](https://arminfradler.at/geschichten/): Kinder erfinden eine Geschichte, KI baut daraus Buch zum Antippen, Hörbuch, Lied, Ausmalbilder und ein Mitmach-Abenteuer zum Lesen- und Zählenlernen, mit Making-of
 - [Termine](https://arminfradler.at/termine.html): offene Vorträge und Workshops
 - [Kostenlose Arbeitshilfen](https://mitmachen.arminfradler.at/werkzeuge/ki/): Datenampel, Module zu Regeln, Kontext, Menschen und Wissen
 - [Kontakt](https://arminfradler.at/kontakt.html)
