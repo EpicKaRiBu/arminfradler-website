@@ -14,7 +14,8 @@ function laden() {
   try {
     const d = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (!d) return frisch();
     const s = frisch();
-    for (const k of Object.keys(s)) if (d[k] !== undefined) s[k] = s[k] instanceof Set ? new Set(d[k]) : d[k];
+    // alle gespeicherten Felder übernehmen (auch die von Zusatzmodulen: profi, erinner, funde, wuensche …)
+    for (const k of Object.keys(d)) if (d[k] !== undefined && d[k] !== null) s[k] = s[k] instanceof Set ? new Set(d[k]) : d[k];
     return s;
   } catch (e) { return frisch(); }
 }
