@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="canonical" href="https://arminfradler.at/geschichten/sternenkarte/spiel/">
+<meta name="description" content="Flöckchens Sternenkarte: ein Lese- und Wege-Abenteuer zum Mitmachen für Kinder ab 4, mit Vorlesestimme. Läuft im Browser, am besten auf dem Tablet quer.">
+<link rel="manifest" href="spiel.webmanifest">
+<link rel="apple-touch-icon" href="bilder/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sternenkarte">
+<meta name="theme-color" content="#0b1430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Flöckchens Sternenkarte</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="hinten"></div>
+<div id="buehne">
+  <div id="bild"><img id="bildA" alt=""><img id="bildB" alt=""></div>
+  <canvas id="funken"></canvas>
+  <div id="ebene"></div>
+  <div id="sterne"></div>
+  <div id="hud">
+    <button id="menue" class="knopf rund" aria-label="Menü">☰</button>
+    <div id="rucksack"></div>
+    <a id="heim" class="knopf rund" href="../" aria-label="Zur Geschichten-Seite">⌂</a>
+    <button id="buchknopf" class="knopf rund" aria-label="Sternenbuch">📖</button>
+    <div id="zaehler" title="Versteckte Sternchen">⭐ <span>0</span></div>
+  </div>
+  <div id="tafel"><div id="text"></div><div id="wahl"></div></div>
+  <div id="titel">
+    <h1>Flöckchens<br>Sternenkarte</h1>
+    <div class="unter">Ein Wege-Abenteuer zum Mitlesen</div>
+    <label class="namefeld">Wie heißt der kleine Stern?<input id="name" maxlength="18" placeholder="Namen eintippen …" autocomplete="off"></label>
+    <div class="titelknoepfe">
+      <button id="los" class="knopf gross">Los geht's ✨</button>
+      <button id="weiter" class="knopf gross" hidden>Weiterspielen 🗺️</button>
+      <button id="post" class="knopf gross" hidden>📬 Sternenpost</button>
+      <button id="neu" class="knopf klein" hidden>Von vorne</button>
+    </div>
+  </div>
+  <div id="menuefeld" hidden>
+    <h2>Für Erwachsene</h2>
+    <div class="zeile"><b>Lesen</b>
+      <button data-stufe="1" class="knopf klein">Buchstaben</button>
+      <button data-stufe="2" class="knopf klein">Erste Wörter</button>
+      <button data-stufe="3" class="knopf klein">Ich lese selbst</button></div>
+    <p class="hilfe" id="stufehilfe"></p>
+    <div class="zeile"><b>Vorlesen</b>
+      <button id="stimme" class="knopf klein">an</button>
+      <button id="vollbild" class="knopf klein">Vollbild</button></div>
+    <div class="zeile"><b>Enden</b> <span id="enden"></span></div>
+    <div class="zeile"><b>Sternchen</b> <span id="sterninfo"></span></div>
+    <div class="zeile"><button id="zumtitel" class="knopf klein">Zum Anfang</button>
+      <button id="loeschen" class="knopf klein">Alles löschen</button></div>
+    <p class="hilfe">Der Edurino-Stift funktioniert überall, wo Buchstaben gemalt werden. Geheimnisse: versteckte Sternchen, ein Mond, der zu oft angetippt wird, eine Figur, die man aufs Tablet stellt, Wörter am Himmel wie MOND oder HATSCHI.</p>
+    <button id="zu" class="knopf">Schließen</button>
+  </div>
+  <div id="meldung"></div>
+</div>
+<div id="drehen"><b>📱</b>Bitte das Tablet quer halten</div>
+<script src="story.js"></script>
+<script src="pos.js"></script>
+<script src="schrift.js"></script>
+<script src="lernen-daten.js"></script>
+<script src="app.js"></script>
+<script src="wimmel.js"></script>
+<script src="lernen.js"></script>
+<script src="effekte.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('spiel-sw.js').catch(()=>{});</script>
+</body>
+</html>

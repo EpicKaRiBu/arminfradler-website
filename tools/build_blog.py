@@ -335,7 +335,7 @@ def main():
            f'- [Modelle und Werkzeuge]({base}/modelle.html): Steckbriefe zu Daten, Kosten und Schule',
            f'- [Lernnetz]({base}/lernnetz/): kostenlose Lernpfade zum Spielen für die Sek I (Lehrplan 2023), am Beamer, mit Lehrerheft und Druckmaterial, CC BY 4.0, in Erprobung',
            f'- [KI-Werkstatt]({base}/werkstatt/): Kreativ mit KI, Anleitung zum Selbermachen (Bild, Lied, Film, Spiel) und Beispiele aus der Werkstatt',
-           f'- [Geschichten-Werkstatt]({base}/geschichten/): Kinder erfinden eine Geschichte, KI baut daraus Buch zum Antippen, Hörbuch, Lied und Ausmalbilder, mit Making-of',
+           f'- [Geschichten-Werkstatt]({base}/geschichten/): Kinder erfinden eine Geschichte, KI baut daraus Buch zum Antippen, Hörbuch, Lied, Ausmalbilder und ein Mitmach-Abenteuer zum Lesen- und Zählenlernen, mit Making-of',
            f'- [Termine]({base}/termine.html): offene Vorträge und Workshops',
            f'- [Kostenlose Arbeitshilfen](https://mitmachen.arminfradler.at/werkzeuge/ki/): Datenampel, Module zu Regeln, Kontext, Menschen und Wissen',
            f'- [Kontakt]({base}/kontakt.html)', '', '## Impulse', '']
