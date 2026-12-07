@@ -278,7 +278,7 @@ html,body { margin:0; height:100%; background:var(--nacht); overflow:hidden; fon
 .malleiste { position:absolute; left:50%; bottom:3%; translate:-50% 0; display:flex; gap:.3em; padding:.25em .4em; border-radius:2em; background:#0b1430d0; }
 .malfarbe { width:calc(var(--h)*.075); height:calc(var(--h)*.075); border-radius:50%; border:.1em solid #fff6; font-size:1em; cursor:pointer; background:#0b1430; }
 .malfarbe.an { border-color:#fff; box-shadow:0 0 14px #fff; }
-.malfertig { position:absolute; right:3%; top:3%; }
+.malfertig { position:absolute; right:2.5%; bottom:15%; font-size:.85em; }
 .wunschbilder { display:flex; flex-wrap:wrap; gap:.4em; } .wunschbilder img { width:7em; border-radius:.4em; box-shadow:0 .1em .3em #0004; }
 .wolkenort { display:grid; place-items:center; font-size:1.6em; }
 #weltschicht { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
@@ -339,3 +339,8 @@ svg.bogen path:nth-child(2){animation-delay:.12s,3s} svg.bogen path:nth-child(3)
 .erinnerk.falsch { opacity:.45; }
 .eb-spaeter { position:absolute; right:.6em; top:.5em; font-size:.65em; opacity:.75; }
 .hinweis.weg { opacity:0; transition:opacity .8s; }
+
+/* Kristalle direkt im gemalten Bild: unsichtbare Fläche, die beim Klingen aufleuchtet */
+.kristall.echt { clip-path:none; background:radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--f) 70%, #fff) 0%, transparent 68%); box-shadow:none; opacity:0; mix-blend-mode:screen; border-radius:40%; animation:kristallLockt 3.2s ease-in-out infinite; transition:opacity .12s, scale .15s; }
+.kristall.echt.klingt { opacity:1; filter:brightness(1.4); scale:1.1; animation:none; }
+@keyframes kristallLockt { 0%,80%,100% { opacity:0 } 90% { opacity:.35 } }

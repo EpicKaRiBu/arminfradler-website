@@ -26,6 +26,8 @@ const ATMO = {
   wolke:   { nordlicht:true, funkeln:20, schnee:20, schnuppen:true, licht:[[59,50,6]] },
   gutenacht: { nordlicht:true, schnee:40, funkeln:70, schnuppen:true, licht:[[74,19,5]] },
   schlafen: { schnee:40, licht:[[58,58,8],[85,10,8,'#fff3c4']] },
+  grotte:  { funkeln:35, gold:10, licht:[[37,40,7,'#9fd8ff'],[46,36,8,'#c78bff'],[58,32,10,'#7dff6a'],[71,38,8,'#ffd23a'],[82,44,7,'#ff8ad8'],[10,28,5]] },
+  wunschwolke: { funkeln:45, gold:25, schnuppen:true, licht:[[18,30,4],[26,42,4],[43,48,3],[87,30,3],[68,48,4]] },
   fabrik:  { gold:30, licht:[[5,15,5],[31,12,4],[70,25,4],[96,18,5],[50,28,8]] },
 };
 
@@ -290,4 +292,7 @@ const EFFEKT_TEXTE = ['Eine Sternschnuppe! Schnell, wünsch dir was! Aber pssst,
   ['baer-wach', 27, 40, { wort: 'BRUMM|HUNGER' }],
   ['wolke', 54, 25, { wort: 'MÄH' }],
   ['fabrik', 37, 28, { wort: 'HALLO' }],
+  ['grotte', 10, 30, { r: 8, wort: 'TÜR|EIS', wfx: 'glocke' }],
+  ['wunschwolke', 18, 29, { r: 6, bew: 'leucht', wort: 'LICHT|STERN' }],
+  ['wunschwolke', 27, 42, { r: 5, bew: 'leucht', wort: 'LICHT|STERN' }],
 ]);

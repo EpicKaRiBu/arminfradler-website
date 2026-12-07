@@ -121,8 +121,11 @@ const _geheZuE = geheZu; geheZu = function (id) { lichtAus(); return _geheZuE(id
 SPIELE.kristalle = async function (sp, tok) {
   const e = $('#ebene'); const noten = [523, 587, 659, 784, 880]; // C D E G A
   const farben = ['#9fd8ff', '#b56cff', '#4cd96b', '#ffd23a', '#ff8ad8'];
-  const orte = [[18, 52], [34, 38], [50, 30], [66, 38], [82, 52]];
-  const ks = orte.map(([x, y], i) => { const k = el('button', 'kristall'); k.style.left = x + '%'; k.style.top = y + '%'; k.style.setProperty('--f', farben[i]); e.append(k); return k; });
+  const echt = $('#bild img.da')?.dataset.name === 'grotte' && POS.grotte?.kristalle;
+  const orte = echt || [[18, 52], [34, 38], [50, 30], [66, 38], [82, 52]];
+  const ks = orte.map(([x, y, w, hh], i) => { const k = el('button', echt ? 'kristall echt' : 'kristall'); k.style.left = x + '%'; k.style.top = y + '%';
+    if (echt) { k.style.width = w + '%'; k.style.height = hh + '%'; k.style.animationDelay = (i * .35) + 's'; }
+    k.setAttribute('aria-label', 'Kristall ' + (i + 1)); k.style.setProperty('--f', farben[i]); e.append(k); return k; });
   const spiele = (i, dauer = .5) => { ton(noten[i], dauer + .4, 'sine', .16); ton(noten[i] * 2, dauer, 'sine', .04); const k = ks[i]; k.classList.add('klingt'); setTimeout(() => k.classList.remove('klingt'), 380); funken(orte[i][0], orte[i][1], 14, farben[i], .8); };
   // Flöckchens Lied (Anfang von „Pfote drauf und Nase vor“): E E D C | D E E
   const lied = [2, 2, 1, 0, 1, 2, 2];
