@@ -1,5 +1,5 @@
 // Mitmach-Buch auch ohne Netz: zuerst das Netz, sonst die gespeicherte Fassung
-const C='stern-buch-v3';
+const C='stern-buch-v4';
 const DATEIEN=['buch.html','buch.webmanifest','bilder/buch-icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(DATEIEN)).catch(()=>{}));});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
