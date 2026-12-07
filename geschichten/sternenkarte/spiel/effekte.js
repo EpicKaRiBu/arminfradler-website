@@ -176,6 +176,8 @@ function wimmelTipp(x, y) {
   if (w.ton && klang[w.ton]) klang[w.ton](); else klang.tipp();
   const [bx, by] = aufBuehne(w.x, w.y);
   if (w.fx && WIRKUNG[w.fx]) WIRKUNG[w.fx](bx, by); else funken(bx, by, 14, '#fff3c4', .6);
+  if (w.wort) { w._w = (w._w || 0) + 1; const worte = w.wort.split('|'); blase(bx, by - w.r * 1.7, worte[(w._w - 1) % worte.length]);
+    if (w.wfx && window.WUNDER_FX?.[w.wfx]) WUNDER_FX[w.wfx]([bx, by, w.r * 1.2], w._w, $('#ebene')); }
   if (w.stern) { sternSpricht(); }
   else if (w.sag) { const t = Array.isArray(w.sag) ? w.sag[(w._n = ((w._n ?? -1) + 1)) % w.sag.length] : w.sag; sag(t, null, { immer: true }); }
   const id = name + ':' + i, E = entdeckte();
@@ -192,7 +194,8 @@ $('#buehne').addEventListener('click', ev => {
   if (!$('#titel').hidden || $('#buch') || !$('#menuefeld').hidden) return;
   const [x, y] = proz(ev);
   if (wunsch(x, y)) return;
-  wimmelTipp(x, y);
+  if (wimmelTipp(x, y)) return;
+  window.weltTipp?.(ev, x, y);
 });
 
 // ================= Der kleine Stern als Begleiter =================
@@ -349,8 +352,8 @@ function rauschen(dauer, freq, laut, wann = 0) { try { AC = AC || new AudioConte
   n.connect(f).connect(g).connect(AC.destination); n.start(AC.currentTime + wann); } catch (e) {} }
 
 // ================= Sternenbuch: Entdeckungen und Wünsche =================
-const _sternenbuch = sternenbuch;
-sternenbuch = function () { _sternenbuch(); const b = $('#buch'); const zu = $('#buchzu');
+const _sternenbuchE = sternenbuch;
+sternenbuch = function () { _sternenbuchE(); const b = $('#buch'); const zu = $('#buchzu');
   const t = el('div', 'buchteil'); t.innerHTML = `<h3>Entdeckungen <small>${entdeckte().length} von ${ALLE_WIMMEL()}</small></h3><div class="entdeckbalken"><i style="width:${entdeckte().length / ALLE_WIMMEL() * 100}%"></i></div>
     <p style="margin:.3em 0 0">🌠 Wünsche: ${S.wuensche || 0} ${S.schneekugel ? ' · ❄️ Schneekugel gefunden' : ''}</p>`; b.insertBefore(t, zu); };
 

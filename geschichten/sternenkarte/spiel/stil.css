@@ -19,7 +19,7 @@ html,body { margin:0; height:100%; background:var(--nacht); overflow:hidden; fon
 #sterne { z-index:5; pointer-events:none; }
 #sterne > * { pointer-events:auto; }
 .bebt { animation:beben .5s ease; }
-@keyframes beben { 0%,100%{translate:-50% -50%} 15%{translate:-51.5% -49.2%} 30%{translate:-48.7% -51%} 45%{translate:-51% -50.6%} 60%{translate:-49.2% -49%} 80%{translate:-50.4% -49.7%} }
+@keyframes beben { 0%,100%{transform:translate(0,0)} 15%{transform:translate(-1.5%,.8%)} 30%{transform:translate(1.3%,-1%)} 45%{transform:translate(-1%,-.6%)} 60%{transform:translate(.8%,1%)} 80%{transform:translate(-.4%,.3%)} }
 
 /* Text-Tafel */
 #tafel { position:absolute; z-index:10; left:3%; right:3%; bottom:3%; display:flex; gap:2%; align-items:flex-end; pointer-events:none; }
@@ -227,7 +227,78 @@ html,body { margin:0; height:100%; background:var(--nacht); overflow:hidden; fon
 .floeckchen { position:absolute; z-index:2; translate:-50% -50%; font-size:calc(var(--h)*.08); cursor:pointer; filter:drop-shadow(0 0 12px #fff); }
 .floeckchen .acc { position:absolute; font-size:.5em; }
 .floeckchen .schal { left:15%; bottom:-10%; } .floeckchen .lat { right:-30%; bottom:0; } .floeckchen .krone { left:22%; top:-38%; }
+.wunder { position:absolute; translate:-50% -50%; aspect-ratio:1; border:none; background:none; border-radius:50%; cursor:pointer; padding:0; }
+.wunder:active { background:radial-gradient(#ffffff33, transparent 70%); }
+.sprechblase { position:absolute; z-index:7; translate:-50% -100%; padding:.15em .6em .3em; border-radius:1em; background:#fff7e0; color:#2a1a00; font-weight:700; font-size:1.2em; letter-spacing:.05em;
+  box-shadow:0 .1em 0 #b9862c, 0 0 20px #ffd27a88; animation:auftauchen .3s; cursor:pointer; transition:opacity .5s; }
+.sprechblase::after { content:''; position:absolute; left:50%; bottom:-.35em; translate:-50% 0; border:.4em solid transparent; border-top-color:#fff7e0; border-bottom:none; }
+.sprechblase.weg { opacity:0; }
+#bild img { transition:opacity 1s ease, translate .6s ease-out; }
+#buehne.spielt .wunder, #buehne.spielt #sterne .such { pointer-events:none; }
+#zauber { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
+.blende { position:absolute; inset:0; z-index:9; pointer-events:none; background:radial-gradient(circle at 50% 45%, transparent 0, transparent var(--r), #0b1430 calc(var(--r) + 2%));
+  animation:blende 1.2s ease-in-out forwards; }
+@property --r { syntax:'<percentage>'; inherits:false; initial-value:100%; }
+@keyframes blende { 0%{--r:100%} 45%{--r:0%} 55%{--r:0%} 100%{--r:100%; opacity:0} }
+.blende::after { content:'★'; position:absolute; left:50%; top:45%; translate:-50% -50%; font-size:calc(var(--h)*.12); color:#ffd27a; text-shadow:0 0 30px #ffb93a; animation:blendstern 1.2s ease-in-out forwards; }
+@keyframes blendstern { 0%,30%{opacity:0; scale:.3; rotate:0deg} 50%{opacity:1; scale:1.2; rotate:180deg} 75%,100%{opacity:0; scale:.2; rotate:360deg} }
+.schild.satz { font-size:1.5em; max-width:84%; text-align:center; line-height:1.5; }
+.schild.satz .lw { margin:0 .05em; }
+.rechnen { top:34%; font-size:1.7em; gap:.4em; align-items:center; }
+.rechnen b { color:#ffd27a; font-size:1.3em; }
+.rechnen s { text-decoration:none; display:inline-block; }
+.rechenzeile { position:absolute; left:50%; top:52%; translate:-50% 0; font-size:2em; font-weight:700; color:#ffe7a8; }
+.legezeile { position:absolute; left:50%; top:46%; translate:-50% 0; display:flex; gap:.25em; }
+.legezeile .feld { width:1.6em; height:1.9em; border-radius:.3em; border:.1em dashed #ffd27a99; display:grid; place-items:center; font-size:1.6em; font-weight:700; color:#ffe7a8; }
+.legezeile .feld.voll { border-style:solid; background:#fff7e022; animation:hops .4s; }
+.legesteine { position:absolute; left:50%; top:70%; translate:-50% 0; display:flex; gap:.35em; }
+.legesteine .taste { width:calc(var(--h)*.12); height:calc(var(--h)*.12); font-size:1.5em; }
+/* Erkunden */
+.leuchtknopf { position:absolute; left:3%; top:14%; width:calc(var(--h)*.11); height:calc(var(--h)*.11); border-radius:50%; border:none; font-size:calc(var(--h)*.06); cursor:pointer;
+  background:radial-gradient(#3a2a10, #1a1206); box-shadow:0 0 0 .08em #ffd27a88, 0 0 20px #ffb93a66; }
+.leuchtknopf.lockt { animation:pochen 1.8s ease-in-out infinite; box-shadow:0 0 0 .08em #ffd27a, 0 0 40px #ffb93a; }
+.lichtschicht { position:absolute; inset:0; width:100%; height:100%; z-index:30; touch-action:none; cursor:none; }
+.fundschicht { position:absolute; inset:0; z-index:31; pointer-events:none; }
+.fund { position:absolute; translate:-50% -50%; font-size:calc(var(--h)*.08); opacity:0; transition:opacity .2s; filter:drop-shadow(0 0 10px #ffd27a); }
+.fund.neu { animation:hops .8s ease 2; }
+.lichtzu { position:absolute; z-index:32; right:3%; top:3%; font-size:1.1em; }
+.schneeball { position:absolute; z-index:8; translate:-50% -50%; width:calc(var(--h)*.28); aspect-ratio:1; border:none; padding:0; cursor:pointer; border-radius:47% 53% 44% 56%;
+  background:radial-gradient(circle at 40% 40%, #fff, #e8f1ff 55%, #cfe0f5 70%, transparent 72%); filter:drop-shadow(0 6px 10px #0006); animation:platsch .35s ease-out; transition:opacity .6s, scale .6s; }
+.schneeball::after { content:''; position:absolute; left:45%; top:70%; width:12%; height:40%; border-radius:0 0 1em 1em; background:#eef5ff; animation:tropf 4s ease-in forwards; }
+.schneeball.weg { opacity:0; scale:1.4; }
+@keyframes platsch { from { scale:.2; } 70% { scale:1.15; } }
+@keyframes tropf { from { height:0; } to { height:60%; } }
+.schnuppe, .laeufer, .wichtel, .geschenkfall { position:absolute; z-index:8; border:none; background:none; padding:0; cursor:pointer; translate:-50% -50%; font-size:calc(var(--h)*.09); filter:drop-shadow(0 0 12px #fff8); }
+.schnuppe { font-size:calc(var(--h)*.07); filter:drop-shadow(0 0 16px #fff) drop-shadow(-30px 0 10px #ffd27a88); }
+.wichtel { translate:0 -50%; font-size:calc(var(--h)*.13); }
+.laeufer.hops { animation:none; }
+.kristall { position:absolute; translate:-50% -50%; width:calc(var(--h)*.12); height:calc(var(--h)*.22); border:none; cursor:pointer; clip-path:polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%);
+  background:linear-gradient(160deg, #fff, var(--f) 45%, #0b1430 120%); opacity:.85; box-shadow:0 0 30px var(--f); transition:filter .15s, scale .15s; }
+.kristall.klingt { filter:brightness(1.8) drop-shadow(0 0 30px var(--f)); scale:1.15; }
+.malleiste { position:absolute; left:50%; bottom:3%; translate:-50% 0; display:flex; gap:.3em; padding:.25em .4em; border-radius:2em; background:#0b1430d0; }
+.malfarbe { width:calc(var(--h)*.075); height:calc(var(--h)*.075); border-radius:50%; border:.1em solid #fff6; font-size:1em; cursor:pointer; background:#0b1430; }
+.malfarbe.an { border-color:#fff; box-shadow:0 0 14px #fff; }
+.malfertig { position:absolute; right:3%; top:3%; }
+.wunschbilder { display:flex; flex-wrap:wrap; gap:.4em; } .wunschbilder img { width:7em; border-radius:.4em; box-shadow:0 .1em .3em #0004; }
+.wolkenort { display:grid; place-items:center; font-size:1.6em; }
+#weltschicht { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+.astschild { position:absolute; translate:-50% -50%; width:calc(var(--h)*.095); height:calc(var(--h)*.095); border-radius:50%; border:3px solid #8a5a2b; background:radial-gradient(circle at 35% 30%, #fff3d6, #f0c98a); color:#4a2a08; font-size:calc(var(--h)*.05); font-family:inherit; display:grid; place-items:center; box-shadow:0 4px 0 #6b4219, 0 0 18px #ffd27a88; animation:auftauchen .5s backwards; cursor:pointer; z-index:3; }
+.astschild b { font-weight:700; line-height:1; }
+.astschild.erreicht { background:radial-gradient(circle at 35% 30%, #fffbe8, #ffd27a); box-shadow:0 0 0 4px #ffd27a, 0 0 30px #ffd27a; }
+.astschild.hilfe { animation:pulsHilfe 1s infinite; }
+@keyframes pulsHilfe { 50% { scale:1.18; box-shadow:0 0 0 6px #fff6, 0 0 40px #fff; } }
+.wuerfel { position:relative; width:62%; height:62%; display:block; }
+.wuerfel i { position:absolute; width:22%; height:22%; translate:-50% -50%; border-radius:50%; background:#4a2a08; }
+.kletterer { z-index:4; font-size:calc(var(--h)*.075); pointer-events:none; }
+.flieger { position:absolute; z-index:8; translate:-50% -50%; font-size:calc(var(--h)*.06); pointer-events:none; }
+.luftblase { position:absolute; z-index:8; width:calc(var(--h)*.03); height:calc(var(--h)*.03); translate:-50% -50%; border-radius:50%; border:2px solid #e8f6ffcc; background:radial-gradient(circle at 30% 30%, #fff9, #9fd8ff22); pointer-events:none; }
+.dampfwolke { position:absolute; z-index:8; width:calc(var(--h)*.06); height:calc(var(--h)*.04); translate:-50% -50%; border-radius:50%; background:radial-gradient(#fffd, #fff0 70%); pointer-events:none; }
+.zuschauer { position:absolute; z-index:6; translate:-50% -50%; width:calc(var(--h)*.06); height:calc(var(--h)*.06); border:0; border-radius:50%; background:radial-gradient(circle, #fffbe8 0 12%, #ffe9a888 25%, #ffe9a800 65%); pointer-events:auto; cursor:pointer; animation:zublinzeln 2.4s ease-in-out infinite; }
+.zuschauer.gefunden { animation:none; scale:2.2; opacity:0; transition:all .8s; }
+@keyframes zublinzeln { 0%,100% { scale:.7; opacity:.55; } 45% { scale:1.25; opacity:1; } 55% { scale:1.05; opacity:.9; } }
+.festband { position:absolute; z-index:44; left:50%; top:45%; width:calc(var(--h)*.42); height:calc(var(--h)*.07); border-radius:999px; pointer-events:none; box-shadow:0 0 30px currentColor, 0 0 0 3px #fff8; }
 
+/* ===== aus der Laptop-Fassung (effekte.js, wimmel.js) ===== */
 /* ===== effekte.js: lebendige Bühne ===== */
 #bild { will-change:transform; }
 .herzchen { position:absolute; translate:-50% -50%; font-size:calc(var(--h)*.05); color:#ff7a9a; text-shadow:0 0 12px currentColor; pointer-events:none; animation:herzflug 2.4s ease-out forwards; opacity:0; }
@@ -255,5 +326,16 @@ svg.bogen path:nth-child(2){animation-delay:.12s,3s} svg.bogen path:nth-child(3)
 .entdeckbalken { height:.7em; border-radius:1em; background:#7a4a0022; overflow:hidden; } .entdeckbalken i { display:block; height:100%; background:linear-gradient(90deg,#ffd27a,#ff9d00); border-radius:1em; }
 @media (prefers-reduced-motion: reduce) { .farbwelle, svg.bogen path, .herzchen { animation-duration:.01s !important; } }
 .floeckchen img.kopf { display:block; width:calc(var(--h)*.12); height:calc(var(--h)*.12); border-radius:50%; box-shadow:0 0 0 .12em #fff6e2, 0 0 20px #ffd27a; animation:schweben 3s ease-in-out infinite; }
-
 #heim { display:grid; place-items:center; text-decoration:none; color:inherit; font-size:1.05em; }
+/* ===== Weißt du noch? ===== */
+.erinnerbox { position:absolute; z-index:40; left:50%; top:50%; translate:-50% -50%; width:min(78%, calc(var(--h)*1.25)); padding:.8em 1.1em 1em; border-radius:1.1em; background:#0b1430ee; box-shadow:0 0 0 2px #ffd27a88, 0 0 60px #ffd27a44; text-align:center; animation:auftauchen .5s; }
+.eb-kopf { color:#ffd27a; font-weight:700; font-size:.9em; letter-spacing:.04em; }
+.eb-frage { font-size:1.15em; margin:.35em 0 .6em; color:#fff6e2; }
+.eb-wahl { display:flex; gap:.6em; justify-content:center; flex-wrap:wrap; }
+.erinnerk { display:flex; flex-direction:column; align-items:center; gap:.15em; min-width:calc(var(--h)*.2); padding:.4em .7em .5em; border:0; border-radius:.9em; background:#fff7e0; color:#2a1a00; font:inherit; cursor:pointer; box-shadow:0 .25em 0 #c9a25e; }
+.erinnerk .ek-ic { font-size:1.9em; line-height:1.1; }
+.erinnerk .ek-zahl { font-size:2em; line-height:1.1; }
+.erinnerk > i { width:2em; height:2em; border-radius:50%; box-shadow:0 0 0 3px #fff; }
+.erinnerk.falsch { opacity:.45; }
+.eb-spaeter { position:absolute; right:.6em; top:.5em; font-size:.65em; opacity:.75; }
+.hinweis.weg { opacity:0; transition:opacity .8s; }

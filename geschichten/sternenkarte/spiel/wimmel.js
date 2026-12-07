@@ -240,7 +240,11 @@ const TIPPS = {
   witz:'Noch ein Witz? Oder hast du Honig dabei?',
   honigtee:'Puste ganz fest! Oder tipp auf den Knopf.',
   eis:S=> S.dinge.has('laterne') ? 'Mit der Laterne sehen wir die Risse im Eis!' : 'Es ist so dunkel hier. Die Eule im Wald hat eine Laterne!',
-  eisweg:'Bleib auf dem sicheren Weg, da ist das Eis dick.',
+  eisweg:'Manche Risse hören einfach auf. Dann gehen wir zurück und nehmen den anderen Weg.',
+  klettern:'Fang bei der Eins an. Dann immer eins weiter!',
+  grotte:'Hör genau zu und spiel es nach. Das ist unser Lied!',
+  wunschwolke:'Mal, was du dir wünschst! Hier wohnen alle Wünsche.',
+  socken:'Der Nikolaus freut sich so!',
   fisch:'Schau genau, wie viele Blasen aufsteigen.',
   rutschen:'Wisch schnell über das Eis! Wiiieee!',
   baer:'Ich bin leise vorgeflogen. Er schläft ganz fest. Wir atmen zusammen, ja?',
@@ -259,3 +263,31 @@ const TIPPS = {
 const STERN_SAGT = ['Hihi, das kitzelt!', 'Ich bin so froh, dass du da bist!', 'Du bist mutig, Flöckchen!', 'Juhu, ein Abenteuer!', 'Ich leuchte extra hell für dich.'];
 // weitere Sprechtexte aus effekte.js (für die Vorlesestimme)
 const EFFEKT_TEXTE = ['Eine Sternschnuppe! Schnell, wünsch dir was! Aber pssst, nicht verraten.', 'Wünsch dir was!', 'Pssst, nicht verraten!', 'Noch ein Wunsch!', 'Huiii! Lauter Schnee!'];
+
+// ---------- Lesewörter und besondere Wunder an den Wimmel-Dingen ----------
+// wort: Sprechblase mit lesbarem Wort (reihum), wfx: Wunder aus welt.js (WUNDER_FX)
+(function zusatz(liste) {
+  for (const [bild, x, y, props] of liste) {
+    const l = WIMMEL[bild] = WIMMEL[bild] || [];
+    const w = l.find(w => w.x === x && w.y === y);
+    if (w) Object.assign(w, props); else l.push(Object.assign({ x, y }, props));
+  }
+})([
+  ['hatschi', 80, 13, { r: 9, bew: 'gross', wort: 'HA|HA|HATSCHI', wfx: 'nieser' }],
+  ['mondberg', 79, 18, { r: 11, bew: 'wackel', wort: 'HA|HA|HATSCHI', wfx: 'nieser' }],
+  ['honigtee', 75, 13, { r: 10, bew: 'gross', wort: 'SCHAL|WARM|DANKE' }],
+  ['werkstatt-grau', 22, 64, { wort: 'HO|BART|MITRA', ton: 'glocken' }],
+  ['wald', 46, 36, { wort: 'TANNE|SCHNEE|PLUMPS', wfx: 'schneeschwall' }],
+  ['eule', 75, 27, { wort: 'UHU|SCHUHU', wfx: 'zwinkern' }],
+  ['eichhoernchen', 69, 22, { wort: 'NUSS|KNACK|MEINS', wfx: 'nuss' }],
+  ['bienenhaus', 60, 38, { wort: 'SUMM|SSSS|PSST', wfx: 'biene' }],
+  ['koenigin', 70, 40, { wort: 'GÄHN|SUMM' }],
+  ['honigtee', 41, 36, { wort: 'HEISS|PUSTE' }],
+  ['eissee', 58, 58, { wort: 'BLUBB' }],
+  ['eissee', 80, 42, { r: 10, bew: 'leucht', wort: 'KNACK|EIS', wfx: 'riss' }],
+  ['fisch', 60, 68, { wort: 'BLUBB' }],
+  ['hoehle', 58, 46, { wort: 'CHRR|PFÜÜ|MMM', wfx: 'zzz' }],
+  ['baer-wach', 27, 40, { wort: 'BRUMM|HUNGER' }],
+  ['wolke', 54, 25, { wort: 'MÄH' }],
+  ['fabrik', 37, 28, { wort: 'HALLO' }],
+]);

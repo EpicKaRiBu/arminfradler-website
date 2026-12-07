@@ -43,9 +43,10 @@ function bildZeigen(name, sofort) {
   const src = `bilder/${name}.webp`;
   if (alt.dataset.name === name) return;
   neu.onload = () => { neu.classList.add('da'); alt.classList.remove('da'); $('#bild').classList.remove('leer'); $('#bild .platzhalter')?.remove(); };
-  neu.onerror = () => { $('#bild').classList.add('leer'); alt.classList.remove('da');
+  neu.onerror = () => { const ers = Object.values(SZENEN).find(z => z.bild === name && z.ersatz)?.ersatz; if (ers && !neu.dataset.ersatz) { neu.dataset.ersatz = 1; neu.src = `bilder/${ers}.webp`; return; }
+    $('#bild').classList.add('leer'); alt.classList.remove('da');
     $('#bild .platzhalter')?.remove(); $('#bild').append(el('div', 'platzhalter', `(Bild: ${name})`)); };
-  neu.dataset.name = name; neu.src = src; aktBild = aktBild === 'A' ? 'B' : 'A';
+  neu.dataset.name = name; delete neu.dataset.ersatz; neu.src = src; aktBild = aktBild === 'A' ? 'B' : 'A';
   $('#hinten').style.backgroundImage = `url(${src})`;
 }
 
@@ -110,7 +111,8 @@ function stimmeWaehlen() {
 }
 if (window.speechSynthesis) { stimmeWaehlen(); speechSynthesis.onvoiceschanged = stimmeWaehlen; }
 let sprechNr = 0, audioJetzt = null;
-function verstummen() { sprechNr++; try { speechSynthesis.cancel(); } catch (e) {} if (audioJetzt) { audioJetzt.pause(); audioJetzt = null; } }
+let sagAbbruch = null; // offenes Versprechen der laufenden Aufnahme: beim Unterbrechen auflösen, sonst hängt das Spiel
+function verstummen() { sprechNr++; try { speechSynthesis.cancel(); } catch (e) {} if (audioJetzt) { audioJetzt.pause(); audioJetzt = null; } const ab = sagAbbruch; sagAbbruch = null; ab?.(); }
 // sagt Text; woerter: Liste von Spans zum Mitleuchten
 function sag(text, woerter, opt = {}) {
   verstummen(); const nr = sprechNr;
@@ -125,9 +127,11 @@ function sag(text, woerter, opt = {}) {
     const gew = woerter ? woerter.map(w => w.textContent.length + 2) : []; const sum = gew.reduce((x, y) => x + y, 0);
     a.ontimeupdate = () => { if (nr !== sprechNr || !woerter || !a.duration) return; const t = a.currentTime / a.duration * sum; let acc = 0, k = 0;
       for (; k < gew.length; k++) { acc += gew[k]; if (acc > t) break; } woerter.forEach((w, i) => { w.classList.toggle('jetzt', i === k); w.classList.toggle('war', i < k); }); };
-    a.onended = () => { if (nr === sprechNr) { fertig(); res(); } };
-    a.onerror = () => res();
-    a.play().catch(() => res());
+    let fertigT; const ende = () => { clearTimeout(fertigT); if (sagAbbruch === ende) sagAbbruch = null; res(); }; sagAbbruch = ende;
+    a.onloadedmetadata = () => { fertigT = setTimeout(ende, (a.duration + 3) * 1000); };
+    a.onended = () => { if (nr === sprechNr) fertig(); ende(); };
+    a.onerror = () => ende();
+    a.play().catch(() => ende());
   });
   if (!window.speechSynthesis) return warte(text.length * 60);
   return new Promise(res => {
@@ -164,18 +168,20 @@ function lesewort(w, opt = {}) {
 
 // ================= Ablauf =================
 let laeuft = 0; // Szenen-Token, damit alte Abläufe abbrechen
-const aufraeumen = () => { $('#tafel').style.visibility = ''; $('#ebene').innerHTML = ''; $('#wahl').innerHTML = ''; $('#sterne').innerHTML = ''; };
+const aufraeumen = () => { $('#buehne').classList.remove('spielt'); $('#tafel').style.visibility = ''; $('#ebene').innerHTML = ''; $('#wahl').innerHTML = ''; $('#sterne').innerHTML = ''; };
 
 async function geheZu(id) {
-  if (id === '#neu') { const st = S.stufe, sti = S.stimme, en = S.enden; S = frisch(); S.stufe = st; S.stimme = sti; S.enden = en; sichern(); return geheZu('brief'); }
+  if (id === '#neu') { const st = S.stufe, sti = S.stimme, en = S.enden, pr = S.profi; S = frisch(); S.stufe = st; S.stimme = sti; S.enden = en; S.profi = pr; sichern(); return geheZu('brief'); }
   const sz = SZENEN[id]; if (!sz) return;
   const tok = ++laeuft; verstummen(); aufraeumen();
+  if (sz.geheim) { S.geheim = S.geheim || []; if (!S.geheim.includes(sz.geheim)) { S.geheim.push(sz.geheim); setTimeout(() => meldung('🔐 Ein Geheimort! ' + (S.geheim.length) + ' von 3', 3500), 800); } }
   S.szene = id; if (ORTE.some(o => o.id === id)) S.letzterOrt = id; const ersterBesuch = !S.gesehen.has(id);
   // Bild
   if (sz.bunt) werkstattBild(); else bildZeigen(sz.bild);
   if (sz.beim) sz.beim(S);
   rucksackZeigen();
   versteckterStern(id, sz);
+  tippWunder(sz.bild);
   if (sz.karte) { await karte(tok, sz); S.gesehen.add(id); sichern(); return; }
   const txt = typeof sz.text === 'function' ? sz.text(S) : sz.text;
   S.gesehen.add(id); sichern();
@@ -187,8 +193,9 @@ async function geheZu(id) {
   if (spiel) {
     const mitTafel = ['brief', 'tippen', 'wischen'].includes(spiel.typ);
     if (!mitTafel) $('#tafel').style.visibility = 'hidden';
+    $('#buehne').classList.add('spielt');
     const ok = await SPIELE[spiel.typ](spiel, tok, sz);
-    $('#tafel').style.visibility = '';
+    $('#tafel').style.visibility = ''; $('#buehne').classList.remove('spielt');
     if (tok !== laeuft || ok === false) return;
     if (spiel.typ !== 'schreiben') $('#ebene').innerHTML = '';
     stickerGeben(id);
@@ -209,11 +216,17 @@ async function geheZu(id) {
 }
 
 function bekommen(g) {
-  if (FARBEN[g]) { if (!S.farben.has(g)) { S.farben.add(g); klang.ja(); funken(50, 45, 50, FARBEN[g].hex, 1.4); meldung(`${FARBEN[g].wort} gefunden!`); } }
+  if (FARBEN[g]) { if (!S.farben.has(g)) { S.farben.add(g); klang.ja(); funken(50, 45, 50, FARBEN[g].hex, 1.4); farbFest(g); } }
   else if (DINGE[g]) { if (!S.dinge.has(g)) { S.dinge.add(g); klang.stern(); meldung(`${DINGE[g].icon} ${DINGE[g].name} im Rucksack`); } }
+}
+// Farbe gefunden: Band fliegt in den Rucksack, Flöckchens Melodie, Zähler
+function farbFest(g) { // Kugel und Welle: effekte.js. Hier: Zähler und Flöckchens Melodie, mit jeder Farbe einen Halbton höher
+  const n = S.farben.size; meldung(`${FARBEN[g].wort} gefunden! ${n} von 5`, 3200);
+  const st = Math.pow(2, (n - 1) / 12); [659, 659, 587, 523, 587, 659, 659].forEach((f, i) => ton(f * st, i === 6 ? .5 : .22, 'triangle', .09, 1.9 + i * .18));
 }
 function rucksackZeigen() {
   const r = $('#rucksack'); r.innerHTML = '';
+  $('#zaehler span').textContent = `${S.sterne.size}/${GESAMT_STERNE}`;
   if (!S.dinge.has('karte') && !S.farben.size) return;
   for (const f of FARB_REIHE) { const d = el('span', 'farbe' + (S.farben.has(f) ? '' : ' fehlt')); d.style.color = FARBEN[f].hex; d.title = FARBEN[f].wort; r.append(d); }
   for (const d of S.dinge) if (DINGE[d] && d !== 'karte') r.append(el('span', 'ding', DINGE[d].icon));
@@ -274,7 +287,7 @@ const SPIELE = {
     await new Promise(r => b.onclick = r); if (tok !== laeuft) return false;
     klang.ja(); funken(50, 62, 40); e.innerHTML = '';
     const blatt = el('div', 'briefblatt'); const gross = el('div', 'gross'); gross.append(lesewort('KOMM')); gross.append('!');
-    blatt.append(gross, el('div', 'klein', 'mit mir in den Himmel! Ich zeig dir mein Zuhause.'),
+    blatt.append(gross, el('div', 'klein', 'mich besuchen! Fahr mit der Regenbogenrutschbahn zu mir in den Himmel.'),
       el('div', 'unterschrift', 'Dein ' + (NAME || 'kleiner Stern') + ' ★'));
     e.append(blatt);
     await erzaehle('Ein Brief vom kleinen Stern! Ganz oben steht ein Wort in großen Buchstaben. Kannst du es lesen? Dann tipp drauf!');
@@ -315,7 +328,7 @@ const SPIELE = {
   // Dinge finden und zählen
   async zaehlen(sp, tok, sz) {
     const e = $('#ebene'); const plaetze = pos(sz.bild, 'verstecke', [[14, 30], [30, 52], [66, 26], [82, 50], [48, 70], [22, 72], [74, 70]]);
-    const leiste = el('div', 'leiste'); e.append(leiste); hinweis('Finde alle Nüsse!');
+    const leiste = el('div', 'leiste'); e.append(leiste); hinweis('Finde alle Nüsse!'); sag('Finde alle Nüsse!', null, { immer: true });
     const wahl = [...plaetze].sort(() => Math.random() - .5).slice(0, sp.n);
     let gef = 0;
     await new Promise(res => wahl.forEach(([x, y]) => { const d = el('button', 'ding-ziel', sp.ding); d.style.left = x + '%'; d.style.top = y + '%';
@@ -339,8 +352,9 @@ const SPIELE = {
   // Treppe hinaufzählen
   async treppe(sp, tok) {
     const e = $('#ebene'); const pfote = el('div', 'pfote', '🐾'); e.append(pfote);
-    const punkte = Array.from({ length: sp.n }, (_, i) => [14 + i * (60 / (sp.n - 1)), 68 - i * (44 / (sp.n - 1))]);
-    pfote.style.left = '6%'; pfote.style.top = '76%';
+    const bildName = document.querySelector('#bild img.da')?.dataset.name; const echt = POS[bildName]?.stufen;
+    const punkte = echt && echt.length >= sp.n ? echt.slice(0, sp.n) : Array.from({ length: sp.n }, (_, i) => [14 + i * (60 / (sp.n - 1)), 68 - i * (44 / (sp.n - 1))]);
+    const st0 = POS[bildName]?.stufenStart || [6, 76]; pfote.style.left = st0[0] + '%'; pfote.style.top = st0[1] + '%';
     let nr = 0; const steine = [];
     await new Promise(res => punkte.forEach(([x, y], i) => { const s = el('button', 'stufe' + (i === 0 ? ' naechste' : ''), ''); s.style.left = x + '%'; s.style.top = y + '%'; steine.push(s);
       s.onclick = () => { if (i !== nr) { steine[nr].animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], 400); return; }
@@ -357,6 +371,7 @@ const SPIELE = {
     const e = $('#ebene'); const schild = el('div', 'schild'); schild.append(lesewort(sp.wort)); e.append(schild);
     const reihe = el('div', 'bildwahl'); e.append(reihe);
     e.append(el('div', 'frage', 'Was steht da? Tipp auf das richtige Bild!'));
+    await sag('Was steht da? Tipp auf das richtige Bild!', null, { immer: true });
     if (S.stufe === 1) sag(`Das Wort fängt mit ${sp.wort[0]} an.`, null, { immer: true });
     schild.onclick = () => sag(sprechbar(sp.wort), [...schild.querySelectorAll('.bu > *')], { immer: true });
     let fehler = 0;
@@ -437,7 +452,7 @@ const SPIELE = {
 
   // Rutschbahn hinaufschieben
   async schieben(sp, tok) {
-    const e = $("#ebene"); const pfad = [[12, 57], [27, 50], [45, 44], [64, 40], [78, 30], [74, 18], [60, 12], [78, 4]];
+    const e = $('#ebene'); const pfad = [[12, 57], [27, 50], [45, 44], [64, 40], [78, 30], [74, 18], [60, 12], [78, 4]];
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.classList.add('weg');
     const d = 'M' + pfad.map(p => p.join(',')).join(' L');
     svg.innerHTML = `<path d="${d}" fill="none" stroke="#fff6d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10" opacity=".75" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 4px #ffd27a)"/>`;
@@ -483,6 +498,11 @@ const SPIELE = {
     const W = wort.toUpperCase();
     if (W === 'MOND') { await sag('„He, das bin ja ich!“, ruft der Mond. Hatschi!', null, { immer: true }); klang.nieser(); beben(); }
     else if (W === 'HATSCHI') { klang.nieser(); beben(); funken(50, 30, 120, '#fff', 2.5); await sag('Gesundheit!', null, { immer: true }); }
+    else if (W === 'STERN') { for (let i = 0; i < 8; i++) setTimeout(() => { klang.stern(); funken(10 + Math.random() * 80, 10 + Math.random() * 40, 20); }, i * 220); await sag('Stern', null, { immer: true }); }
+    else if (W === 'BÄR' || W === 'BAER') { TOENE.brumm(); await sag('Bär', null, { immer: true }); }
+    else if (W === 'HONIG') { for (let i = 0; i < 10; i++) setTimeout(() => funken(Math.random() * 100, 5, 25, '#ffd23a', 1.2), i * 120); await sag('Honig', null, { immer: true }); }
+    else if (W === 'EULE') { TOENE.uhu(); await sag('Eule', null, { immer: true }); }
+    else if (W === 'NIKOLAUS') { TOENE.klingel(); funken(50, 30, 80, '#fff'); await sag('Nikolaus', null, { immer: true }); }
     else if (W.startsWith('FL')) { await sag('Auuuuuuu! Flöckchen heult vor Freude.', null, { immer: true }); }
     else await sag(sprechbar(wort), null, { immer: true });
   },
@@ -627,10 +647,12 @@ const _bz = bildZeigen; bildZeigen = function (n) { const b = $('#bunt'); if (b 
 async function karte(tok, sz) {
   const e = $('#ebene'); const txt = sz.text(S);
   ORTE.forEach(o => {
+    if (o.wolke && (S.wuensche || 0) < 3) return;
     const p = pos('karte', o.id, [o.x, o.y]);
     const b = el('button', 'karte-ort'); b.style.left = p[0] + '%'; b.style.top = p[1] + '%';
     const kr = el('div', 'kreis'); if (o.farbe && S.farben.has(o.farbe)) { kr.classList.add('fertig'); kr.style.color = FARBEN[o.farbe].hex; }
     b.append(kr);
+    if (o.wolke) { kr.textContent = '☁️'; kr.classList.add('wolkenort'); }
     if (o.wort) { const s = el('div', 'schildchen'); s.append(lesewort(o.wort)); b.append(s); }
     if (o.werkstatt) { const rp = el('div', 'regenpunkte'); FARB_REIHE.forEach(f => { const i = el('i'); i.style.background = S.gemalt.has(f) ? FARBEN[f].hex : S.farben.has(f) ? FARBEN[f].hex + '66' : 'transparent'; rp.append(i); }); b.append(rp);
       if (S.farben.size === 5) kr.style.boxShadow = '0 0 0 .14em #fff, 0 0 50px #fff'; }
@@ -673,14 +695,7 @@ $('#buehne').addEventListener('touchstart', ev => {
   meldung('✨ ' + saetze[Math.min(S.besuche - 1, saetze.length - 1)], 3500);
   sag(saetze[Math.min(S.besuche - 1, saetze.length - 1)], null, { immer: true });
 }, { passive: true });
-// Mond zu oft antippen
-let mondTipps = 0, mondT = 0;
-$('#buehne').addEventListener('click', ev => {
-  const bild = document.querySelector('#bild img.da')?.dataset.name; const m = POS[bild]?.mond; if (!m || $('#ebene .ziel')) return;
-  const [x, y] = proz(ev); if (Math.hypot(x - m[0], (y - m[1]) * 2 / 3) > m[2]) return;
-  if (performance.now() - mondT > 3000) mondTipps = 0; mondT = performance.now(); mondTipps++; klang.tipp(); funken(m[0], m[1], 6, '#fff');
-  if (mondTipps === 5) { mondTipps = 0; klang.nieser(); beben(); funken(m[0], m[1], 100, '#fff', 2.4); meldung('HATSCHI! – Gesundheit!'); }
-});
+// Mond antippen: wimmel.js (HA, HA, HATSCHI)
 // Nikolaus-Mitra dreimal: geheime Tür
 $('#buehne').addEventListener('click', ev => {
   if (S.szene !== 'werkstatt') return; const m = POS['werkstatt-grau']?.mitra; if (!m) return;
@@ -698,9 +713,10 @@ function titel() {
 }
 function start(neu) {
   NAME = $('#name').value.trim(); if (NAME) localStorage.setItem('stern-name', NAME);
+  if (matchMedia('(pointer:coarse)').matches && !document.fullscreenElement) { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d)?.catch?.(() => {}); }
   $('#titel').hidden = true; AC = AC || new (window.AudioContext || window.webkitAudioContext)();
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
-  if (neu) { const st = S.stufe, sti = S.stimme, en = S.enden; S = frisch(); S.stufe = st; S.stimme = sti; S.enden = en; sichern(); geheZu('brief'); }
+  if (neu) { const st = S.stufe, sti = S.stimme, en = S.enden, pr = S.profi; S = frisch(); S.stufe = st; S.stimme = sti; S.enden = en; S.profi = pr; sichern(); geheZu('brief'); }
   else geheZu(S.szene && SZENEN[S.szene] && !['schreiber'].includes(S.szene) ? (SZENEN[S.szene].ende ? 'karte' : S.szene) : 'brief');
 }
 $('#post').onclick = () => { NAME = $('#name').value.trim() || NAME; AC = AC || new (window.AudioContext || window.webkitAudioContext)(); sternenpost(); };

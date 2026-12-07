@@ -9,7 +9,7 @@ const nochmalSag = () => sag(zufall(NOCHMAL), null, { immer: true });
 function niveau(f) { S.niveau = S.niveau || {}; return S.niveau[f] || 1; }
 function anpassen(f, fehler) {
   S.niveau = S.niveau || {}; const n = niveau(f);
-  S.niveau[f] = fehler === 0 ? Math.min(3, n + (S.serie?.[f] >= 1 ? 1 : 0)) : fehler >= 2 ? Math.max(1, n - 1) : n;
+  S.niveau[f] = fehler === 0 ? Math.min(4, n + (S.serie?.[f] >= 1 ? 1 : 0)) : fehler >= 2 ? Math.max(1, n - 1) : n;
   S.serie = S.serie || {}; S.serie[f] = fehler === 0 ? (S.serie[f] || 0) + 1 : 0; if (S.niveau[f] !== n) S.serie[f] = 0;
   sichern();
 }
@@ -21,7 +21,11 @@ function bildKarte(wort, groesse = 1) {
 }
 // wählt aus Karten; gibt Fehlerzahl zurück. Antippen liest das Wort vor.
 function waehle(reihe, richtigFn, tok, { vorlesen = true } = {}) {
-  return new Promise(res => { let fehler = 0;
+  // Hilfe-Stern: nach 10 s ohne Tipp leuchtet die Lösung sanft
+  let hilfeT; const hilfe = () => { clearTimeout(hilfeT); hilfeT = setTimeout(() => { if (tok !== laeuft || !reihe.isConnected) return;
+    const k = [...reihe.children].find(richtigFn); k?.animate([{ boxShadow: '0 0 0 0 #fff0' }, { boxShadow: '0 0 0 .2em #fff, 0 0 40px #fff' }, { boxShadow: '0 0 0 0 #fff0' }], { duration: 1400, iterations: 2 }); hilfe(); }, 10000); };
+  hilfe();
+  return new Promise(res => { let fehler = 0; reihe.addEventListener('click', hilfe);
     [...reihe.children].forEach(k => k.onclick = async () => {
       if (tok !== laeuft) return;
       if (vorlesen && k.dataset.wort) sag(sprechW(k.dataset.wort), null, { immer: true });
@@ -62,7 +66,7 @@ Object.assign(SPIELE, {
   async silben(sp, tok) {
     const r = await runden('silben', sp.n || 3, async (nv, i) => {
       fortschritt(i, sp.n || 3);
-      const pool = nv === 1 ? [...SILBENW[1], ...SILBENW[2]] : nv === 2 ? [...SILBENW[2], ...SILBENW[3]] : [...SILBENW[3], ...SILBENW[4], ...SILBENW[2]];
+      const pool = nv === 1 ? [...SILBENW[1], ...SILBENW[2]] : nv === 2 ? [...SILBENW[2], ...SILBENW[3]] : nv === 3 ? [...SILBENW[3], ...SILBENW[4], ...SILBENW[2]] : [...SILBENW[3], ...SILBENW[4], ...SILBENW[1]];
       const w = zufall(pool); const soll = (SILBENT[w] || w).split('-').length;
       const bild = el('div', 'schild'); bild.innerHTML = `<span style="font-size:1.3em">${BW[w]}</span>`; bild.style.top = '28%';
       const bogen = el('div', 'klatschbogen'); const trommel = el('button', 'trommel', '🥁');
@@ -89,9 +93,9 @@ Object.assign(SPIELE, {
   async anlaut(sp, tok) {
     return runden('anlaut', sp.n || 3, async (nv, i) => {
       fortschritt(i, sp.n || 3);
-      const woerter = Object.keys(BW).filter(w => /^[ABDEFGHIKLMNOPRSTUWZ]/.test(w));
+      const woerter = Object.keys(BW).filter(w => /^[ABDEFGHIKLMNOPRSTUWZ]/.test(w) && !ANLAUT_NICHT.test(w));
       const w = zufall(woerter); const z = w[0];
-      const andere = mischen(woerter.filter(x => x[0] !== z && (nv < 3 || x.length === w.length || true))).filter((x, k, a) => a.findIndex(y => y[0] === x[0]) === k).slice(0, nv + 1);
+      const andere = mischen(woerter.filter(x => x[0] !== z && !ANLAUT_NICHT.test(x) && (nv < 3 || x.length === w.length || true))).filter((x, k, a) => a.findIndex(y => y[0] === x[0]) === k).slice(0, nv + 1);
       const b = el('div', 'schild', z); b.style.fontSize = '3.4em'; b.style.top = '27%';
       const reihe = el('div', 'bildwahl'); reihe.style.top = '66%'; mischen([w, ...andere]).forEach(x => reihe.append(bildKarte(x)));
       $('#ebene').append(b, reihe); frageZeigen(`Welches Bild fängt mit ${z} an?`);
@@ -104,6 +108,7 @@ Object.assign(SPIELE, {
   async wortlesen(sp, tok) {
     return runden('wort', sp.n || 3, async (nv, i) => {
       fortschritt(i, sp.n || 3);
+      if (nv >= 4) return satzRunde(tok);
       const lang = nv === 1 ? 4 : nv === 2 ? 5 : 8;
       const pool = Object.keys(BW).filter(w => w.length <= lang && (nv === 1 ? w.length <= 4 : true));
       const w = zufall(pool);
@@ -122,6 +127,7 @@ Object.assign(SPIELE, {
   async zahlen(sp, tok) {
     return runden('zahl', sp.n || 3, async (nv, i) => {
       fortschritt(i, sp.n || 3);
+      if (nv >= 4 && i % 2 === 1) return rechenRunde(tok);
       const max = nv === 1 ? 5 : nv === 2 ? 10 : 20;
       if (i % 2 === 0) { // Zahl antippen
         const z = 1 + Math.floor(Math.random() * max); const opts = mischen([z, ...mischen([...Array(max).keys()].map(k => k + 1).filter(k => k !== z)).slice(0, nv === 1 ? 2 : 3)]);
@@ -156,38 +162,76 @@ Object.assign(SPIELE, {
     if (r === false) return false;
   },
 
-  // Labyrinth mit dem Stift über das Eis
+  // Labyrinth mit dem Stift über das Eis: echte Risse im Bild (GEO), mit Sackgassen
   async labyrinth(sp, tok) {
     const e = $('#ebene'); const c = el('canvas'); c.id = 'spur'; e.append(c); hinweis('Bleib auf dem hellen Eis!');
-    await sag('Fahr mit dem Finger den sicheren Weg zum Fisch! Bleib auf dem hellen Eis.', null, { immer: true });
+    await sag('Fahr mit dem Stift den sicheren Weg zum blauen Schimmer! Bleib auf dem hellen Eis.', null, { immer: true });
     const nv = niveau('labyrinth'); const b = B(); c.width = b.width * devicePixelRatio; c.height = b.height * devicePixelRatio; const ctx = c.getContext('2d');
-    // Weg: Zickzack über die Bühne
-    const zacken = 3 + nv; const roh = [[8, 70]]; for (let k = 1; k <= zacken; k++) roh.push([8 + k * (80 / zacken), k % 2 ? 30 + Math.random() * 10 : 62 + Math.random() * 10]); roh.push([92, 46]);
-    const weg = glaetten(roh, 1.5).map(([x, y]) => [x / 100 * c.width, y / 100 * c.height]);
-    window._weg = weg.map(([x, y]) => [x / c.width, y / c.height]);
-    const breite = c.height * (nv === 1 ? .14 : nv === 2 ? .11 : .085);
-    let bis = 0, fehler = 0, zieh = false, knacks = [];
+    const W = c.width, H = c.height, px = ([x, y]) => [x / 100 * W, y / 100 * H];
+    const geo = (window.GEO || {})[geoBild?.() || sp.bild]?.eis || (window.GEO || {}).eissee?.eis;
+    let roh, abz = [];
+    if (geo) { roh = geo.weg; abz = (geo.abzweige || []).slice(0, nv + 1); }
+    else {
+      const zacken = 3 + nv; roh = [[8, 70]]; for (let k = 1; k <= zacken; k++) roh.push([8 + k * (80 / zacken), k % 2 ? 30 + Math.random() * 10 : 62 + Math.random() * 10]); roh.push([92, 46]);
+      roh = glaetten(roh, 1.5);
+    }
+    const weg = roh.map(px);
+    if (!geo) { // Sackgassen: wachsen dorthin, wo am meisten Platz ist
+      const abstand = (q, listen) => Math.min(...listen.flatMap(l => l.map(r => Math.hypot(q[0] - r[0], (q[1] - r[1]) * 1.5))));
+      for (let n = 0; n < nv + 1; n++) {
+        const i = Math.floor((.18 + .64 * (n + .5) / (nv + 1)) * (roh.length - 1)); const [x0, y0] = roh[i]; let best = null, bs = -1;
+        for (let w = 0; w < 16; w++) { const a = w / 16 * Math.PI * 2; const pts = [[x0, y0]];
+          for (let k = 1; k <= 4 + nv * 2; k++) pts.push([x0 + Math.cos(a) * k * 2.8 + Math.sin(k * 1.7 + n) * 1.2, y0 + Math.sin(a) * k * 2.2]);
+          if (pts.some(([x, y]) => x < 5 || x > 95 || y < 20 || y > 86)) continue;
+          const sc = abstand(pts[pts.length - 1], [roh, ...abz]) + abstand(pts[3], [roh, ...abz]) * .7; if (sc > bs) { bs = sc; best = pts; } }
+        if (best) abz.push(best);
+      }
+    }
+    const zweige = abz.map(z => glaetten(z, 1).map(px)).map(z => ({ pts: z, ab: weg.reduce((bi, p, i) => Math.hypot(p[0] - z[0][0], p[1] - z[0][1]) < Math.hypot(weg[bi][0] - z[0][0], weg[bi][1] - z[0][1]) ? i : bi, 0) }));
+    window._weg = weg.map(([x, y]) => [x / W, y / H]); window._zweige = zweige.map(z => ({ ab: z.ab, pts: z.pts.map(([x, y]) => [x / W, y / H]) }));
+    const breite = H * (nv === 1 ? .09 : nv === 2 ? .075 : .06);
+    let bis = 0, fehler = 0, zieh = false, knacks = [], aufZweig = null, zweigBis = 0, start = performance.now();
+    const linie = (pts, lw, farbe, blur) => { ctx.strokeStyle = farbe; ctx.lineWidth = lw; ctx.shadowColor = '#9fd8ff'; ctx.shadowBlur = blur; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
     const mal = () => {
-      ctx.clearRect(0, 0, c.width, c.height); ctx.fillStyle = '#050a1e99'; ctx.fillRect(0, 0, c.width, c.height);
-      ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#cfeaff'; ctx.globalAlpha = .85; ctx.lineWidth = breite; ctx.shadowColor = '#9fd8ff'; ctx.shadowBlur = 25;
-      ctx.beginPath(); weg.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-      ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = breite * .3; ctx.beginPath(); weg.slice(0, bis + 1).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-      ctx.font = `${c.height * .09}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🐟', weg[weg.length - 1][0], weg[weg.length - 1][1]); ctx.fillText('🐾', weg[bis][0], weg[bis][1]);
-      ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 2 * devicePixelRatio; knacks.forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x, y); for (let k = 0; k < 4; k++) ctx.lineTo(x + (Math.random() - .5) * 40, y + (Math.random() - .5) * 40); ctx.stroke(); });
+      const t = (performance.now() - start) / 1000;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#050a1e70'; ctx.fillRect(0, 0, W, H);
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.globalAlpha = .55; [weg, ...zweige.map(z => z.pts)].forEach(p => linie(p, breite, '#cfeaff', 22));
+      ctx.globalAlpha = .9; [weg, ...zweige.map(z => z.pts)].forEach(p => linie(p, breite * .16, '#ffffff', 6));
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      linie(weg.slice(0, bis + 1), breite * .3, '#ffd27a', 10); if (aufZweig) linie(aufZweig.pts.slice(0, zweigBis + 1), breite * .3, '#ffd27a', 10);
+      ctx.shadowBlur = 0; const ziel = weg[weg.length - 1];
+      const g = ctx.createRadialGradient(ziel[0], ziel[1], 0, ziel[0], ziel[1], breite * (1.2 + .2 * Math.sin(t * 3))); g.addColorStop(0, '#9fd8ffcc'); g.addColorStop(1, '#3fa2ff00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ziel[0], ziel[1], breite * 1.5, 0, 7); ctx.fill();
+      ctx.font = `${H * .085}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🐟', ziel[0], ziel[1]); const hier = aufZweig ? aufZweig.pts[zweigBis] : weg[bis]; ctx.fillText('🐾', hier[0], hier[1]);
+      ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 2 * devicePixelRatio; knacks.forEach(k => { ctx.beginPath(); k.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); });
       if (c.isConnected && tok === laeuft) requestAnimationFrame(mal);
     }; mal();
-    const pt = ev => { const r = c.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * c.width, (ev.clientY - r.top) / r.height * c.height]; };
+    const knack = p => { const k = [p]; for (let i = 0; i < 5; i++) k.push([p[0] + (Math.random() - .5) * 50 * devicePixelRatio, p[1] + (Math.random() - .5) * 50 * devicePixelRatio]); knacks.push(k); };
+    const pt = ev => { const r = c.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H]; };
+    const naechster = (pts, p, von, bis2) => { let best = -1, bd = 1e9; for (let k = Math.max(0, von); k < Math.min(pts.length, bis2); k++) { const d = Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]); if (d < bd) { bd = d; best = k; } } return [best, bd]; };
     const ok = await new Promise(res => {
-      c.onpointerdown = ev => { const p = pt(ev); if (Math.hypot(p[0] - weg[bis][0], p[1] - weg[bis][1]) < breite * 1.2) { zieh = true; c.setPointerCapture(ev.pointerId); } };
+      c.onpointerdown = ev => { const p = pt(ev); const hier = aufZweig ? aufZweig.pts[zweigBis] : weg[bis]; if (Math.hypot(p[0] - hier[0], p[1] - hier[1]) < breite * 1.3) { zieh = true; c.setPointerCapture(ev.pointerId); } };
       c.onpointerup = () => zieh = false;
       c.onpointermove = ev => { if (!zieh) return; for (const e2 of (ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev])) { const p = pt(e2);
-        let best = -1, bd = 1e9; for (let k = Math.max(0, bis - 5); k < Math.min(weg.length, bis + 25); k++) { const d = Math.hypot(p[0] - weg[k][0], p[1] - weg[k][1]); if (d < bd) { bd = d; best = k; } }
-        if (bd > breite * .62) { zieh = false; fehler++; knacks.push(p); ton(120, .3, 'square', .12); beben(); sag('Knacks! Da ist das Eis zu dünn. Nochmal ab hier!', null, { immer: true }); return; }
-        if (best > bis) { bis = best; if (Math.random() < .3) funken(weg[bis][0] / c.width * 100, weg[bis][1] / c.height * 100, 2, '#cfeaff', .4); }
+        if (aufZweig) {
+          const [zb, zd] = naechster(aufZweig.pts, p, 0, aufZweig.pts.length); const [wb, wd] = naechster(weg, p, aufZweig.ab - 3, aufZweig.ab + 4);
+          if (zb <= 1 && wd < breite * .6) { const ab = aufZweig.ab; aufZweig = null; bis = Math.max(bis, Math.min(wb, ab)); continue; }
+          if (zd > breite * .62) { zieh = false; fehler++; knack(p); ton(120, .3, 'square', .12); beben(); sag('Knacks! Da ist das Eis zu dünn. Nochmal ab hier!', null, { immer: true }); return; }
+          zweigBis = Math.max(zweigBis, zb);
+          if (zweigBis >= aufZweig.pts.length - 2) { zieh = false; fehler++; const ende = aufZweig.pts[aufZweig.pts.length - 1]; knack(ende); TOENE.blubb(); funken(ende[0] / W * 100, ende[1] / H * 100, 20, '#cfeaff', .6);
+            sag('Sackgasse! Hier geht es nicht weiter. Zurück zur Abzweigung!', null, { immer: true }); bis = aufZweig.ab; aufZweig = null; return; }
+          continue;
+        }
+        const [best, bd] = naechster(weg, p, bis - 5, bis + 25);
+        // Abzweigung betreten?
+        const z = zweige.find(z => Math.abs(z.ab - bis) < 6 && Math.hypot(p[0] - z.pts[2][0], p[1] - z.pts[2][1]) < bd && naechster(z.pts, p, 0, 5)[1] < breite * .5);
+        if (z) { aufZweig = z; zweigBis = 0; continue; }
+        if (bd > breite * .62) { zieh = false; fehler++; knack(p); ton(120, .3, 'square', .12); beben(); sag('Knacks! Da ist das Eis zu dünn. Nochmal ab hier!', null, { immer: true }); return; }
+        if (best > bis) { bis = best; if (Math.random() < .3) funken(weg[bis][0] / W * 100, weg[bis][1] / H * 100, 2, '#cfeaff', .4); if (Math.random() < .04) ton(1800 + Math.random() * 600, .08, 'sine', .03); }
         if (bis >= weg.length - 3) { res(true); return; } } };
+      window._lab = () => ({ bis, fehler, zieh, auf: !!aufZweig, zweigBis });
     });
-    if (!ok || tok !== laeuft) return false; anpassen('labyrinth', fehler > 2 ? 2 : fehler ? 1 : 0); klang.ja(); funken(92, 46, 60, '#9fd8ff', 1.5); await warte(800);
+    if (!ok || tok !== laeuft) return false; anpassen('labyrinth', fehler > 2 ? 2 : fehler ? 1 : 0); klang.ja(); const z = weg[weg.length - 1]; funken(z[0] / W * 100, z[1] / H * 100, 60, '#9fd8ff', 1.5); await warte(800);
   },
 
   // Gefühle erkennen und mutig atmen
@@ -207,6 +251,55 @@ Object.assign(SPIELE, {
 
   // Wissenskarte (Sammelkarte)
 });
+
+// ---------- Profi-Stufe ----------
+const satzSprech = z => z.charAt(0) + z.slice(1).toLowerCase().replace(/\b(mond|fisch|eule|laterne|eis|biene|bär|stern|maus|haus|wolf|auto|igel|katze|hunger)\b/g, w => w[0].toUpperCase() + w.slice(1));
+async function satzRunde(tok) {
+  const [satz, bild] = zufall(SAETZE); const andere = mischen(SAETZE.filter(x => x[0] !== satz)).slice(0, 2);
+  const schild = el('div', 'schild satz'); satz.split(' ').forEach((w, k) => { if (k) schild.append(' '); schild.append(lesewort(w.replace('.', ''))); }); schild.append('.');
+  schild.onclick = () => sag(satzSprech(satz), [...schild.querySelectorAll('.bu > *')], { immer: true });
+  const reihe = el('div', 'bildwahl'); reihe.style.top = '66%';
+  mischen([[satz, bild], ...andere]).forEach(([z, b]) => { const k = el('button', 'bildk', b); k.dataset.s = z; reihe.append(k); });
+  $('#ebene').append(schild, reihe); frageZeigen('Welcher Satz passt? Lies und tipp auf das Bild!');
+  await sag('Welcher Satz passt? Lies und tipp auf das Bild!', null, { immer: true });
+  return waehle(reihe, k => k.dataset.s === satz, tok, { vorlesen: false });
+}
+async function rechenRunde(tok) {
+  const plus = Math.random() < .6; let a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 4); if (!plus && b >= a) [a, b] = [b + 1, a];
+  const erg = plus ? a + b : a - b;
+  const feld = el('div', 'sternfeld rechnen');
+  feld.innerHTML = plus ? `<span>${'⭐'.repeat(a)}</span><b>+</b><span>${'⭐'.repeat(b)}</span>` : `<span>${'⭐'.repeat(a - b)}<s>${'⭐'.repeat(b)}</s></span>`;
+  const zeile = el('div', 'rechenzeile', plus ? `${a} + ${b} = ?` : `${a} − ${b} = ?`);
+  const box = el('div', 'zahlwahl'); box.style.top = '74%';
+  mischen([...new Set([erg, erg + 1, Math.max(0, erg - 1), erg + 2])].slice(0, 3).concat(erg).filter((v, k, x) => x.indexOf(v) === k)).slice(0, 3).forEach(o => { const k = el('button', 'zahlk', o); k.dataset.z = o; box.append(k); });
+  if (![...box.children].some(k => +k.dataset.z === erg)) { box.lastChild.textContent = erg; box.lastChild.dataset.z = erg; }
+  $('#ebene').append(feld, zeile, box); const fr = plus ? 'Wie viele Sterne sind es zusammen?' : 'Wie viele Sterne bleiben übrig?'; frageZeigen(fr); await sag(fr, null, { immer: true });
+  if (!plus) feld.querySelector('s')?.animate([{ opacity: 1 }, { opacity: .15, transform: 'translateY(-30%)' }], { duration: 1200, fill: 'forwards', delay: 400 });
+  return waehle(box, k => +k.dataset.z === erg, tok, { vorlesen: false });
+}
+// Wort legen: Buchstaben in die richtige Reihenfolge tippen
+SPIELE.legen = async function (sp, tok) {
+  return runden('legen', sp.n || 3, async (nv, i) => {
+    fortschritt(i, sp.n || 3);
+    const pool = Object.keys(BW).filter(w => nv === 1 ? w.length === 3 : nv === 2 ? w.length === 4 : nv === 3 ? w.length === 5 : w.length >= 5 && w.length <= 7);
+    const w = zufall(pool.length ? pool : Object.keys(BW)); const extra = nv >= 3 ? 'AEIOUMNRST'.split('').filter(z => !w.includes(z)).slice(0, nv - 1) : [];
+    const bild = el('div', 'schild'); bild.innerHTML = `<span style="font-size:1.3em">${BW[w]}</span>`; bild.style.top = '24%'; bild.onclick = () => sag(sprechW(w), null, { immer: true });
+    const zeile = el('div', 'legezeile'); [...w].forEach(() => zeile.append(el('span', 'feld')));
+    const steine = el('div', 'legesteine'); mischen([...w, ...extra]).forEach(z => { const k = el('button', 'taste', z); k.dataset.z = z; steine.append(k); });
+    $('#ebene').append(bild, zeile, steine); frageZeigen('Leg das Wort mit den Buchstaben!');
+    await sag('Leg das Wort mit den Buchstaben!', null, { immer: true }); await sag(sprechW(w), null, { immer: true });
+    let pos = 0, fehler = 0;
+    await new Promise(res => [...steine.children].forEach(k => k.onclick = () => {
+      if (k.disabled) return;
+      if (k.dataset.z === w[pos]) { klang.hops(pos * 2); zeile.children[pos].textContent = k.dataset.z; zeile.children[pos].classList.add('voll'); k.disabled = true; k.style.opacity = .25; pos++;
+        sag(k.dataset.z, null, { immer: true }); if (pos === w.length) { klang.ja(); funken(50, 45, 50); setTimeout(res, 700); } }
+      else { fehler++; klang.nein(); k.animate([{ translate: '0' }, { translate: '-8px' }, { translate: '8px' }, { translate: '0' }], 300);
+        if (fehler % 2 === 0) { const h = [...steine.children].find(x => !x.disabled && x.dataset.z === w[pos]); h?.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], { duration: 500, iterations: 2 }); } }
+    }));
+    if (tok !== laeuft) return false;
+    await sag(sprechW(w) + '!', null, { immer: true }); return fehler > 2 ? 2 : fehler ? 1 : 0;
+  }, tok);
+};
 
 // ---------- Wissenskarten ----------
 function wissenKnopf(id) {
@@ -255,7 +348,7 @@ async function sternenpost() {
   e.append(brief);
   await sag('Sternenpost! Ein Brief vom kleinen Stern.', null, { immer: true }); await sag('Liebes Flöckchen, ich hab ein Rätsel für dich und deine Freundin!', null, { immer: true });
   await warte(600); if (tok !== laeuft) return;
-  const formate = ['anlaut', 'wortlesen', 'zahlen', 'reim', 'silben', 'muster'];
+  const formate = ['anlaut', 'wortlesen', 'zahlen', 'legen', 'reim', 'silben', 'muster'];
   S.post = S.post || { tage: 0, nr: 0 }; const fmt = formate[S.post.nr % formate.length];
   $('#tafel').style.visibility = 'hidden';
   const ok = await SPIELE[fmt]({ n: 3 }, tok); $('#tafel').style.visibility = '';
@@ -280,3 +373,41 @@ function floeckchenFigur(x, y) {
 }
 
 titel();
+
+// ---------- Antipp-Wunder: Figuren und Dinge im Bild reagieren ----------
+const TOENE = {
+  uhu() { ton(420, .35, 'sine', .16); ton(380, .5, 'sine', .14, .4); },
+  kichern() { for (let i = 0; i < 5; i++) ton(900 + Math.random() * 300, .08, 'triangle', .1, i * .09); },
+  brumm() { ton(70, .8, 'sawtooth', .1); ton(90, .6, 'sawtooth', .06, .2); },
+  blubb() { for (let i = 0; i < 3; i++) ton(300 + i * 160, .1, 'sine', .14, i * .15); },
+  klingel() { [1568, 2093, 1568, 2637].forEach((f, i) => ton(f, .4, 'sine', .07, i * .12)); },
+  auu() { try { AC = AC || new AudioContext(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'triangle';
+    o.frequency.setValueAtTime(500, t); o.frequency.linearRampToValueAtTime(900, t + .4); o.frequency.linearRampToValueAtTime(700, t + 1.3);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .1); g.gain.linearRampToValueAtTime(0, t + 1.4); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 1.5); } catch (e) {} },
+  summ() { ton(220, .6, 'sawtooth', .04); ton(225, .6, 'sawtooth', .04, .05); },
+  hatschi() { klang.nieser(); },
+  funkel() { klang.stern(); },
+  ho() { ton(160, .25, 'triangle', .15); ton(150, .25, 'triangle', .15, .3); ton(140, .35, 'triangle', .15, .6); },
+  maeh() { [380, 360, 380, 340].forEach((f, i) => ton(f, .15, 'sawtooth', .05, i * .12)); },
+  knister() { for (let i = 0; i < 6; i++) ton(2000 + Math.random() * 2000, .03, 'square', .03, i * .07); },
+};
+function tippWunder(bild) {
+  const liste = POS[bild]?.tipp; if (!liste) return;
+  liste.forEach(t => {
+    const z = el('button', 'wunder'); Object.assign(z.style, { left: t[0] + '%', top: t[1] + '%', width: t[2] * 2 + '%' });
+    z.setAttribute('aria-label', t[3]);
+    let n = 0;
+    z.onclick = ev => { ev.stopPropagation(); if ($('#ebene .ziel, #ebene #spur, #ebene .schleicher')) return;
+      n++; (TOENE[t[4]] || klang.tipp)(); funken(t[0], t[1], 18, t[5] || '#fff6d8', .9); beben2(z);
+      const worte = t[3].split('|'); blase(t[0], t[1] - t[2] * 1.2, worte[(n - 1) % worte.length]); if (t[6] && window.WUNDER_FX?.[t[6]]) WUNDER_FX[t[6]](t, n, z); };
+    $('#sterne').append(z);
+  });
+}
+function beben2(z) { z.animate([{ scale: 1 }, { scale: 1.25 }, { scale: 1 }], 380); }
+function blase(x, y, wort) {
+  const b = el('div', 'sprechblase'); b.append(lesewort(wort)); b.style.left = Math.max(8, Math.min(92, x)) + '%'; b.style.top = Math.max(12, y) + '%';
+  b.onclick = e => { e.stopPropagation(); sag(sprechbar(wort.replace(/[!?.]/g, '')), [...b.querySelectorAll('.bu > *')], { immer: true }); };
+  $('#sterne').append(b); setTimeout(() => b.classList.add('weg'), 2600); setTimeout(() => b.remove(), 3200);
+}
+
+// Stimmung (Schnee, Neigen, Licht): effekte.js
