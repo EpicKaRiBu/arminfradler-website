@@ -1,0 +1,124 @@
+{
+ "von": "2026-11-30",
+ "bis": "2026-12-06",
+ "stand": "2026-12-09",
+ "freigegeben": "2026-12-09, Armin („Push frei.“ im Thread)",
+ "meldungen": [
+  {
+   "datum": "2026-12-01",
+   "titel": "CISA und NCSC: KI-Angriffswerkzeuge finden alte Schwachstellen in Minuten",
+   "was": "Die US-Behörde CISA warnt am 1.12. gemeinsam mit dem kanadischen Cyber Centre vor „agentic offensive frameworks“: KI-Werkzeuge, die Schwachstellen selbstständig suchen und ausnutzen. Sie ruft Organisationen auf, sofort zu handeln. Das britische NCSC hatte am 24.11. einen deutlichen Anstieg KI-gestützter Angriffe seit September 2026. Ausgenutzt wird laut NCSC nichts Neues: versehentlich in Code-Ablagen gespeicherte Zugangsdaten, Standard-Passwörter oder fehlende Anmeldung, falsch eingestellte Infrastruktur und schlecht geschützte Schnittstellen (APIs).",
+   "einordnung": "Die Gefahr ist nicht die KI, sondern die alte Unordnung, die sie jetzt in Minuten findet. Drei Fragen für die Leitung: Wissen wir, welche unserer Systeme aus dem Internet erreichbar sind, und wer dafür zuständig ist? Gibt es irgendwo noch Standard-Passwörter oder Zugänge ohne Anmeldung? Werden Updates für Systeme mit Internetzugang rasch eingespielt? Dazu überall, wo es geht, Anmeldung mit zweitem Faktor.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "schule",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "CISA, Bulletin „Defending Against Malicious Use of Agentic Offensive Frameworks“, 1.12.2026",
+     "u": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d"
+    },
+    {
+     "t": "NCSC UK, Blog „Familiar weaknesses, exploited faster: defending against agentic cyber attacks“, 24.11.2026",
+     "u": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks"
+    },
+    {
+     "t": "Help Net Security, 1.12.2026 (Wegweiser)",
+     "u": "https://helpnetsecurity.com/2026/12/01/defend-against-agentic-offensive-frameworks"
+    }
+   ],
+   "verfuegbar": "allgemein",
+   "radar": "grundschutz"
+  },
+  {
+   "datum": "2026-12-02",
+   "titel": "NSA und BSI raten zum schnelleren Umstieg auf quantensichere Verschlüsselung",
+   "was": "Die US-Sicherheitsbehörde NSA rät am 2. Dezember, den Umstieg auf quantensichere Verschlüsselung (Post-Quanten-Kryptografie) sofort zu beschleunigen. Anlass sind neue Forschungsergebnisse, die KI-Firmen der Regierung vertraulich gemeldet haben. In einer gemeinsamen Erklärung mit CISA und ONCD heißt es, eine unmittelbare, breite Bedrohung gebe es nicht. Am 4. Dezember rät auch das deutsche BSI zu einem zügigen Umstieg, ebenfalls ohne akute Gefahr. Nachweislich geknackt ist nichts, was heute im Einsatz ist.",
+   "einordnung": "Kein Grund zur Panik, aber zum Planen. Drei Fragen für die Leitung: Hat unser IT-Dienstleister einen Plan für quantensichere Verfahren? Achten wir beim Kauf langlebiger Geräte, VPN und Software darauf, dass sie das unterstützen? Welche Daten müssen bei uns zehn Jahre und länger geheim bleiben? Genau die sind gefährdet, weil Angreifer verschlüsselte Daten schon heute sammeln, um sie später zu entschlüsseln.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "schule",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "NSA, Pressemitteilung, 2.12.2026",
+     "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+     "t": "The Register, 2.12.2026 (gemeinsame Erklärung mit CISA und ONCD: keine unmittelbare, breite Bedrohung)",
+     "u": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095"
+    },
+    {
+     "t": "Linux-Magazin zum BSI, 4.12.2026",
+     "u": "https://www.linux-magazin.de/news/bsi-raet-zu-zuegigem-umstieg-auf-quantensichere-kryptografie/"
+    },
+    {
+     "t": "BSI-Leitlinie zur Umstellung auf Post-Quanten-Kryptografie",
+     "u": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Leitlinie-Umstellung-PQC.pdf"
+    }
+   ],
+   "verfuegbar": "allgemein",
+   "radar": "grundschutz"
+  },
+  {
+   "datum": "2026-12-05",
+   "titel": "Anthropic und OpenAI: Testmodelle fanden Schwächen in heutiger Verschlüsselung",
+   "was": "Forschende von Anthropic und OpenAI haben beim Testen noch unveröffentlichter Modelle unabhängig voneinander Schwächen in Teilen der Verschlüsselung des Internets gefunden, in der Mathematik dahinter. Beide haben die US-Regierung informiert und veröffentlichen keine Methoden. Laut Erklärung sind die neuen Post-Quanten-Standards nicht betroffen und es besteht keine unmittelbare Gefahr für die Öffentlichkeit. Beide ziehen den eigenen Umstieg auf das erste Halbjahr 2027 vor. Schon am 2.12. hatten neun große Technikfirmen zum schnellen Umstieg auf die neuen Verfahren aufgerufen.",
+   "einordnung": "Das erklärt, warum NSA und BSI plötzlich drängen: nicht wegen Quantencomputern, sondern wegen KI, die Mathematik schneller durchsucht. Für Häuser gilt weiter: kein Grund zur Panik, aber den IT-Dienstleister nach seinem Plan fragen.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "intl",
+   "quellen": [
+    {
+     "t": "Anthropic, gemeinsame Erklärung mit OpenAI, 5.12.2026",
+     "u": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "t": "Anthropic, gemeinsame Erklärung von neun Firmen, 2.12.2026",
+     "u": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    }
+   ],
+   "verfuegbar": "allgemein"
+  },
+  {
+   "datum": "2026-12-09",
+   "titel": "Copilot schaltet Claude ab 9. Dezember für alle ein, wenn niemand etwas eingestellt hat",
+   "was": "Microsoft ändert am 9.12. die Einstellung für die Claude-Modelle von Anthropic in Microsoft 365 Copilot für EU, EFTA und Großbritannien. Wer nichts gewählt hat oder „nur Microsoft-365-Apps“, bekommt „alle Nutzer:innen“. Wer „keine Nutzer:innen“ oder bestimmte Gruppen gewählt hat, bleibt dabei. Bei Claude in Word, Excel und PowerPoint werden die Daten derzeit außerhalb der EU-Datengrenze verarbeitet; Microsoft kündigt die EU-Datengrenze für Claude ab Dezember an.",
+   "einordnung": "Eine Entscheidung, die man bewusst treffen sollte, bevor sie der Standard trifft. Wer im Haus Copilot betreut, schaut vor Mittwoch unter Copilot, Einstellungen, KI-Anbieter als Microsoft-Unterauftragsverarbeiter, Anthropic nach. Dazu die Datenampel-Frage: Welche Dateien dürfen mit welchem Modell bearbeitet werden?",
+   "gewicht": "wichtig",
+   "art": "werkzeug",
+   "fuer": [
+    "bildung",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "eu",
+   "quellen": [
+    {
+     "t": "Microsoft Learn, Claude-Modelle in Copilot, aktualisiert 20.11.2026",
+     "u": "https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps"
+    },
+    {
+     "t": "Microsoft Learn, Anthropic als Unterauftragsverarbeiter, aktualisiert 20.11.2026",
+     "u": "https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor"
+    }
+   ],
+   "verfuegbar": "eu"
+  }
+ ]
+}

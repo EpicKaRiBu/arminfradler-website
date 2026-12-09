@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-04",
+ "stand": "2026-12-07",
  "vorweg": {
   "alle": "Das beste Werkzeug ist meist das, für das Sie schon einen Vertrag haben. Ein Organisationskonto mit klaren Regeln schlägt jedes Gratis-Konto, egal wie gut das Modell ist.",
   "bildung": "Für Ihr Team: das Werkzeug aus Ihrem bestehenden Vertrag, mit Organisationskonto. Teilnehmende arbeiten mit eigenen Konten nur mit Übungsdaten, nie mit echten Namen oder Unterlagen aus der Kursverwaltung.",
@@ -201,6 +201,30 @@
       "t": "Relevant Audience, 21.10.2026",
       "u": "https://www.relevantaudience.com/ai/chatgpt-ads-expands-26-countries-89-total/"
      }
+    },
+    {
+     "datum": "2026-11-17",
+     "text": "GPT-6.2 Astra (schwere Aufgaben) und Sol (Alltag) für Plus, Pro, Enterprise und Edu; in Enterprise und Edu erst nach Freischaltung durch die Verwaltung.",
+     "q": {
+      "t": "OpenAI, 17.11.2026",
+      "u": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+     }
+    },
+    {
+     "datum": "2026-11-25",
+     "text": "Chat und der Agent „Work“ teilen sich ein Nutzungskontingent, zuerst für wenige Pro-Konten, breiter im Dezember; Instant bleibt unbegrenzt.",
+     "q": {
+      "t": "TechCrunch, 25.11.2026",
+      "u": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/"
+     }
+    },
+    {
+     "datum": "2026-12-02",
+     "text": "Der Agent „Dots“ mit eigenem virtuellem Computer kommt zu Plus und Business, auch im EWR, in Großbritannien und der Schweiz.",
+     "q": {
+      "t": "TechCrunch, 2.12.2026",
+      "u": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus"
+     }
     }
    ],
    "quellen": [
@@ -332,6 +356,22 @@
       "t": "Google, Gemini Release Notes",
       "u": "https://gemini.google/release-notes/"
      }
+    },
+    {
+     "datum": "2026-11-18",
+     "text": "Gemini 4 Neon (Mittelklasse, 1 Mio. Token Kontext) in der Gemini-App für Pro und Ultra und in Gemini für Unternehmen.",
+     "q": {
+      "t": "Google, 18.11.2026",
+      "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+     }
+    },
+    {
+     "datum": "2026-12-02",
+     "text": "Gemini 4 Live antwortet schneller im Gespräch, Live Translate übersetzt in über 70 Sprachen; für Unternehmen „bald“.",
+     "q": {
+      "t": "Google, 2.12.2026",
+      "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+     }
     }
    ],
    "quellen": [
@@ -431,6 +471,14 @@
      "q": {
       "t": "Google Workspace Updates, Lernfunktionen in Gemini Notebook, 18.9.2026",
       "u": "https://workspaceupdates.googleblog.com/2026/09/new-back-to-school-features-and-learning-tools-available-in-Gemini-Notebook.html"
+     }
+    },
+    {
+     "datum": "2026-11-24",
+     "text": "Lernkarten mit Bildern aus den Quellen, Stoppuhr und Handy-Erinnerungen; kein eigener Admin-Schalter dafür.",
+     "q": {
+      "t": "Google Workspace Updates, 24.11.2026",
+      "u": "https://workspaceupdates.googleblog.com/2026/11/new-study-enhancements-for-flashcards-in-Gemini-Notebook.html"
      }
     }
    ],
@@ -551,6 +599,14 @@
      "q": {
       "t": "Anthropic, 22.10.2026",
       "u": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+     }
+    },
+    {
+     "datum": "2026-11-10",
+     "text": "Gemeinsame Tabellen, Whiteboards und Datenauswertungen; ein Besprechungs-Assistent ist angekündigt.",
+     "q": {
+      "t": "Claude, 10.11.2026",
+      "u": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors"
      }
     }
    ],

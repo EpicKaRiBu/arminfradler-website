@@ -855,6 +855,31 @@
 "key": "Das britische NCSC meldet",
 "land": "uk",
 "art": "vorfall"
+},
+{
+"key": "Die NSA rät am 2.12.2026",
+"land": "us",
+"art": "vorfall"
+},
+{
+"key": "Das BSI rät am 4.12.2026",
+"land": "de",
+"art": "vorfall"
+},
+{
+"key": "Der Bürger-Assistent Gem2Go Copilot",
+"land": "at",
+"art": "werkzeug"
+},
+{
+"key": "Für die Gemeindedatenplattform",
+"land": "at",
+"art": "gesetz"
+},
+{
+"key": "Das Gemeindepaket der Reformpartnerschaft (1.10.2026)",
+"land": "at",
+"art": "gesetz"
 }
 ]
 }
