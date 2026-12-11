@@ -1,8 +1,8 @@
 {
  "von": "2026-11-30",
  "bis": "2026-12-06",
- "stand": "2026-12-09",
- "freigegeben": "2026-12-09, Armin („Push frei.“ im Thread)",
+ "stand": "2026-12-11",
+ "freigegeben": "2026-12-09, Armin („Push frei.“ im Thread); Nachtrag Exchange 2026-12-11, Armin („Push frei.“)",
  "meldungen": [
   {
    "datum": "2026-12-01",
@@ -94,6 +94,37 @@
     }
    ],
    "verfuegbar": "allgemein"
+  },
+  {
+   "datum": "2026-12-06",
+   "titel": "Exchange-Server: Lücke wird ausgenutzt, Notfall-Schutz jetzt prüfen",
+   "was": "Microsoft meldet am 6.12. eine Lücke in Exchange Server (CVE-2026-145693), die bereits ausgenutzt wird. Betroffen sind selbst betriebene Exchange-Server der Version Subscription Edition; Exchange 2016 und 2019 sind ohne Support und gelten als dauerhaft verwundbar. Exchange Online (Microsoft 365) ist nicht betroffen. Ein Update gibt es noch nicht, nur eine Notfall-Absicherung, die Microsoft automatisch verteilt, wenn der Notfall-Dienst (Emergency Mitigation Service) eingeschaltet ist.",
+   "einordnung": "Das betrifft nur, wer einen eigenen Exchange-Server im Haus oder beim IT-Dienstleister hat, wie viele Gemeinden, Schulen und Betriebe. Eine Frage an die IT genügt: Läuft bei uns ein eigener Exchange, und ist der Notfall-Schutz für diese Lücke nachweislich aktiv? Wer noch Exchange 2016 oder 2019 betreibt, sollte den Umstieg jetzt planen. Outlook im Web nicht über den Internet Explorer oder den IE-Modus von Edge öffnen, dort wirkt der Schutz nicht.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "schule",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "us",
+   "quellen": [
+    {
+     "t": "Microsoft Exchange Team, „Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693“, 6.12.2026 (aktualisiert 10.12.)",
+     "u": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+     "t": "Center for Internet Security, Advisory 2026-145, 7.12.2026",
+     "u": "https://cisecurity.org/advisory/a-vulnerability-in-microsoft-exchange-server-could-allow-for-arbitrary-code-execution_2026-145"
+    },
+    {
+     "t": "Microsoft Security Update Guide, CVE-2026-145693",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    }
+   ],
+   "verfuegbar": "allgemein",
+   "radar": "grundschutz"
   },
   {
    "datum": "2026-12-09",
