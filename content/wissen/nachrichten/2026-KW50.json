@@ -1,0 +1,53 @@
+{
+ "von": "2026-12-07",
+ "bis": "2026-12-13",
+ "stand": "2026-12-14",
+ "freigegeben": "2026-12-16, Armin („Push frei“ im Thread)",
+ "meldungen": [
+  {
+   "datum": "2026-12-09",
+   "titel": "Google bringt den Gemini-Agenten in alle Firmen, mit KI-Kollegen samt eigener Mailadresse",
+   "was": "Google rollt ab 9.12. den Gemini-Agenten schrittweise weltweit für Organisationen jeder Größe aus. Neu sind „Minis“: Team-Minis bekommen ein eigenes Workspace-Konto mit eigener Mailadresse und starten ohne Zugriff auf private Daten. In Enterprise-Organisationen ist das Anlegen standardmäßig aus und wird von der Administration für Gruppen freigeschaltet. Vorerst ausgenommen sind Google Workspace for Education, Enterprise Starter und private Google-One-Konten.",
+   "einordnung": "Ein KI-Agent mit eigenem Konto ist mehr als ein Chatfenster: Er bekommt Rechte, Daten und eine Adresse. Vor dem Einschalten klären: Wer darf Minis anlegen, auf welche Ordner dürfen sie zugreifen, und wer schaut nach, was sie tun? Schulen mit Workspace for Education sind noch nicht dabei.",
+   "gewicht": "gut",
+   "art": "werkzeug",
+   "fuer": [
+    "betrieb",
+    "bildung"
+   ],
+   "land": "intl",
+   "quellen": [
+    {
+     "t": "Google Cloud Blog, 9.12.2026",
+     "u": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+    },
+    {
+     "t": "Google Workspace Blog, 9.12.2026",
+     "u": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+    }
+   ],
+   "verfuegbar": "schrittweise"
+  },
+  {
+   "datum": "2026-12-11",
+   "titel": "Zweite ausgenutzte Lücke bei Microsoft-Servern: IIS-Update sofort einspielen",
+   "was": "CERT.at warnt vor einer kritischen Lücke im Microsoft-Webserver IIS (CVE-2026-105519), die bereits ausgenutzt wird. Betroffen sind Windows Server 2016 bis 2025 und mehrere Windows-10- und 11-Versionen. Microsoft hat außer der Reihe Updates veröffentlicht; zusätzlich braucht es das .NET-Update vom 8.12. Wer betroffen war, muss auch die ASP.NET-Maschinenschlüssel tauschen, weil Angreifer mit gestohlenen Schlüsseln sonst auch nach dem Update hineinkommen.",
+   "einordnung": "Nach der Exchange-Lücke vom 6.12. die zweite in einer Woche. Für Gemeinden, Schulen und Bildungshäuser mit eigenen Servern eine Frage an den IT-Dienstleister: Läuft bei uns IIS oder Exchange selbst betrieben, und sind die Dezember-Updates eingespielt? Wer alles in Microsoft 365 hat, ist von diesen beiden Lücken nicht betroffen.",
+   "gewicht": "wichtig",
+   "art": "sicherheit",
+   "fuer": [
+    "bildung",
+    "gemeinde",
+    "betrieb"
+   ],
+   "land": "at",
+   "quellen": [
+    {
+     "t": "CERT.at, Warnung, 11.12.2026",
+     "u": "https://www.cert.at/de/warnungen/2026/12/weitere-kritische-sicherheitslucke-in-microsoft-internet-information-services-iis-aktiv-ausgenutzt-updates-verfugbar"
+    }
+   ],
+   "verfuegbar": "allgemein"
+  }
+ ]
+}
